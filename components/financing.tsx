@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   ACORN_BANNER,
-  FINANCING_ANNOUNCEMENT,
   FINANCING_APPLY_LABEL,
   FINANCING_CTA_LABEL,
   FINANCING_DISCLOSURE,
@@ -18,9 +17,7 @@ import { ESTIMATE_HREF } from "@/lib/seo";
 import { Button } from "@/components/ui";
 
 type FinancingLocation =
-  | "announcement_bar"
   | "homepage_section"
-  | "homepage_banner"
   | "nav"
   | "footer"
   | "service_compact"
@@ -40,12 +37,8 @@ type FinancingCtaProps = {
 
 function utmForLocation(location: FinancingLocation) {
   switch (location) {
-    case "announcement_bar":
-      return "web_pre_qual_announcement";
     case "homepage_section":
       return "web_pre_qual_home";
-    case "homepage_banner":
-      return "web_pre_qual_banner_home";
     case "service_compact":
       return "web_pre_qual_service";
     case "financing_page":
@@ -154,20 +147,6 @@ export function AcornFinanceBanner({
         decoding="async"
       />
     </a>
-  );
-}
-
-/** Slim homepage announcement bar — prominent but not intrusive. */
-export function FinancingAnnouncementBar() {
-  return (
-    <aside className="financing-bar" aria-label="Financing announcement">
-      <div className="wrap financing-bar__inner">
-        <p className="financing-bar__message">{FINANCING_ANNOUNCEMENT}</p>
-        <FinancingCta location="announcement_bar" className="financing-bar__link">
-          {FINANCING_CTA_LABEL}
-        </FinancingCta>
-      </div>
-    </aside>
   );
 }
 
