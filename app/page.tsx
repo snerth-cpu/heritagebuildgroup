@@ -14,6 +14,7 @@ import {
   HOME_DESCRIPTION,
   SERVICE_AREA_SHORT,
 } from "@/lib/seo";
+import { FinancingAnnouncementBar, FinancingHomeSection } from "@/components/financing";
 
 export const metadata = pageMetadata({
   title: HOME_TITLE,
@@ -49,6 +50,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero__shade" />
+        <FinancingAnnouncementBar />
         <div className="wrap hero__content">
           <p className="eyebrow">{SERVICE_AREA_SHORT.toUpperCase()}</p>
           <h1 className="hero__brand">
@@ -106,6 +108,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <FinancingHomeSection />
 
       <section className="home-transformation">
         <div className="wrap">

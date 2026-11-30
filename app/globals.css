@@ -385,3 +385,61 @@
   .home-service .asset-panel,.home-service .asset-panel--contain{height:200px;min-height:200px}
   .nav__mega-grid{grid-template-columns:1fr}
 }
+
+/* Acorn Finance — announcement bar, homepage section, compact service callout, financing page */
+.financing-bar{position:absolute;z-index:3;top:96px;left:0;width:100%;border-bottom:1px solid rgba(255,255,255,.18);background:rgba(18,19,18,.88);color:#fff}
+.financing-bar__inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:10px 0}
+.financing-bar__message{margin:0;font-family:var(--condensed);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.financing-bar__link{display:inline-flex;align-items:center;gap:10px;font-family:var(--condensed);font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:3px;white-space:nowrap;background:transparent;color:inherit;min-height:0}
+.financing-bar__link:hover,.financing-bar__link:focus-visible{border-bottom-color:#fff;outline:none}
+.financing-bar__link span{margin-left:0}
+
+.financing-home{padding:100px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.financing-home__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:end}
+.financing-home h2{margin:12px 0 0;font-size:clamp(42px,4.8vw,68px);max-width:640px}
+.financing-home__body p{margin:0 0 8px;max-width:560px;font-size:17px;color:#5d5f5a}
+.financing-home__actions{margin-top:28px}
+
+.financing-compact{margin:36px 0 36px;padding:28px 0 0;border-top:1px solid var(--line)}
+.financing-compact__inner{display:grid;gap:18px;justify-items:start}
+.financing-compact h3{font-size:clamp(28px,3vw,38px);margin:10px 0 12px;max-width:640px}
+.financing-compact p{margin:0;max-width:640px;color:#5d5f5a}
+.financing-compact .button{justify-self:start}
+.financing-compact__note{margin:18px 0 0;font-size:12px;line-height:1.45;color:#666;max-width:640px}
+
+.financing-hero{padding-bottom:80px}
+.financing-hero>p:not(.eyebrow):not(.financing-pending){font-size:18px;max-width:640px;color:#5d5f5a}
+.financing-pending{margin-top:28px;max-width:640px;padding:16px 18px;border:1px solid var(--line);background:#fff;font-size:14px;line-height:1.5;color:#5d5f5a}
+.financing-benefits{padding:110px 0 40px}
+.financing-benefits__grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.financing-benefits__grid article{padding:36px 40px 28px 0;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.financing-benefits__grid article:nth-child(even){padding-left:40px;padding-right:0;border-right:0}
+.financing-benefits__grid h3{font-size:clamp(28px,3vw,36px);margin:0 0 14px;max-width:420px}
+.financing-benefits__grid p{margin:0;max-width:480px;color:#5d5f5a}
+.financing-projects{padding:40px 0 110px}
+.financing-projects__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.financing-projects__list li{padding:22px 20px 22px 0;border-bottom:1px solid var(--line);font-family:var(--condensed);font-size:clamp(20px,2.2vw,26px);letter-spacing:.02em}
+.financing-cta-band .cta-band__actions{flex-wrap:wrap}
+.financing-disclosure{padding:50px 0 100px;border-top:1px solid var(--line)}
+.financing-disclosure p{margin:0 0 14px;max-width:860px;font-size:13px;line-height:1.55;color:#5d5f5a}
+.financing-disclosure p:last-child{margin-bottom:0}
+
+@media(max-width:980px){
+  .financing-bar{top:96px}
+  .financing-home__grid{grid-template-columns:1fr}
+  .financing-benefits__grid{grid-template-columns:1fr}
+  .financing-benefits__grid article,.financing-benefits__grid article:nth-child(even){padding:28px 0;border-right:0}
+  .financing-projects__list{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .financing-bar{top:78px}
+  .financing-bar__inner{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 0}
+  .financing-bar__message{font-size:13px;line-height:1.35}
+  .financing-home{padding:78px 0}
+  .financing-home h2{font-size:42px}
+  .financing-benefits{padding:80px 0 20px}
+  .financing-projects{padding:20px 0 80px}
+  .financing-projects__list{grid-template-columns:1fr}
+  .financing-disclosure{padding:40px 0 80px}
+  .financing-hero{padding-bottom:60px}
+}

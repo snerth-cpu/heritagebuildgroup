@@ -242,6 +242,19 @@ export function trackEvent(name: string, params?: GaEventParams) {
 }
 
 /**
+ * Track financing CTA clicks as `financing_click` only.
+ * Never fires `generate_lead` — financing interest is not a completed lead.
+ */
+export function trackFinancingClick(extra?: GaEventParams) {
+  if (typeof window === "undefined") return;
+  trackEvent("financing_click", {
+    ...pageContext(),
+    ...readAttribution(),
+    ...extra,
+  });
+}
+
+/**
  * Configure Google Ads account + website phone-call conversion on the existing gtag
  * (same gtag.js as GA4 — no second tag script). Idempotent per page load.
  */

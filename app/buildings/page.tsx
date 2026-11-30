@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AssetPanel, Button, ProjectCTA } from "@/components/ui";
 import { ServiceAreaLinks } from "@/components/seo";
+import { FinancingCompact } from "@/components/financing";
 import { ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -42,7 +43,9 @@ export default function Page() {
             <p>
               Custom buildings planned around how you use the property—then finished with a durable exterior when metal roofing or siding is part of the job.
             </p>
-            <Button href={ESTIMATE_HREF}>REQUEST AN ESTIMATE</Button>
+            <div className="button-row page-hero__actions">
+              <Button href={ESTIMATE_HREF}>REQUEST AN ESTIMATE</Button>
+            </div>
           </div>
           <AssetPanel kind="pole" />
         </div>
@@ -65,6 +68,7 @@ export default function Page() {
             </Link>
           ))}
         </div>
+        <FinancingCompact context="your building project" />
       </section>
 
       <section className="related-links wrap">

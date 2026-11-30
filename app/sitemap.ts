@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/projects/complete-metal-exterior-transformation", .7, "monthly"],
     ["/projects/black-board-and-batten-barn", .7, "monthly"],
     ["/about", .6, "yearly"],
+    ["/financing", .8, "monthly"],
     ["/contact", .8, "yearly"],
     ["/estimate", .9, "monthly"],
   ] as const;
