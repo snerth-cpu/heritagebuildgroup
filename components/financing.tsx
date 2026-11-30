@@ -171,32 +171,27 @@ export function FinancingAnnouncementBar() {
   );
 }
 
-/** Full homepage financing section. */
+/** Full homepage financing section — HBG editorial language only (no partner banner art). */
 export function FinancingHomeSection() {
   return (
     <section className="financing-home wrap" aria-labelledby="financing-home-heading">
       <div className="financing-home__grid">
         <div>
-          <p className="eyebrow">HOME IMPROVEMENT FINANCING</p>
+          <p className="eyebrow">FLEXIBLE FINANCING</p>
           <h2 id="financing-home-heading">UPGRADE YOUR HOME NOW. PAY OVER TIME.</h2>
         </div>
         <div className="financing-home__body">
           <p>
-            Flexible financing through Acorn Finance helps homeowners move forward on roofing,
-            siding, windows, doors, garages, and other exterior projects—with prequalified offers
-            you can check without impacting your credit score.
+            Financing options through Acorn Finance for roofing, siding, windows, doors, garages,
+            and other exterior projects. Check prequalified offers with no impact to your credit
+            score, then request a free estimate when you&apos;re ready.
           </p>
           <div className="button-row financing-home__actions">
-            {isAcornApplicationLive ? (
-              <FinancingCta location="homepage_section" apply />
-            ) : (
-              <FinancingCta location="homepage_section" />
-            )}
+            <FinancingCta location="homepage_section" />
             <Link className="text-button text-button--ink" href={ESTIMATE_HREF}>
               REQUEST A FREE ESTIMATE <span>↗</span>
             </Link>
           </div>
-          <AcornFinanceBanner location="homepage_banner" className="acorn-banner--home" />
         </div>
       </div>
     </section>
