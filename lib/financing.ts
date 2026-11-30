@@ -1,18 +1,45 @@
 /**
  * Centralized Acorn Finance configuration for HBG Construction.
  *
- * Set `NEXT_PUBLIC_ACORN_APPLICATION_URL` to HBG’s personalized Acorn application
- * URL once enrollment is confirmed. Until then, financing CTAs link to `/financing`
- * and do not open an external application (compliance: no functional apply buttons).
+ * Override with `NEXT_PUBLIC_ACORN_APPLICATION_URL` if the personalized link changes.
+ * Dealer code UKVM8 is HBG’s enrolled Acorn partner ID.
  */
 
-/** Personalized Acorn Finance application URL — update via env or this fallback. */
+export const ACORN_DEALER_CODE = "UKVM8";
+
+const ACORN_DEFAULT_APPLICATION_URL =
+  `https://www.acornfinance.com/pre-qualify/?d=${ACORN_DEALER_CODE}&utm_medium=web_pre_qual_banner`;
+
+/** Personalized Acorn Finance application URL — env override or enrolled default. */
 export const ACORN_APPLICATION_URL = (
-  process.env.NEXT_PUBLIC_ACORN_APPLICATION_URL || ""
+  process.env.NEXT_PUBLIC_ACORN_APPLICATION_URL || ACORN_DEFAULT_APPLICATION_URL
 ).trim();
 
-/** True only when a personalized Acorn URL is configured. */
+/** True when a personalized Acorn URL is configured (env or enrolled default). */
 export const isAcornApplicationLive = /^https:\/\//i.test(ACORN_APPLICATION_URL);
+
+/**
+ * Application URL with placement-specific `utm_medium` for Acorn/channel reporting.
+ * Falls back cleanly if the stored URL cannot be parsed.
+ */
+export function acornApplicationUrl(utmMedium = "web_pre_qual") {
+  try {
+    const url = new URL(ACORN_APPLICATION_URL);
+    url.searchParams.set("utm_medium", utmMedium);
+    if (!url.searchParams.get("d")) url.searchParams.set("d", ACORN_DEALER_CODE);
+    return url.toString();
+  } catch {
+    return ACORN_APPLICATION_URL;
+  }
+}
+
+/** Official Acorn horizontal banner asset (partner-approved). */
+export const ACORN_BANNER = {
+  src: "https://fs.acornfinance.com/banners/acorn-finance-banner-easy-payment-options-horizontal-small.png",
+  alt: "Acorn Finance apply and get affordable payment options from multiple lenders",
+  width: 468,
+  height: 60,
+} as const;
 
 export const FINANCING_HREF = "/financing";
 export const FINANCING_PAGE_PATH = "/financing";

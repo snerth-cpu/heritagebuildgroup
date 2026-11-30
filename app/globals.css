@@ -410,6 +410,11 @@
 .financing-hero{padding-bottom:80px}
 .financing-hero>p:not(.eyebrow):not(.financing-pending){font-size:18px;max-width:640px;color:#5d5f5a}
 .financing-pending{margin-top:28px;max-width:640px;padding:16px 18px;border:1px solid var(--line);background:#fff;font-size:14px;line-height:1.5;color:#5d5f5a}
+.acorn-banner{display:inline-block;margin-top:28px;line-height:0;border:1px solid var(--ink);border-radius:5px;padding:1px;max-width:100%}
+.acorn-banner img{display:block;width:auto;max-width:min(100%,468px);height:auto}
+.acorn-banner--home{margin-top:26px}
+.acorn-banner--page{margin-top:32px}
+.acorn-banner:hover,.acorn-banner:focus-visible{outline:none;border-color:var(--bronze)}
 .financing-benefits{padding:110px 0 40px}
 .financing-benefits__grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 .financing-benefits__grid article{padding:36px 40px 28px 0;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}

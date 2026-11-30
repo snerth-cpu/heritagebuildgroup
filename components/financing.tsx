@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {
-  ACORN_APPLICATION_URL,
+  ACORN_BANNER,
   FINANCING_ANNOUNCEMENT,
   FINANCING_APPLY_LABEL,
   FINANCING_CTA_LABEL,
@@ -10,6 +10,7 @@ import {
   FINANCING_HIGHLIGHTS,
   FINANCING_HREF,
   FINANCING_PROCESS,
+  acornApplicationUrl,
   isAcornApplicationLive,
 } from "@/lib/financing";
 import { trackFinancingClick } from "@/lib/analytics";
@@ -19,11 +20,13 @@ import { Button } from "@/components/ui";
 type FinancingLocation =
   | "announcement_bar"
   | "homepage_section"
+  | "homepage_banner"
   | "nav"
   | "footer"
   | "service_compact"
   | "financing_page"
   | "financing_page_apply"
+  | "financing_page_banner"
   | "other";
 
 type FinancingCtaProps = {
@@ -35,9 +38,33 @@ type FinancingCtaProps = {
   light?: boolean;
 };
 
+function utmForLocation(location: FinancingLocation) {
+  switch (location) {
+    case "announcement_bar":
+      return "web_pre_qual_announcement";
+    case "homepage_section":
+      return "web_pre_qual_home";
+    case "homepage_banner":
+      return "web_pre_qual_banner_home";
+    case "service_compact":
+      return "web_pre_qual_service";
+    case "financing_page":
+    case "financing_page_apply":
+      return "web_pre_qual_page";
+    case "financing_page_banner":
+      return "web_pre_qual_banner";
+    case "nav":
+      return "web_pre_qual_nav";
+    case "footer":
+      return "web_pre_qual_footer";
+    default:
+      return "web_pre_qual";
+  }
+}
+
 /**
  * Financing CTA — fires `financing_click` only (never `generate_lead`).
- * External Acorn apply links are gated until `NEXT_PUBLIC_ACORN_APPLICATION_URL` is set.
+ * Apply links open HBG’s personalized Acorn pre-qualify URL when live.
  */
 export function FinancingCta({
   location,
@@ -51,10 +78,11 @@ export function FinancingCta({
   const classes = `${className}${light ? " button--light" : ""}`.trim();
 
   if (openExternal) {
+    const href = acornApplicationUrl(utmForLocation(location));
     return (
       <a
         className={classes}
-        href={ACORN_APPLICATION_URL}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() =>
@@ -89,6 +117,46 @@ export function FinancingCta({
   );
 }
 
+/** Official Acorn partner banner — tracked as financing_click, not generate_lead. */
+export function AcornFinanceBanner({
+  location = "financing_page_banner",
+  className = "",
+}: {
+  location?: FinancingLocation;
+  className?: string;
+}) {
+  if (!isAcornApplicationLive) return null;
+
+  const href = acornApplicationUrl(utmForLocation(location));
+
+  return (
+    <a
+      className={`acorn-banner${className ? ` ${className}` : ""}`}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() =>
+        trackFinancingClick({
+          location,
+          destination: "acorn_application",
+          cta_label: "acorn_banner",
+        })
+      }
+    >
+      {/* External partner asset — plain img matches Acorn’s approved embed. */}
+      <img
+        id="acornBanner"
+        src={ACORN_BANNER.src}
+        alt={ACORN_BANNER.alt}
+        width={ACORN_BANNER.width}
+        height={ACORN_BANNER.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+  );
+}
+
 /** Slim homepage announcement bar — prominent but not intrusive. */
 export function FinancingAnnouncementBar() {
   return (
@@ -119,11 +187,16 @@ export function FinancingHomeSection() {
             you can check without impacting your credit score.
           </p>
           <div className="button-row financing-home__actions">
-            <FinancingCta location="homepage_section" />
+            {isAcornApplicationLive ? (
+              <FinancingCta location="homepage_section" apply />
+            ) : (
+              <FinancingCta location="homepage_section" />
+            )}
             <Link className="text-button text-button--ink" href={ESTIMATE_HREF}>
               REQUEST A FREE ESTIMATE <span>↗</span>
             </Link>
           </div>
+          <AcornFinanceBanner location="homepage_banner" className="acorn-banner--home" />
         </div>
       </div>
     </section>
@@ -147,7 +220,11 @@ export function FinancingCompact({
             offers does not impact your credit score.
           </p>
         </div>
-        <FinancingCta location="service_compact" className="button button--ghost" />
+        {isAcornApplicationLive ? (
+          <FinancingCta location="service_compact" apply className="button button--ghost" />
+        ) : (
+          <FinancingCta location="service_compact" className="button button--ghost" />
+        )}
       </div>
       <p className="financing-compact__note">
         Subject to credit approval. Rates, terms, and eligibility vary by lender.
@@ -180,6 +257,7 @@ export function FinancingPageContent() {
             </Link>
           ) : null}
         </div>
+        <AcornFinanceBanner location="financing_page_banner" className="acorn-banner--page" />
         {!isAcornApplicationLive ? (
           <p className="financing-pending" role="status">
             Online applications open once our personalized Acorn Finance link is confirmed. In the
