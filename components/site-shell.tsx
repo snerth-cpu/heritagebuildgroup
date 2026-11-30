@@ -14,14 +14,24 @@ import {
   SERVICE_AREA_REGION,
   SERVICE_AREA_STATEMENT,
 } from "@/lib/seo";
+import { FINANCING_HREF } from "@/lib/financing";
+import { trackFinancingClick } from "@/lib/analytics";
 
 const primaryLinks = [
   ["Our Work", "/projects"],
+  ["Financing", FINANCING_HREF],
   ["About", "/about"],
   ["Contact", CONTACT_HREF],
 ] as const;
 
-const lightHeaderPaths = new Set(["/about", "/estimate", "/projects", "/contact", "/service-areas"]);
+const lightHeaderPaths = new Set([
+  "/about",
+  "/estimate",
+  "/projects",
+  "/contact",
+  "/service-areas",
+  FINANCING_HREF,
+]);
 
 const allServiceHrefs = new Set(uniqueCategoryLinks().map((item) => item.href));
 
@@ -144,10 +154,25 @@ export function Header() {
           </div>
           {primaryLinks.map(([label, href]) => (
             <Link
-              className={pathname === href || (href === "/projects" && pathname.startsWith("/projects/")) ? "active" : ""}
+              className={
+                pathname === href ||
+                (href === "/projects" && pathname.startsWith("/projects/")) ||
+                (href === FINANCING_HREF && pathname === FINANCING_HREF)
+                  ? "active"
+                  : ""
+              }
               key={href}
               href={href}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                if (href === FINANCING_HREF) {
+                  trackFinancingClick({
+                    location: "nav",
+                    destination: "financing_page",
+                    cta_label: label,
+                  });
+                }
+              }}
             >
               {label}
             </Link>
@@ -212,6 +237,18 @@ export function Footer() {
             <Link href="/additions">Additions</Link>
             <Link href="/commercial">Commercial Exteriors</Link>
             <Link href="/projects">Our Work</Link>
+            <Link
+              href={FINANCING_HREF}
+              onClick={() =>
+                trackFinancingClick({
+                  location: "footer",
+                  destination: "financing_page",
+                  cta_label: "Financing",
+                })
+              }
+            >
+              Financing
+            </Link>
             <Link href="/about">About</Link>
             <Link href={CONTACT_HREF}>Contact</Link>
             <Link href="/service-areas">Service Areas</Link>

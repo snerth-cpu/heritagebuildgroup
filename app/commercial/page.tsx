@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AssetPanel, PageHero, Process, ProjectCTA, SectionHead } from "@/components/ui";
 import { JsonLd, ServiceAreaLinks } from "@/components/seo";
+import { FinancingCompact } from "@/components/financing";
 import { ESTIMATE_HREF, SITE_URL, absoluteUrl, pageMetadata } from "@/lib/seo";
 
 const TITLE = "Commercial Metal Roofing & Siding Pittsburgh, PA | HBG Construction";
@@ -123,6 +124,7 @@ export default function Page() {
               </nav>
             </div>
           </div>
+          <FinancingCompact context="commercial exterior work" />
           <AssetPanel kind="commercial" className="wide-visual" />
         </div>
       </section>

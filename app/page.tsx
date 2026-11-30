@@ -14,6 +14,7 @@ import {
   HOME_DESCRIPTION,
   SERVICE_AREA_SHORT,
 } from "@/lib/seo";
+import { FinancingCta, FinancingHomeSection } from "@/components/financing";
 
 export const metadata = pageMetadata({
   title: HOME_TITLE,
@@ -63,6 +64,9 @@ export default function Home() {
           <div className="button-row">
             <Button href={ESTIMATE_HREF} light>REQUEST A QUOTE</Button>
             <PhoneLink className="text-button" prefix="CALL " />
+            <FinancingCta location="homepage_section" className="text-button">
+              FINANCING
+            </FinancingCta>
           </div>
         </div>
       </section>
@@ -106,6 +110,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <FinancingHomeSection />
 
       <section className="home-transformation">
         <div className="wrap">

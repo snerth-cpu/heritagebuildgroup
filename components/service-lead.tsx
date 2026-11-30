@@ -16,6 +16,7 @@ import {
   estimateHrefForService,
 } from "@/lib/services";
 import { PhoneLink } from "@/components/phone-link";
+import { FinancingCompact } from "@/components/financing";
 
 const LEAD_PROCESS = [
   ["01", "Tell us about the project", "Share the building, ZIP code, and what you need."],
@@ -62,6 +63,7 @@ export function ServiceLeadPage({
             </div>
           </div>
         </div>
+        <FinancingCompact context={service.navLabel.toLowerCase()} />
         {children}
         {service.photos.map((photo) => (
           <figure
