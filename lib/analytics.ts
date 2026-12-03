@@ -1,3 +1,5 @@
+import { projectTypeFromServiceSlug } from "@/lib/estimate/types";
+
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_ID || "G-JJ9HCGZZEM";
 
@@ -252,6 +254,112 @@ export function trackFinancingClick(extra?: GaEventParams) {
     ...readAttribution(),
     ...extra,
   });
+}
+
+const SENSITIVE_ANALYTICS_VALUE =
+  /(?:gclid|gbraid|wbraid|fbclid|msclkid|dclid|ttclid)|@[a-z0-9.-]+\.[a-z]{2,}|\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}/i;
+
+export type EstimateCtaClickInput = {
+  href: string;
+  origin: string;
+  sourcePathname: string;
+  placement: string;
+  linkText: string;
+};
+
+/** Pathname only. Query strings and hashes can carry click IDs, so they stay off the event. */
+export function sourcePagePath(pathname: string) {
+  const raw = pathname.trim().split(/[?#]/)[0] || "/";
+  if (!raw.startsWith("/") || raw.startsWith("//")) return "/";
+  const collapsed = raw.replace(/\/{2,}/g, "/");
+  if (collapsed.length > 1) return collapsed.replace(/\/+$/, "");
+  return "/";
+}
+
+export function isEstimatePage(pathname: string) {
+  return sourcePagePath(pathname) === "/estimate";
+}
+
+function knownServiceSlug(value: string | null | undefined) {
+  if (!value) return undefined;
+  const slug = value.trim().toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 64) return undefined;
+  if (!projectTypeFromServiceSlug(slug)) return undefined;
+  return slug;
+}
+
+function serviceSlugFromPathname(pathname: string) {
+  const path = sourcePagePath(pathname);
+  const match = path.match(/^\/([a-z0-9]+(?:-[a-z0-9]+)*)$/);
+  return knownServiceSlug(match?.[1]);
+}
+
+function normalizeLinkText(raw: string) {
+  return raw.replace(/[↗→]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+}
+
+function normalizePlacement(value: string) {
+  const placement = value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 40);
+  return placement || "other";
+}
+
+function estimateDestination(href: string, origin: string) {
+  try {
+    const url = new URL(href, origin);
+    if (url.origin !== origin) return null;
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    if (sourcePagePath(url.pathname) !== "/estimate") return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Params for one same-site `/estimate` click, including `?service=` and `#estimate-form`.
+ * Returns null on the estimate page itself, and for any link that is not same-site `/estimate`.
+ * Standard GA4 event only: `send_to` is the GA4 measurement ID, never an Ads conversion label.
+ * No customer details, attribution, or raw click IDs.
+ */
+export function buildEstimateCtaClickParams(input: EstimateCtaClickInput): GaEventParams | null {
+  if (isEstimatePage(input.sourcePathname)) return null;
+  const destination = estimateDestination(input.href, input.origin);
+  if (!destination) return null;
+
+  const service =
+    knownServiceSlug(destination.searchParams.get("service")) ||
+    serviceSlugFromPathname(input.sourcePathname);
+  const linkText = normalizeLinkText(input.linkText);
+  const pagePath = sourcePagePath(input.sourcePathname);
+
+  const params: GaEventParams = {
+    send_to: GA_MEASUREMENT_ID,
+    page_path: pagePath,
+    cta_placement: normalizePlacement(input.placement),
+    // Beacon so the hit survives the navigation to /estimate.
+    transport_type: "beacon",
+  };
+  if (linkText && !SENSITIVE_ANALYTICS_VALUE.test(linkText)) params.link_text = linkText;
+  if (service && !SENSITIVE_ANALYTICS_VALUE.test(service)) params.service_slug = service;
+  if (SENSITIVE_ANALYTICS_VALUE.test(pagePath)) return null;
+  return params;
+}
+
+/**
+ * `estimate_cta_click` is a standard analytics event.
+ * It is not a GA4 key event and not a Google Ads conversion.
+ * `form_start` and `generate_lead` stay on the estimate form.
+ */
+export function trackEstimateCtaClick(input: EstimateCtaClickInput): boolean {
+  const params = buildEstimateCtaClickParams(input);
+  if (!params) return false;
+  trackEvent("estimate_cta_click", params);
+  return true;
 }
 
 /**

@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { captureAttribution, pageContext, readAttribution, trackEvent } from "@/lib/analytics";
+import {
+  captureAttribution,
+  pageContext,
+  readAttribution,
+  trackEstimateCtaClick,
+  trackEvent,
+} from "@/lib/analytics";
 
 function ctaLocation(anchor: Element) {
   if (anchor.closest("footer")) return "footer";
@@ -11,6 +17,17 @@ function ctaLocation(anchor: Element) {
   if (anchor.closest(".contact-options") || anchor.closest(".contact")) return "contact";
   if (anchor.closest(".page-hero")) return "page_hero";
   if (anchor.closest(".cta-band") || anchor.closest(".home-cta")) return "cta_band";
+  return "other";
+}
+
+/** Placement for estimate CTAs. Phone and email clicks keep using `ctaLocation`. */
+function estimateCtaPlacement(anchor: Element) {
+  const base = ctaLocation(anchor);
+  if (base !== "other") return base;
+  if (anchor.closest(".hero") || anchor.closest(".case-hero") || anchor.closest(".simple-hero")) return "page_hero";
+  if (anchor.closest(".service-lead__actions")) return "service_body";
+  if (anchor.closest(".home-services__cta")) return "services";
+  if (anchor.closest(".financing-home") || anchor.closest(".financing-compact")) return "financing";
   return "other";
 }
 
@@ -45,9 +62,10 @@ function leadEventParams(extra?: Record<string, string | undefined>) {
 }
 
 /**
- * Tracks click-to-call / email_click only.
+ * Tracks click-to-call, email_click, and estimate_cta_click.
  * generate_lead is owned by the native estimate form after a confirmed API save —
- * never on page visit, thank-you URL, or legacy Jobber postMessage.
+ * never on page visit, thank-you URL, CTA click, or legacy Jobber postMessage.
+ * estimate_cta_click is a standard GA4 event (not a key event or Ads conversion).
  */
 export function ConversionTracker() {
   useEffect(() => {
@@ -62,20 +80,30 @@ export function ConversionTracker() {
       const href = anchor.href;
       if (!href) return;
       const protocol = protocolFromHref(href);
-      if (protocol !== "tel:" && protocol !== "mailto:") return;
 
-      // click_to_call is the Ads/GA4 conversion name; phone clicks are not tracked calls.
+      // click_to_call is the Ads/GA4 event name; phone clicks are not tracked calls.
       if (protocol === "tel:") {
         trackEvent("click_to_call", leadEventParams({
           link_url: href,
           location: ctaLocation(anchor),
         }));
-      } else {
+        return;
+      }
+      if (protocol === "mailto:") {
         trackEvent("email_click", leadEventParams({
           link_url: href,
           location: ctaLocation(anchor),
         }));
+        return;
       }
+
+      trackEstimateCtaClick({
+        href,
+        origin: window.location.origin,
+        sourcePathname: window.location.pathname,
+        placement: estimateCtaPlacement(anchor),
+        linkText: anchor.textContent || "",
+      });
     };
 
     document.addEventListener("click", onClick, true);

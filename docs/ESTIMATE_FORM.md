@@ -12,7 +12,7 @@ This branch ships a first-party `/estimate` form aligned with the archived Jobbe
 | `GET /api/leads` | Admin retrieval (`LEADS_ADMIN_TOKEN`) |
 | `lib/estimate/store.ts` | Durable storage (Netlify Blobs or `.data/leads`) |
 | `lib/estimate/email.ts` | Staff notify to scott@ + customer confirmation (Resend or SMTP) |
-| `lib/analytics.ts` | `form_start` + `generate_lead` once per saved id |
+| `lib/analytics.ts` | `estimate_cta_click`, `form_start`, and `generate_lead` once per saved id |
 
 ## Form fields (vs Jobber)
 
@@ -86,17 +86,20 @@ Locally: inspect `.data/leads/` (gitignored).
 - Measurement ID: **`G-JJ9HCGZZEM`** (single tag via `@next/third-parties`).
 - **Production hosts only:** `heritagebuildgroup.com` and `www.heritagebuildgroup.com`, and only when Netlify `CONTEXT=production` (or Vercel `VERCEL_ENV=production`). Netlify Deploy Previews / branch deploys / `*.netlify.app` / `*.vercel.app` do **not** load the tag or send events.
 - `form_start` — first real interaction with the native form (production only).
-- `generate_lead` — **only** after `POST /api/estimate` returns `{ ok: true, id }`, with `sessionStorage` dedupe per submission id. No PII in the event.
+- `estimate_cta_click` — one standard GA4 event when a visitor clicks a same-site link to `/estimate` (including `?service=` and `#estimate-form`) from any page other than `/estimate` itself. Routed only with `send_to` set to the GA4 measurement ID. Parameters are the source `page_path` (pathname only), `cta_placement`, `link_text`, and `service_slug` when the link or source page has a known service. No customer details and no raw click IDs (`gclid`, `gbraid`, `wbraid`). This is **not** a GA4 key event and **not** a Google Ads conversion — do not mark it as a key event or import it into Ads.
+- `generate_lead` — **only** after `POST /api/estimate` returns `{ ok: true, id }`, with `sessionStorage` dedupe per submission id. No PII in the event. A CTA click does not fire it.
 - Direct visits to `/estimate?submitted=…` or any thank-you URL do **not** fire `generate_lead`.
 - Import GA4 `generate_lead` as the Google Ads primary conversion. **Do not** add a parallel primary `AW-` conversion for the same submit. No campaign/budget changes in this PR.
-- Website **phone-call** conversions use a separate Google Ads action (“Calls to a phone number on your website”) — see `docs/GOOGLE_ADS_PHONE_CALLS.md`. That does not replace `generate_lead`.
+- Website **phone-call** conversions use a separate Google Ads action (“Calls to a phone number on your website”) — see `docs/GOOGLE_ADS_PHONE_CALLS.md`. That does not replace `generate_lead`. `click_to_call` and `email_click` are unchanged.
 
 ### Tag Assistant checks
 
-1. Open `/estimate`, interact → one `form_start`.
-2. Submit a labeled TEST lead → one `generate_lead` with `lead_source: native_form_save`.
-3. Reload / revisit success URL → **no** second `generate_lead`.
-4. Failed validation → no `generate_lead`.
+1. From a service page such as `/metal-roofing`, click one estimate CTA → one `estimate_cta_click` and no `generate_lead`. Stop on `/estimate` without typing.
+2. Open `/estimate`, interact → one `form_start`.
+3. Submit a labeled TEST lead → one `generate_lead` with `lead_source: native_form_save`.
+4. Reload / revisit success URL → **no** second `generate_lead`.
+5. Failed validation → no `generate_lead`.
+6. Clicks on `/estimate` itself (including the project-type links) → no `estimate_cta_click`.
 
 ## Email setup (Resend) — so Scott + the customer both get mail
 
