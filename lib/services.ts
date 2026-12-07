@@ -165,19 +165,19 @@ export const leadServices: LeadService[] = [
     path: "/metal-siding",
     navLabel: "Metal Siding",
     cardTitle: "METAL SIDING",
-    cardCopy: "Supply and install metal siding for homes, barns, and commercial walls—including board-and-batten.",
+    cardCopy: "Professional metal siding installation for homes, barns, and commercial walls—including board-and-batten.",
     cardKind: "siding",
     headline: "Metal Siding Installation & Replacement",
     heroTitle: "METAL SIDING INSTALLATION & REPLACEMENT.",
-    kicker: "METAL SIDING • SUPPLY & INSTALL",
-    heroCopy: `We supply and install metal siding—including board-and-batten—for homes and working buildings across ${LEAD_SERVICE_AREA}.`,
+    kicker: "METAL SIDING • INSTALLATION",
+    heroCopy: `HBG Construction specializes in professional metal siding installation, providing a complete solution from material sourcing through installation. We install board-and-batten and other metal siding on homes and working buildings across ${LEAD_SERVICE_AREA}.`,
     heroKind: "siding",
     heroContain: true,
     metaTitle: "Metal Siding Installation & Replacement",
     metaDescription: `Metal siding supply, installation, and replacement in ${LEAD_SERVICE_AREA}. Board-and-batten and metal wall panels by HBG Construction.`,
     lead: "Metal siding updates an exterior with a durable finish and clean lines.",
     body: [
-      "We supply and install the wall system—panels, openings, corners, and trim—so the finished wall reads as one job.",
+      "We install the wall system—panels, openings, corners, and trim—so the finished wall reads as one job.",
       "For homes, board-and-batten is a common residential look. For commercial walls, we plan large surfaces for a consistent finish.",
       "Replacing siding on an existing barn is different from building a new pole building. If you need a new structure, see Pole Buildings.",
     ],
@@ -218,9 +218,9 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you supply and install metal siding?",
+        question: "Do you install metal siding?",
         answer:
-          "Yes. We supply and install metal siding, including board-and-batten. Say if you need installation only or materials only.",
+          "HBG Construction specializes in professional metal siding installation, providing a complete solution from material sourcing through installation. Board-and-batten is part of that installed wall system.",
       },
       {
         question: "Is barn siding the same as a new pole building?",
