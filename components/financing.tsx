@@ -17,6 +17,7 @@ import { ESTIMATE_HREF } from "@/lib/seo";
 import { Button } from "@/components/ui";
 
 type FinancingLocation =
+  | "homepage_hero"
   | "homepage_section"
   | "nav"
   | "footer"
@@ -37,6 +38,8 @@ type FinancingCtaProps = {
 
 function utmForLocation(location: FinancingLocation) {
   switch (location) {
+    case "homepage_hero":
+      return "web_pre_qual_home_hero";
     case "homepage_section":
       return "web_pre_qual_home";
     case "service_compact":
