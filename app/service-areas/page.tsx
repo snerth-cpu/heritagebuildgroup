@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 });
 
 const descriptions = [
-  "Our primary market for standing seam metal roofing, metal siding, pole buildings, and commercial exterior projects.",
+  "Our primary market for exposed-fastener and standing seam metal roofing, metal siding, pole buildings, and commercial exterior projects.",
   "Metal roofing and siding for homes, commercial properties, and growing areas north of Pittsburgh.",
   "Residential and commercial roofing, siding, and post-frame work for suburban, small-town, and rural properties.",
   "Durable metal roofing, siding, and buildings for homes, businesses, and working properties across Mercer County.",
@@ -58,7 +58,7 @@ export default function Page() {
         <div className="location-copy__grid">
           <article>
             <h2>Residential metal exteriors</h2>
-            <p>Metal roofing and siding—including residential board-and-batten—can last a long time and give a home a cleaner look. We plan the work around what is already there.</p>
+            <p>Metal roofing and siding for homes, including exposed-fastener metal roofs and residential board-and-batten. We plan the work around what is already there.</p>
           </article>
           <article>
             <h2>Pole buildings and barns</h2>

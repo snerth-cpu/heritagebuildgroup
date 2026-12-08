@@ -8,11 +8,9 @@ import { serviceCategories } from "@/lib/service-categories";
 import { PhoneLink } from "@/components/phone-link";
 import {
   pageMetadata,
-  BUSINESS_TRUST_LINE,
   ESTIMATE_HREF,
   HOME_TITLE,
   HOME_DESCRIPTION,
-  SERVICE_AREA_SHORT,
 } from "@/lib/seo";
 import { FinancingCta, FinancingHomeSection } from "@/components/financing";
 
@@ -51,23 +49,28 @@ export default function Home() {
         </div>
         <div className="hero__shade" />
         <div className="wrap hero__content">
-          <p className="eyebrow">{SERVICE_AREA_SHORT.toUpperCase()}</p>
-          <h1 className="hero__brand">
+          <div className="hero__brand">
             <Mark size="hero" priority />
-            <span className="visually-hidden">HBG Construction</span>
+          </div>
+          <h1 className="hero__headline">
+            <span>Exceptional Craftsmanship.</span>
+            <span>Built to Last.</span>
           </h1>
-          <p className="hero__offer">Roofing, Siding &amp; Contracting</p>
           <p className="hero__copy">
-            Serving Western Pennsylvania and Northeast Ohio.
+            Professional roofing, siding and exterior construction serving Western Pennsylvania and Northeast Ohio.
           </p>
-          <p className="hero__trust">{BUSINESS_TRUST_LINE}</p>
           <div className="button-row">
-            <Button href={ESTIMATE_HREF} light>REQUEST A QUOTE</Button>
-            <PhoneLink className="text-button" prefix="CALL " />
-            <FinancingCta location="homepage_section" className="text-button">
-              FINANCING
+            <Button href={ESTIMATE_HREF} light>REQUEST A FREE ESTIMATE</Button>
+            <FinancingCta location="homepage_hero" className="text-button">
+              EXPLORE FINANCING
             </FinancingCta>
           </div>
+          <ul className="hero__signals">
+            <li>Skilled Craftsmanship</li>
+            <li>Quality Materials</li>
+            <li>Fully Insured</li>
+            <li>Financing Available</li>
+          </ul>
         </div>
       </section>
 
@@ -148,12 +151,15 @@ export default function Home() {
       </section>
 
       <section className="why wrap">
-        <div className="home-heading">
+        <div className="home-heading home-heading--split">
           <div>
             <Mark size="section" className="brand--ink" />
             <p className="eyebrow">WHY HBG</p>
             <h2>STRAIGHTFORWARD FROM QUOTE TO FINISH.</h2>
           </div>
+          <p className="home-intro">
+            At HBG Construction, we combine experienced Amish craftsmanship with professional project management, quality materials and clear communication. Our commitment is to deliver exceptional results, lasting value and a seamless experience from the initial estimate to project completion.
+          </p>
         </div>
         <div className="why__grid">
           <article>
@@ -164,7 +170,7 @@ export default function Home() {
           <article>
             <span>02</span>
             <h3>LICENSED &amp; INSURED</h3>
-            <p>PA registered and fully insured, with one crew standard from start to finish.</p>
+            <p>PA registered and fully insured, HIC #PA223621, with one crew standard from start to finish.</p>
           </article>
           <article>
             <span>03</span>
@@ -194,10 +200,10 @@ export default function Home() {
           <div>
             <Mark size="cta" />
             <p className="eyebrow">NEXT STEP</p>
-            <h2>REQUEST A QUOTE.</h2>
+            <h2>REQUEST A FREE ESTIMATE.</h2>
           </div>
           <div className="button-row">
-            <Button href={ESTIMATE_HREF} light>REQUEST A QUOTE</Button>
+            <Button href={ESTIMATE_HREF} light>REQUEST A FREE ESTIMATE</Button>
             <PhoneLink className="text-button text-button--on-dark" prefix="CALL " />
           </div>
         </div>

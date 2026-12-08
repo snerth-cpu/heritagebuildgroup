@@ -13,6 +13,7 @@ export type StoredPhoto = {
   filename: string;
   contentType: string;
   bytes: Uint8Array;
+  kind?: "photo" | "blueprint";
 };
 
 export type StorageBackend =
@@ -36,7 +37,7 @@ export class LeadStorageError extends Error {
 }
 
 type BlobStore = {
-  get: (key: string, options?: { type?: string }) => Promise<string | null>;
+  get: (key: string, options?: { type?: string }) => Promise<string | ArrayBuffer | null>;
   set: (
     key: string,
     value: string | ArrayBuffer,
@@ -271,11 +272,22 @@ async function blobsSet(store: BlobStore, key: string, value: string | ArrayBuff
 }
 
 async function blobsGet(store: BlobStore, key: string) {
-  return withTimeout(
+  const value = await withTimeout(
     Promise.resolve(store.get(key, { type: "text" })),
     BLOBS_OP_TIMEOUT_MS,
     `blobs.get(${key})`,
   );
+  return typeof value === "string" ? value : null;
+}
+
+async function blobsGetBytes(store: BlobStore, key: string) {
+  const value = await withTimeout(
+    Promise.resolve(store.get(key, { type: "arrayBuffer" })),
+    BLOBS_OP_TIMEOUT_MS,
+    `blobs.get(${key})`,
+  );
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  return null;
 }
 
 async function streamToText(stream: ReadableStream<Uint8Array>) {
@@ -300,16 +312,26 @@ async function vercelPut(key: string, body: string | Buffer, contentType: string
   );
 }
 
-async function vercelGetText(key: string): Promise<string | null> {
+async function vercelGetResult(key: string) {
   const { get } = await import("@vercel/blob");
   const pathname = `${VERCEL_BLOB_PREFIX}${key}`;
-  const result = await withTimeout(
+  return withTimeout(
     get(pathname, { access: "private", useCache: false }),
     BLOBS_OP_TIMEOUT_MS * 2,
     `vercel.blob.get(${key})`,
   );
+}
+
+async function vercelGetText(key: string): Promise<string | null> {
+  const result = await vercelGetResult(key);
   if (!result || result.statusCode !== 200 || !result.stream) return null;
   return streamToText(result.stream);
+}
+
+async function vercelGetBytes(key: string): Promise<Uint8Array | null> {
+  const result = await vercelGetResult(key);
+  if (!result || result.statusCode !== 200 || !result.stream) return null;
+  return new Uint8Array(await new Response(result.stream).arrayBuffer());
 }
 
 async function readIndex(backend: ResolvedBackend): Promise<string[]> {
@@ -392,6 +414,7 @@ export async function saveLead(
         filename: safeName,
         contentType: file.contentType,
         size: file.bytes.byteLength,
+        kind: file.kind,
       });
     }
 
@@ -443,6 +466,41 @@ export async function updateLead(lead: LeadRecord): Promise<LeadRecord> {
     throw new LeadStorageError("update_failed", "Could not update the lead record.", errText(error));
   }
   return lead;
+}
+
+function leadFileIsSafe(id: string, key: string, lead: LeadRecord) {
+  if (!lead.photos.some((photo) => photo.key === key)) return false;
+  if (!key.startsWith(`photos/${id}/`) || key.includes("..") || key.includes("\\")) return false;
+  return true;
+}
+
+/** Read one stored upload for an existing lead. Returns null unless the key belongs to that lead. */
+export async function readLeadFile(
+  id: string,
+  key: string,
+): Promise<{ bytes: Uint8Array; contentType: string; filename: string } | null> {
+  const lead = await getLead(id);
+  if (!lead || !leadFileIsSafe(id, key, lead)) return null;
+  const photo = lead.photos.find((item) => item.key === key);
+  if (!photo) return null;
+
+  const backend = await requireBackend().catch(() => null);
+  if (!backend) return null;
+
+  let bytes: Uint8Array | null = null;
+  if (backend.kind === "netlify") bytes = await blobsGetBytes(backend.store, key);
+  else if (backend.kind === "vercel") bytes = await vercelGetBytes(key);
+  else {
+    try {
+      const relative = key.slice(`photos/${id}/`.length);
+      if (!relative || relative.includes("/") || relative.includes("..")) return null;
+      bytes = await readFile(path.join(localRoot(), "photos", id, relative));
+    } catch {
+      return null;
+    }
+  }
+  if (!bytes) return null;
+  return { bytes, contentType: photo.contentType, filename: photo.filename };
 }
 
 export async function getLead(id: string): Promise<LeadRecord | null> {

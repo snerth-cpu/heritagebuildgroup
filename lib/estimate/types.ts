@@ -14,6 +14,7 @@ export const PROJECT_TYPES = [
   "window_door_replacement",
   "decks",
   "additions_renovations",
+  "commercial",
   "other",
 ] as const;
 
@@ -37,6 +38,8 @@ export type LeadPhoto = {
   filename: string;
   contentType: string;
   size: number;
+  /** Distinguishes job photos from blueprint PDFs. Older leads omit this. */
+  kind?: "photo" | "blueprint";
 };
 
 export type LeadRecord = {
@@ -51,7 +54,11 @@ export type LeadRecord = {
   state?: string;
   zip: string;
   projectType: ProjectType;
+  /** Optional customer timeline. Absent on leads saved before this field existed. */
+  timeline?: string;
   description: string;
+  /** True when the customer asked to hear about financing. Absent means they did not. */
+  financingInterest?: boolean;
   consent: true;
   attribution: LeadAttribution;
   photos: LeadPhoto[];
@@ -77,8 +84,10 @@ export type EstimateFieldErrors = Partial<
     | "state"
     | "zip"
     | "projectType"
+    | "timeline"
     | "description"
     | "photos"
+    | "blueprints"
     | "consent"
     | "form"
     | "detail",
@@ -96,31 +105,47 @@ export const PROJECT_TYPE_LABELS: Record<ProjectType, string> = {
   window_replacement: "Window Replacement",
   door_replacement: "Exterior Door Replacement",
   garage_door: "Garage Door Installation / Replacement",
-  pole_building: "Pole Buildings",
-  garage: "Garages",
+  pole_building: "Pole Building",
+  garage: "Garage",
   pole_buildings_garages: "Pole Buildings & Garages",
   board_and_batten: "Barn Siding",
   window_door_replacement: "Windows & Doors",
   decks: "Decks",
-  additions_renovations: "Additions & Renovations",
+  additions_renovations: "Additions",
+  commercial: "Commercial Exteriors",
   other: "Other",
 };
 
-/**
- * Ordered options shown on the estimate form.
- * Legacy types remain valid in PROJECT_TYPES for stored leads.
- */
-export const ESTIMATE_FORM_PROJECT_TYPES: ProjectType[] = [
-  "metal_roofing",
-  "shingle_roofing",
-  "metal_siding",
-  "vinyl_siding",
-  "pole_buildings_garages",
-  "decks",
-  "additions_renovations",
-  "window_door_replacement",
-  "other",
+/** Optional timeline choices. Values are stored; labels are what customers see. */
+export const TIMELINE_OPTIONS = [
+  { value: "ready", label: "Ready to start" },
+  { value: "30_days", label: "Within 30 days" },
+  { value: "1_3_months", label: "1–3 months" },
+  { value: "3_6_months", label: "3–6 months" },
+  { value: "planning", label: "Planning / researching" },
+] as const;
+
+export type TimelineValue = (typeof TIMELINE_OPTIONS)[number]["value"];
+
+export function timelineLabel(value?: string) {
+  return TIMELINE_OPTIONS.find((option) => option.value === value)?.label;
+}
+
+/** Grouped options for the estimate dropdown. Legacy types stay valid for stored leads. */
+export const ESTIMATE_FORM_GROUPS: { label: string; types: ProjectType[] }[] = [
+  { label: "Roofing", types: ["metal_roofing", "shingle_roofing"] },
+  { label: "Siding", types: ["metal_siding", "vinyl_siding", "fiber_cement_siding"] },
+  {
+    label: "Windows & Doors",
+    types: ["window_replacement", "door_replacement", "garage_door"],
+  },
+  { label: "Buildings & Garages", types: ["pole_building", "board_and_batten", "garage"] },
+  { label: "Other", types: ["additions_renovations", "commercial", "other"] },
 ];
+
+export const ESTIMATE_FORM_PROJECT_TYPES: ProjectType[] = ESTIMATE_FORM_GROUPS.flatMap(
+  (group) => group.types,
+);
 
 /** Map site service slugs → form project type. */
 export function projectTypeFromServiceSlug(slug?: string | null): ProjectType | undefined {
@@ -128,24 +153,29 @@ export function projectTypeFromServiceSlug(slug?: string | null): ProjectType | 
     case "metal-roofing":
       return "metal_roofing";
     case "metal-siding":
-    case "barn-siding":
       return "metal_siding";
+    case "barn-siding":
+      return "board_and_batten";
     case "pole-buildings":
+      return "pole_building";
     case "garages":
-      return "pole_buildings_garages";
+      return "garage";
     case "shingle-roofing":
       return "shingle_roofing";
     case "vinyl-siding":
       return "vinyl_siding";
     case "fiber-cement-siding":
-      return "other";
+      return "fiber_cement_siding";
     case "window-replacement":
+      return "window_replacement";
     case "door-replacement":
-      return "window_door_replacement";
+      return "door_replacement";
     case "garage-doors":
-      return "other";
+      return "garage_door";
     case "additions":
       return "additions_renovations";
+    case "commercial":
+      return "commercial";
     default:
       return undefined;
   }

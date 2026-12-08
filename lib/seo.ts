@@ -99,7 +99,7 @@ export const localBusinessSchema = {
   logo: absoluteUrl("/brand/hbg-primary.png"),
   image: absoluteUrl(SOCIAL_IMAGE),
   description:
-    `HBG Construction supplies and installs metal roofing and metal siding, and builds pole buildings and detached garages in ${SERVICE_AREA_REGION}.`,
+    `HBG Construction installs metal roofing and metal siding, and builds pole buildings and detached garages in ${SERVICE_AREA_REGION}.`,
   areaServed: [
     { "@type": "AdministrativeArea", name: "Western Pennsylvania" },
     { "@type": "City", name: "Pittsburgh", containedInPlace: { "@type": "State", name: "Pennsylvania" } },
@@ -113,6 +113,8 @@ export const localBusinessSchema = {
   knowsAbout: [
     "Metal roofing",
     "Standing seam metal roofing",
+    "Exposed-fastener metal roofing",
+    "Residential exposed-fastener metal roofing",
     "Metal siding",
     "Residential board-and-batten metal siding",
     "Barn siding replacement",

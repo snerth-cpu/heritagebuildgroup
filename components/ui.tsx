@@ -60,8 +60,8 @@ const projectImages: Record<string, { src: string; alt: string; position?: strin
 export function Button({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
   return <Link href={href} className={`button ${light ? "button--light" : ""}`}>{children}<span>↗</span></Link>;
 }
-export function SectionHead({ kicker, title, copy }: { kicker: string; title: string; copy?: string }) {
-  return <div className="section-head"><p className="eyebrow">{kicker}</p><h2>{title}</h2>{copy && <p className="section-copy">{copy}</p>}</div>;
+export function SectionHead({ kicker, title, copy, id }: { kicker: string; title: string; copy?: string; id?: string }) {
+  return <div className="section-head"><p className="eyebrow">{kicker}</p><h2 id={id}>{title}</h2>{copy && <p className="section-copy">{copy}</p>}</div>;
 }
 const REPRESENTATIVE_KINDS = new Set(["shingle", "vinyl", "fiber", "windows", "doors", "garageDoor"]);
 
@@ -71,12 +71,14 @@ export function AssetPanel({
   className = "",
   contain = false,
   caption,
+  priority = false,
 }: {
   kind?: string;
   label?: string;
   className?: string;
   contain?: boolean;
   caption?: string;
+  priority?: boolean;
 }) {
   const image = projectImages[kind] || projectImages.finished;
   const showCaption =
@@ -85,7 +87,7 @@ export function AssetPanel({
   if (contain) {
     return (
       <figure className={`asset-panel asset-panel--${kind} asset-panel--contain ${className}`}>
-        <Image className="asset-panel__photo" src={image.src} alt={image.alt} width={1024} height={768} sizes="(max-width: 800px) 100vw, 60vw" />
+        <Image className="asset-panel__photo" src={image.src} alt={image.alt} width={1024} height={768} sizes="(max-width: 800px) 100vw, 60vw" priority={priority || kind === "hero"} />
         {label && <span>{label}</span>}
         {showCaption ? <figcaption className="asset-panel__caption">{showCaption}</figcaption> : null}
       </figure>
@@ -98,7 +100,7 @@ export function AssetPanel({
         alt={image.alt}
         fill
         sizes={kind === "hero" ? "100vw" : "(max-width: 800px) 100vw, 60vw"}
-        priority={kind === "hero"}
+        priority={priority || kind === "hero"}
         style={{ objectFit: "cover", objectPosition: image.position || "center" }}
       />
       {label && <span>{label}</span>}
@@ -116,6 +118,8 @@ type PageHeroProps = {
   estimateHref?: string;
   estimateLabel?: string;
   showCall?: boolean;
+  /** Tighter hero so the estimate button stays in the first screen. */
+  service?: boolean;
 };
 
 export function PageHero({
@@ -127,9 +131,10 @@ export function PageHero({
   estimateHref = ESTIMATE_HREF,
   estimateLabel = "REQUEST A QUOTE",
   showCall = false,
+  service = false,
 }: PageHeroProps) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero${service ? " page-hero--service" : ""}`}>
       <div className="wrap page-hero__grid">
         <div>
           <Mark size="cta" className="brand--on-dark" />
@@ -143,7 +148,7 @@ export function PageHero({
             ) : null}
           </div>
         </div>
-        <AssetPanel kind={kind} contain={contain} />
+        <AssetPanel kind={kind} contain={contain} priority />
       </div>
     </section>
   );
