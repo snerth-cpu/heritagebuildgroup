@@ -2,7 +2,8 @@ import { AssetPanel, Button, PageHero, Process, ProjectCTA, SectionHead } from "
 import { ServiceAreaLinks } from "@/components/seo";
 import { FinancingCompact } from "@/components/financing";
 import Link from "next/link";
-import { ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
+import { estimateHrefForService } from "@/lib/services";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Home Additions Pittsburgh PA | Room & Structure Expansions",
@@ -35,7 +36,7 @@ export default function Page() {
               <Link className="text-link" href="/garages">garages</Link>.
             </p>
             <div className="button-row service-lead__actions">
-              <Button href={ESTIMATE_HREF}>REQUEST A FREE ESTIMATE</Button>
+              <Button href={estimateHrefForService("additions")}>REQUEST A FREE ESTIMATE</Button>
             </div>
           </div>
         </div>
@@ -56,7 +57,7 @@ export default function Page() {
       </section>
       <ServiceAreaLinks heading="Addition service areas" />
       <Process />
-      <ProjectCTA />
+      <ProjectCTA estimateHref={estimateHrefForService("additions")} estimateLabel="REQUEST A FREE ESTIMATE" />
     </>
   );
 }

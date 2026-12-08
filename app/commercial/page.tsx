@@ -2,7 +2,8 @@ import Link from "next/link";
 import { AssetPanel, PageHero, Process, ProjectCTA, SectionHead } from "@/components/ui";
 import { JsonLd, ServiceAreaLinks } from "@/components/seo";
 import { FinancingCompact } from "@/components/financing";
-import { ESTIMATE_HREF, SITE_URL, absoluteUrl, pageMetadata } from "@/lib/seo";
+import { estimateHrefForService } from "@/lib/services";
+import { SITE_URL, absoluteUrl, pageMetadata } from "@/lib/seo";
 
 const TITLE = "Commercial Metal Roofing & Siding Pittsburgh, PA | HBG Construction";
 const DESCRIPTION =
@@ -120,7 +121,7 @@ export default function Page() {
               </p>
               <nav className="inline-links" aria-label="Project photography">
                 <Link href="/projects">View Projects</Link>
-                <Link href={ESTIMATE_HREF}>Request an Estimate</Link>
+                <Link href={estimateHrefForService("commercial")}>Request an Estimate</Link>
               </nav>
             </div>
           </div>
@@ -157,7 +158,7 @@ export default function Page() {
         </div>
       </section>
 
-      <ProjectCTA />
+      <ProjectCTA estimateHref={estimateHrefForService("commercial")} estimateLabel="REQUEST AN ESTIMATE" />
     </>
   );
 }

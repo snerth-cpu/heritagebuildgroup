@@ -27,6 +27,7 @@ const primaryLinks = [
 const lightHeaderPaths = new Set([
   "/about",
   "/estimate",
+  "/estimate/thanks",
   "/projects",
   "/contact",
   "/service-areas",
@@ -194,7 +195,7 @@ export function Header() {
 /** Fixed mobile call + quote bar — hidden on contact and estimate pages. */
 export function MobileContactCta() {
   const pathname = usePathname();
-  const hidden = pathname === CONTACT_HREF || pathname === "/estimate";
+  const hidden = pathname === CONTACT_HREF || pathname === "/estimate" || pathname.startsWith("/estimate/");
 
   useEffect(() => {
     if (hidden) {

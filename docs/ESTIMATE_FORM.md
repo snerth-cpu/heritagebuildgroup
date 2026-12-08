@@ -14,22 +14,24 @@ This branch ships a first-party `/estimate` form aligned with the archived Jobbe
 | `lib/estimate/email.ts` | Staff notify to scott@ + customer confirmation (Resend or SMTP) |
 | `lib/analytics.ts` | `estimate_cta_click`, `form_start`, and `generate_lead` once per saved id |
 
-## Form fields (vs Jobber)
+## Form fields
 
-| Field | Native | Jobber (typical / site mapping) |
+| Field | Required? | Notes |
 | --- | --- | --- |
-| Name | Required (`autocomplete="name"`) | Standard contact |
-| Email | Required (`type="email"`, `autocomplete="email"`) | Standard contact |
-| Phone | Required (`type="tel"`, `autocomplete="tel"`) | Standard contact |
-| Street address | Required (`autocomplete="address-line1"`) | Property address |
-| Apt / unit | Optional (`autocomplete="address-line2"`) | Address line 2 |
-| City / State / ZIP | Required (`address-level2` / `address-level1` / `postal-code`) | Property address |
-| Project type | Required — Metal Roofing, Metal Siding, Barn Siding (Board & Batten), Pole Building, Garage, Window / Door Replacement, Other | Jobber / site service labels |
-| Project details | Required | Request description |
-| Photos | Optional, de-emphasized | Often supported; kept as small add-on |
-| ~~New / replacement / renovation~~ | **Removed** | Not on Jobber parity form |
-| ~~Residential / commercial~~ | **Removed** | Prefer Jobber parity |
-| ~~Timeline / size / budget~~ | **Removed** | Prefer Jobber parity |
+| Full name | Yes | `autocomplete="name"` |
+| Phone | Yes | 10-digit U.S. number, `autocomplete="tel"` |
+| Email | Yes | `autocomplete="email"` |
+| Project ZIP | Yes | 5-digit or ZIP+4 |
+| Project type | Yes | Dropdown of every current HBG service. `?service=` from a service page preselects it; the customer can change it. |
+| Desired timeline | No | Ready to start, 30 days, 1–3 months, 3–6 months, or planning |
+| Project description | No | Free text. No budget field. |
+| Photos | No | JPEG, PNG, WebP, or HEIC. Up to 4, 4 MB each. Type is checked from file contents. |
+| Blueprints | No | PDF only. Up to 2, 8 MB each. Combined uploads capped at 12 MB. |
+| Financing interest | No | Checkbox only. Does not fire `financing_click` or `generate_lead`. |
+
+Street, city, and state stay optional on the API for older clients. They are not on the form. A project budget is not collected.
+
+After a successful save the browser goes to `/estimate/thanks`. That page does not fire `generate_lead`. The event fires once on the form, only after `POST /api/estimate` returns `{ ok: true, id }`. Staff email lists every answer, including blank optional fields, and attaches uploads when they total 10 MB or less. Larger files stay in private storage and are listed with their retrieval key (`GET /api/leads?id=&file=`, admin token required).
 
 ## Address entry (browser autofill)
 
@@ -46,7 +48,7 @@ Browsers (especially mobile Safari/Chrome with saved addresses) can autofill via
 | ZIP | `postal-code` |
 | Name / email / phone | `name` / `email` / `tel` |
 
-Street, city, state, and ZIP remain **required** for manual entry. Apt/unit is optional. No API key or third-party address service is needed.
+The form asks for the project ZIP only. Street, city, and state are not shown. No API key or third-party address service is needed.
 
 ## Environment variables
 
