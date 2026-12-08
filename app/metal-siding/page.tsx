@@ -4,7 +4,6 @@ import { ServiceLeadPage } from "@/components/service-lead";
 import { barnBeforeAfterPrimary } from "@/lib/projects";
 import { getLeadService } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
-import { SectionHead } from "@/components/ui";
 
 const service = getLeadService("metal-siding")!;
 
@@ -18,11 +17,8 @@ export default function Page() {
   return (
     <ServiceLeadPage service={service}>
       <section className="siding-compare siding-compare--embedded">
-        <SectionHead
-          kicker="BOARD-AND-BATTEN"
-          title="BEFORE AND AFTER."
-          copy="Same front elevation—weathered red siding replaced with black vertical metal."
-        />
+        <h3 className="service-work__subhead">Before and after, same front elevation.</h3>
+        <p className="service-work__subcopy">Weathered red siding replaced with black vertical metal on an HBG barn project.</p>
         <div
           className="ba-pair ba-pair--visible ba-pair--hero"
           aria-label={`${barnBeforeAfterPrimary.label} before and after`}

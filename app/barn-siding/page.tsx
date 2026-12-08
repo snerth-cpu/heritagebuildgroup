@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ServiceLeadPage } from "@/components/service-lead";
-import { SectionHead } from "@/components/ui";
 import { barnBeforeAfterPrimary } from "@/lib/projects";
 import { getLeadService } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
@@ -18,11 +17,8 @@ export default function Page() {
   return (
     <ServiceLeadPage service={service}>
       <section className="siding-compare siding-compare--embedded">
-        <SectionHead
-          kicker="EXISTING BARN"
-          title="BEFORE AND AFTER."
-          copy="Same front elevation on an existing barn—siding replacement, not a new building."
-        />
+        <h3 className="service-work__subhead">Before and after, same front elevation.</h3>
+        <p className="service-work__subcopy">Siding replacement on an existing barn—not a new building.</p>
         <div
           className="ba-pair ba-pair--visible ba-pair--hero"
           aria-label={`${barnBeforeAfterPrimary.label} before and after`}

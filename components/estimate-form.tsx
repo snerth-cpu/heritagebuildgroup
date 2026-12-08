@@ -10,22 +10,26 @@ import {
   trackGenerateLeadOnce,
 } from "@/lib/analytics";
 import {
-  ESTIMATE_FORM_PROJECT_TYPES,
+  ESTIMATE_FORM_GROUPS,
   PROJECT_TYPE_LABELS,
+  TIMELINE_OPTIONS,
   projectTypeFromServiceSlug,
   type EstimateFieldErrors,
   type ProjectType,
 } from "@/lib/estimate/types";
-import { normalizePhone } from "@/lib/estimate/validate";
+import {
+  MAX_BLUEPRINTS,
+  MAX_PHOTOS,
+  MAX_UPLOAD_BYTES,
+  normalizePhone,
+} from "@/lib/estimate/validate";
 
 const PHONE_MAX_DIGITS = 10;
 
-/** Digits-only U.S. phone (no country code), capped at 10. */
 function phoneDigitsInput(raw: string) {
   return normalizePhone(raw).slice(0, PHONE_MAX_DIGITS);
 }
 
-/** Format as (XXX) XXX-XXXX while typing; accepts pasted formatted numbers. */
 function formatPhoneInput(raw: string) {
   const digits = phoneDigitsInput(raw);
   if (!digits) return "";
@@ -40,7 +44,9 @@ type FormState = {
   email: string;
   zip: string;
   projectType: ProjectType | "";
+  timeline: string;
   description: string;
+  financingInterest: boolean;
 };
 
 const INITIAL: FormState = {
@@ -49,7 +55,9 @@ const INITIAL: FormState = {
   email: "",
   zip: "",
   projectType: "",
+  timeline: "",
   description: "",
+  financingInterest: false,
 };
 
 function serviceFromSearch() {
@@ -60,6 +68,10 @@ function serviceFromSearch() {
   }
 }
 
+function fileKey(file: File) {
+  return `${file.name}:${file.size}:${file.lastModified}`;
+}
+
 export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
   const formStartSent = useRef(false);
   const startedAt = useRef(Date.now());
@@ -68,15 +80,15 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
     ...INITIAL,
     projectType: projectTypeFromServiceSlug(serviceSlug) || "",
   }));
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [blueprints, setBlueprints] = useState<File[]>([]);
   const [errors, setErrors] = useState<EstimateFieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [submittedId, setSubmittedId] = useState<string | null>(null);
 
   useEffect(() => {
     const fromService = projectTypeFromServiceSlug(serviceSlug);
-    if (fromService) {
-      setValues((prev) => (prev.projectType ? prev : { ...prev, projectType: fromService }));
-    }
+    if (!fromService) return;
+    setValues((prev) => ({ ...prev, projectType: fromService }));
   }, [serviceSlug]);
 
   useEffect(() => {
@@ -118,17 +130,43 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
     });
   };
 
+  const addFiles = (kind: "photos" | "blueprints", list: FileList | null) => {
+    markFormStart();
+    if (!list?.length) return;
+    const incoming = Array.from(list);
+    if (kind === "photos") {
+      setPhotos((prev) => [...prev, ...incoming].slice(0, MAX_PHOTOS));
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next.photos;
+        delete next.form;
+        return next;
+      });
+    } else {
+      setBlueprints((prev) => [...prev, ...incoming].slice(0, MAX_BLUEPRINTS));
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next.blueprints;
+        delete next.form;
+        return next;
+      });
+    }
+  };
+
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
     setSubmitting(true);
     setErrors({});
 
-    // Build from the live form so the honeypot reflects what bots typed.
-    // Consent is granted by submitting after the notice under the button.
     const formData = new FormData(event.currentTarget);
     formData.set("consent", "yes");
     formData.set("_form_started_at", String(startedAt.current));
+    formData.set("financingInterest", values.financingInterest ? "yes" : "");
+    formData.delete("photos");
+    formData.delete("blueprints");
+    photos.forEach((file) => formData.append("photos", file, file.name));
+    blueprints.forEach((file) => formData.append("blueprints", file, file.name));
     formData.set(
       "attribution",
       JSON.stringify({
@@ -145,216 +183,284 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
         | { ok: false; errors?: EstimateFieldErrors }
         | null;
 
-      if (!res.ok || !payload || !payload.ok) {
-        setErrors(
+      if (!res.ok || !payload || !payload.ok || !payload.id) {
+        const nextErrors =
           payload && "errors" in payload && payload.errors
             ? payload.errors
-            : { form: "Something went wrong. Please try again or call us." },
-        );
+            : { form: "Something went wrong. Please try again or call us." };
+        setErrors(nextErrors);
         setSubmitting(false);
+        const first = document.querySelector<HTMLElement>(".field-error, .form-error");
+        first?.closest("label")?.querySelector<HTMLElement>("input, select, textarea")?.focus();
+        document.getElementById("estimate-form")?.scrollIntoView({ block: "start" });
         return;
       }
 
       const id = payload.id;
-      setSubmittedId(id);
-
-      // Fire only after a confirmed successful save — never on click alone.
-      void trackGenerateLeadOnce(id, {
-        ...(values.projectType ? { project_type: values.projectType } : {}),
-        ...(serviceSlug || serviceFromSearch()
-          ? { service_slug: serviceSlug || serviceFromSearch() }
-          : {}),
-      });
-
+      // Fire only after a confirmed save. The thanks page does not fire this event.
       try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("submitted", id);
-        url.searchParams.delete("lead");
-        window.history.replaceState({}, "", `${url.pathname}?${url.searchParams.toString()}${url.hash}`);
+        await trackGenerateLeadOnce(id, {
+          ...(values.projectType ? { project_type: values.projectType } : {}),
+          ...(serviceSlug || serviceFromSearch()
+            ? { service_slug: serviceSlug || serviceFromSearch() }
+            : {}),
+        });
       } catch {
-        /* ignore */
+        /* a tracking failure must not block the confirmation */
       }
+      window.location.assign(`/estimate/thanks?ref=${encodeURIComponent(id.slice(0, 8))}`);
     } catch {
       setErrors({ form: "Network error. Check your connection and try again, or call us." });
-    } finally {
       setSubmitting(false);
     }
   };
 
-  if (submittedId) {
-    return (
-      <div id="estimate-form" className="estimate-form estimate-form--native success" role="status">
-        <span aria-hidden="true">✓</span>
-        <p className="eyebrow">REQUEST RECEIVED</p>
-        <h2>Thanks — we got your estimate request.</h2>
-        <p>
-          A confirmation is on the way to the email you entered. We will also follow up by phone.
-          Reference: <code>{submittedId.slice(0, 8)}</code>
-        </p>
-        <button
-          type="button"
-          className="text-button"
-          onClick={() => {
-            setSubmittedId(null);
-            startedAt.current = Date.now();
-            setValues({
-              ...INITIAL,
-              projectType: projectTypeFromServiceSlug(serviceSlug) || "",
-            });
-            try {
-              const url = new URL(window.location.href);
-              url.searchParams.delete("submitted");
-              window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
-            } catch {
-              /* ignore */
-            }
-          }}
-        >
-          Submit another request
-        </button>
-        <p className="form-note">PA Registered & Fully Insured</p>
-      </div>
-    );
-  }
-
   return (
     <form
       id="estimate-form"
-      className="estimate-form estimate-form--native estimate-form--simple"
+      className="estimate-form estimate-form--native estimate-form--qualify"
       autoComplete="on"
       onSubmit={onSubmit}
       noValidate
       onFocus={markFormStart}
       onPointerDown={markFormStart}
     >
-      <label htmlFor={`${formId}-name`}>
-        Name <span className="req" aria-hidden="true">*</span>
+      <fieldset className="estimate-section">
+        <legend>Your contact details</legend>
+        <div className="estimate-fields">
+          <label className="span-2" htmlFor={`${formId}-name`}>
+            Full name <span className="req" aria-hidden="true">*</span>
+            <input
+              id={`${formId}-name`}
+              name="name"
+              type="text"
+              autoComplete="name"
+              autoCapitalize="words"
+              required
+              value={values.name}
+              onChange={(e) => setField("name", e.target.value)}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? `${formId}-name-err` : undefined}
+            />
+            {errors.name ? (
+              <span id={`${formId}-name-err`} className="field-error">
+                {errors.name}
+              </span>
+            ) : null}
+          </label>
+
+          <label htmlFor={`${formId}-phone`}>
+            Phone number <span className="req" aria-hidden="true">*</span>
+            <input
+              id={`${formId}-phone`}
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              required
+              maxLength={14}
+              value={values.phone}
+              onChange={(e) => setField("phone", formatPhoneInput(e.target.value))}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? `${formId}-phone-err` : undefined}
+            />
+            {errors.phone ? (
+              <span id={`${formId}-phone-err`} className="field-error">
+                {errors.phone}
+              </span>
+            ) : null}
+          </label>
+
+          <label htmlFor={`${formId}-email`}>
+            Email address <span className="req" aria-hidden="true">*</span>
+            <input
+              id={`${formId}-email`}
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              required
+              value={values.email}
+              onChange={(e) => setField("email", e.target.value)}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? `${formId}-email-err` : undefined}
+            />
+            {errors.email ? (
+              <span id={`${formId}-email-err`} className="field-error">
+                {errors.email}
+              </span>
+            ) : null}
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset className="estimate-section">
+        <legend>The project</legend>
+        <div className="estimate-fields">
+          <label htmlFor={`${formId}-zip`}>
+            Project ZIP code <span className="req" aria-hidden="true">*</span>
+            <input
+              id={`${formId}-zip`}
+              name="zip"
+              type="text"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              required
+              maxLength={10}
+              placeholder="16066"
+              value={values.zip}
+              onChange={(e) => setField("zip", e.target.value.replace(/[^\d-]/g, "").slice(0, 10))}
+              aria-invalid={Boolean(errors.zip)}
+              aria-describedby={errors.zip ? `${formId}-zip-err` : undefined}
+            />
+            {errors.zip ? (
+              <span id={`${formId}-zip-err`} className="field-error">
+                {errors.zip}
+              </span>
+            ) : null}
+          </label>
+
+          <label htmlFor={`${formId}-project`}>
+            Project type <span className="req" aria-hidden="true">*</span>
+            <select
+              id={`${formId}-project`}
+              name="projectType"
+              required
+              value={values.projectType}
+              onChange={(e) => setField("projectType", e.target.value as ProjectType | "")}
+              aria-invalid={Boolean(errors.projectType)}
+              aria-describedby={errors.projectType ? `${formId}-project-err` : undefined}
+            >
+              <option value="">Select a service</option>
+              {ESTIMATE_FORM_GROUPS.map((group) => (
+                <optgroup key={group.label} label={group.label}>
+                  {group.types.map((key) => (
+                    <option key={key} value={key}>
+                      {PROJECT_TYPE_LABELS[key]}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+            {errors.projectType ? (
+              <span id={`${formId}-project-err`} className="field-error">
+                {errors.projectType}
+              </span>
+            ) : null}
+          </label>
+
+          <label className="span-2" htmlFor={`${formId}-timeline`}>
+            Desired project timeline <span className="optional">(optional)</span>
+            <select
+              id={`${formId}-timeline`}
+              name="timeline"
+              value={values.timeline}
+              onChange={(e) => setField("timeline", e.target.value)}
+              aria-invalid={Boolean(errors.timeline)}
+            >
+              <option value="">No preference yet</option>
+              {TIMELINE_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            {errors.timeline ? <span className="field-error">{errors.timeline}</span> : null}
+          </label>
+
+          <label className="span-2" htmlFor={`${formId}-description`}>
+            Project description <span className="optional">(optional)</span>
+            <textarea
+              id={`${formId}-description`}
+              name="description"
+              rows={4}
+              value={values.description}
+              onChange={(e) => setField("description", e.target.value)}
+              aria-invalid={Boolean(errors.description)}
+              placeholder="Building type, approximate size, or anything else we should know."
+            />
+            {errors.description ? <span className="field-error">{errors.description}</span> : null}
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset className="estimate-section">
+        <legend>
+          Photos and blueprints <span className="optional">(optional)</span>
+        </legend>
+        <div className="estimate-uploads">
+          <div className="estimate-upload">
+            <label htmlFor={`${formId}-photos`}>
+              Photos
+              <input
+                id={`${formId}-photos`}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif"
+                multiple
+                onChange={(e) => {
+                  addFiles("photos", e.target.files);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            <small>JPEG, PNG, WebP, or HEIC. Up to {MAX_PHOTOS} photos, 4 MB each.</small>
+            {photos.length ? (
+              <ul className="upload-list">
+                {photos.map((file) => (
+                  <li key={fileKey(file)}>
+                    <span>{file.name}</span>
+                    <button type="button" onClick={() => setPhotos((prev) => prev.filter((item) => fileKey(item) !== fileKey(file)))}>
+                      Remove
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {errors.photos ? <span className="field-error">{errors.photos}</span> : null}
+          </div>
+          <div className="estimate-upload">
+            <label htmlFor={`${formId}-blueprints`}>
+              Blueprints
+              <input
+                id={`${formId}-blueprints`}
+                type="file"
+                accept="application/pdf,.pdf"
+                multiple
+                onChange={(e) => {
+                  addFiles("blueprints", e.target.files);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            <small>PDF only. Up to {MAX_BLUEPRINTS} files, 8 MB each. {Math.round(MAX_UPLOAD_BYTES / (1024 * 1024))} MB total with photos.</small>
+            {blueprints.length ? (
+              <ul className="upload-list">
+                {blueprints.map((file) => (
+                  <li key={fileKey(file)}>
+                    <span>{file.name}</span>
+                    <button type="button" onClick={() => setBlueprints((prev) => prev.filter((item) => fileKey(item) !== fileKey(file)))}>
+                      Remove
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {errors.blueprints ? <span className="field-error">{errors.blueprints}</span> : null}
+          </div>
+        </div>
+      </fieldset>
+
+      <label className="consent">
         <input
-          id={`${formId}-name`}
-          name="name"
-          type="text"
-          autoComplete="name"
-          autoCapitalize="words"
-          required
-          value={values.name}
-          onChange={(e) => setField("name", e.target.value)}
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? `${formId}-name-err` : undefined}
+          type="checkbox"
+          name="financingInterest"
+          value="yes"
+          checked={values.financingInterest}
+          onChange={(e) => setField("financingInterest", e.target.checked)}
         />
-        {errors.name ? (
-          <span id={`${formId}-name-err`} className="field-error">
-            {errors.name}
-          </span>
-        ) : null}
+        <span>I&apos;m interested in financing options</span>
       </label>
 
-      <label htmlFor={`${formId}-phone`}>
-        Phone Number <span className="req" aria-hidden="true">*</span>
-        <input
-          id={`${formId}-phone`}
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          required
-          maxLength={14}
-          value={values.phone}
-          onChange={(e) => setField("phone", formatPhoneInput(e.target.value))}
-          aria-invalid={Boolean(errors.phone)}
-          aria-describedby={errors.phone ? `${formId}-phone-err` : undefined}
-        />
-        {errors.phone ? (
-          <span id={`${formId}-phone-err`} className="field-error">
-            {errors.phone}
-          </span>
-        ) : null}
-      </label>
-
-      <label htmlFor={`${formId}-email`}>
-        Email Address <span className="req" aria-hidden="true">*</span>
-        <input
-          id={`${formId}-email`}
-          name="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          required
-          value={values.email}
-          onChange={(e) => setField("email", e.target.value)}
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? `${formId}-email-err` : undefined}
-        />
-        {errors.email ? (
-          <span id={`${formId}-email-err`} className="field-error">
-            {errors.email}
-          </span>
-        ) : null}
-      </label>
-
-      <label htmlFor={`${formId}-zip`}>
-        Project ZIP Code <span className="req" aria-hidden="true">*</span>
-        <input
-          id={`${formId}-zip`}
-          name="zip"
-          type="text"
-          inputMode="numeric"
-          pattern="[0-9]*"
-          autoComplete="postal-code"
-          required
-          maxLength={10}
-          placeholder="16066"
-          value={values.zip}
-          onChange={(e) => setField("zip", e.target.value.replace(/[^\d-]/g, "").slice(0, 10))}
-          aria-invalid={Boolean(errors.zip)}
-          aria-describedby={errors.zip ? `${formId}-zip-err` : undefined}
-        />
-        {errors.zip ? (
-          <span id={`${formId}-zip-err`} className="field-error">
-            {errors.zip}
-          </span>
-        ) : null}
-      </label>
-
-      <label htmlFor={`${formId}-project`}>
-        Project Type <span className="req" aria-hidden="true">*</span>
-        <select
-          id={`${formId}-project`}
-          name="projectType"
-          required
-          value={values.projectType}
-          onChange={(e) => setField("projectType", e.target.value as ProjectType | "")}
-          aria-invalid={Boolean(errors.projectType)}
-          aria-describedby={errors.projectType ? `${formId}-project-err` : undefined}
-        >
-          <option value="">Select…</option>
-          {ESTIMATE_FORM_PROJECT_TYPES.map((key) => (
-            <option key={key} value={key}>
-              {PROJECT_TYPE_LABELS[key]}
-            </option>
-          ))}
-        </select>
-        {errors.projectType ? (
-          <span id={`${formId}-project-err`} className="field-error">
-            {errors.projectType}
-          </span>
-        ) : null}
-      </label>
-
-      <label htmlFor={`${formId}-description`}>
-        Tell Us About Your Project <span className="optional">(optional)</span>
-        <textarea
-          id={`${formId}-description`}
-          name="description"
-          rows={3}
-          value={values.description}
-          onChange={(e) => setField("description", e.target.value)}
-          aria-invalid={Boolean(errors.description)}
-          placeholder="Building type, approximate size, or anything else we should know."
-        />
-        {errors.description ? <span className="field-error">{errors.description}</span> : null}
-      </label>
-
-      {/* Honeypot — visually hidden, not tabbable for assistive tech */}
       <div className="hp" aria-hidden="true">
         <label htmlFor={`${formId}-company`}>Company website</label>
         <input

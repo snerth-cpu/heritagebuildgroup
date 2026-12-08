@@ -102,7 +102,7 @@ export async function handleEstimatePost(request: Request) {
     return json({ ok: false, errors: { form: "Invalid form submission." } }, 400);
   }
 
-  const validated = validateEstimateFormData(form);
+  const validated = await validateEstimateFormData(form);
   if (!validated.ok) {
     return json({ ok: false, errors: validated.errors }, validated.status);
   }
@@ -112,10 +112,11 @@ export async function handleEstimatePost(request: Request) {
   const createdAt = new Date().toISOString();
 
   const photoPayload = await Promise.all(
-    data.photos.map(async (file) => ({
-      filename: file.name || "photo.jpg",
-      contentType: file.type || "application/octet-stream",
-      bytes: new Uint8Array(await file.arrayBuffer()),
+    data.uploads.map(async (upload) => ({
+      filename: upload.filename,
+      contentType: upload.contentType,
+      kind: upload.kind,
+      bytes: new Uint8Array(await upload.file.arrayBuffer()),
     })),
   );
 
@@ -131,7 +132,9 @@ export async function handleEstimatePost(request: Request) {
     state: data.state,
     zip: data.zip,
     projectType: data.projectType,
+    timeline: data.timeline,
     description: data.description,
+    financingInterest: data.financingInterest,
     consent: true,
     attribution: data.attribution,
     emailStatus: "skipped",
@@ -146,7 +149,7 @@ export async function handleEstimatePost(request: Request) {
     // Still notify by email so the inquiry is not invisible to the business, but do NOT
     // report website success without durable storage (requirement: save before success UI).
     const emailOnly: LeadRecord = { ...draft, photos: [] };
-    const emails = await notifyEstimateEmails(emailOnly);
+    const emails = await notifyEstimateEmails(emailOnly, photoPayload);
     console.error("[estimate] durable storage failed; emailed as emergency notify only", {
       id,
       storage: error instanceof LeadStorageError ? error.code : "unknown",
@@ -159,7 +162,7 @@ export async function handleEstimatePost(request: Request) {
   }
 
   // Email is best-effort after a successful save — never roll back or fail the request.
-  const emails = await notifyEstimateEmails(saved);
+  const emails = await notifyEstimateEmails(saved, photoPayload);
   const withEmail: LeadRecord = {
     ...saved,
     emailStatus: emails.staff.status,

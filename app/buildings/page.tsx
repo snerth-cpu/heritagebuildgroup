@@ -44,7 +44,7 @@ export default function Page() {
               Custom buildings planned around how you use the property—then finished with a durable exterior when metal roofing or siding is part of the job.
             </p>
             <div className="button-row page-hero__actions">
-              <Button href={ESTIMATE_HREF}>REQUEST AN ESTIMATE</Button>
+              <Button href={ESTIMATE_HREF}>REQUEST A FREE ESTIMATE</Button>
             </div>
           </div>
           <AssetPanel kind="pole" />
@@ -87,7 +87,7 @@ export default function Page() {
       </section>
 
       <ServiceAreaLinks heading="Building construction service areas" />
-      <ProjectCTA />
+      <ProjectCTA title="REQUEST A FREE ESTIMATE." estimateLabel="REQUEST A FREE ESTIMATE" />
     </>
   );
 }

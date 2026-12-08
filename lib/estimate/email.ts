@@ -1,5 +1,8 @@
 import { BUSINESS_PHONE } from "@/lib/seo";
-import { PROJECT_TYPE_LABELS, type LeadRecord } from "./types";
+import type { StoredPhoto } from "./store";
+import { PROJECT_TYPE_LABELS, timelineLabel, type LeadRecord } from "./types";
+
+const MAX_EMAIL_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 
 export type EmailResult = { status: "sent" | "skipped" | "failed"; error?: string };
 
@@ -8,27 +11,44 @@ export type NotifyEmailsResult = {
   customer: EmailResult;
 };
 
-function leadEmailBody(lead: LeadRecord) {
+function fileLines(lead: LeadRecord, attached: boolean) {
+  if (!lead.photos.length) return ["Files: none"];
+  const note = attached
+    ? "Files are attached to this email and stored with the lead."
+    : "Files are stored with the lead and were not attached to this email. Retrieve each file with the admin token: GET /api/leads?id=" +
+      lead.id +
+      "&file=<key>";
+  return [
+    note,
+    ...lead.photos.map(
+      (photo) =>
+        `- ${photo.filename} (${photo.kind || "file"}, ${photo.contentType}, ${photo.size} bytes, key ${photo.key})`,
+    ),
+  ];
+}
+
+/** Full staff notification. Every customer answer is listed, including fields left blank. */
+export function staffLeadEmailText(lead: LeadRecord, filesAttached = false) {
   const lines = [
     `New estimate request (${lead.id})`,
     `Submitted: ${lead.createdAt}`,
     "",
-    `Name: ${lead.name}`,
+    `Full name: ${lead.name}`,
     `Phone: ${lead.phone}`,
     `Email: ${lead.email || "(not provided)"}`,
-    `ZIP: ${lead.zip}`,
+    `Project ZIP: ${lead.zip}`,
     `Street: ${lead.address || "(not provided)"}`,
-    `Unit: ${lead.unit || "(none)"}`,
+    `Unit: ${lead.unit || "(not provided)"}`,
     `City: ${lead.city || "(not provided)"}`,
     `State: ${lead.state || "(not provided)"}`,
-    `Project type: ${PROJECT_TYPE_LABELS[lead.projectType]}`,
+    `Project type: ${PROJECT_TYPE_LABELS[lead.projectType] || lead.projectType}`,
+    `Desired timeline: ${timelineLabel(lead.timeline) || "(not provided)"}`,
+    `Financing interest: ${lead.financingInterest ? "Yes" : "No"}`,
     "",
-    "Description:",
+    "Project description:",
     lead.description || "(not provided)",
     "",
-    `Photos attached in storage: ${lead.photos.length}`,
-    lead.photos.map((p) => `- ${p.filename} (${p.contentType}, ${p.size} bytes)`).join("\n") ||
-      "- none",
+    ...fileLines(lead, filesAttached),
     "",
     "Attribution (non-PII):",
     JSON.stringify(lead.attribution || {}, null, 2),
@@ -47,6 +67,10 @@ function customerConfirmationBody(lead: LeadRecord) {
     "What you submitted:",
     `• Project type: ${project}`,
     `• Project ZIP: ${location}`,
+    ...(lead.timeline ? [`• Timeline: ${timelineLabel(lead.timeline)}`] : []),
+    ...(lead.financingInterest ? ["• Financing: you asked us to include financing options"] : []),
+    ...(lead.description ? [`• Project notes: ${lead.description}`] : []),
+    `• Files received: ${lead.photos.length}`,
     `• Reference: ${lead.id.slice(0, 8)}`,
     "",
     "Questions in the meantime?",
@@ -57,7 +81,26 @@ function customerConfirmationBody(lead: LeadRecord) {
   ].join("\n");
 }
 
-async function sendViaResend(to: string, subject: string, text: string): Promise<EmailResult> {
+type OutboundAttachment = { filename: string; content: string };
+
+function emailAttachments(files: StoredPhoto[]): { attachments: OutboundAttachment[]; attached: boolean } {
+  const total = files.reduce((sum, file) => sum + file.bytes.byteLength, 0);
+  if (!files.length || total > MAX_EMAIL_ATTACHMENT_BYTES) return { attachments: [], attached: false };
+  return {
+    attached: true,
+    attachments: files.map((file) => ({
+      filename: file.filename,
+      content: Buffer.from(file.bytes).toString("base64"),
+    })),
+  };
+}
+
+async function sendViaResend(
+  to: string,
+  subject: string,
+  text: string,
+  attachments: OutboundAttachment[] = [],
+): Promise<EmailResult> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { status: "skipped", error: "RESEND_API_KEY not set" };
 
@@ -69,7 +112,13 @@ async function sendViaResend(to: string, subject: string, text: string): Promise
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ from, to: [to], subject, text }),
+    body: JSON.stringify({
+      from,
+      to: [to],
+      subject,
+      text,
+      ...(attachments.length ? { attachments } : {}),
+    }),
   });
 
   if (!res.ok) {
@@ -79,7 +128,12 @@ async function sendViaResend(to: string, subject: string, text: string): Promise
   return { status: "sent" };
 }
 
-async function sendViaSmtp(to: string, subject: string, text: string): Promise<EmailResult> {
+async function sendViaSmtp(
+  to: string,
+  subject: string,
+  text: string,
+  attachments: OutboundAttachment[] = [],
+): Promise<EmailResult> {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
@@ -97,6 +151,7 @@ async function sendViaSmtp(to: string, subject: string, text: string): Promise<E
         subject,
         text,
         host,
+        ...(attachments.length ? { attachments } : {}),
       }),
     });
     if (!res.ok) {
@@ -112,13 +167,18 @@ async function sendViaSmtp(to: string, subject: string, text: string): Promise<E
   };
 }
 
-async function dispatchEmail(to: string, subject: string, text: string): Promise<EmailResult> {
+async function dispatchEmail(
+  to: string,
+  subject: string,
+  text: string,
+  attachments: OutboundAttachment[] = [],
+): Promise<EmailResult> {
   try {
     if (process.env.RESEND_API_KEY) {
-      return await sendViaResend(to, subject, text);
+      return await sendViaResend(to, subject, text, attachments);
     }
     if (process.env.SMTP_HOST) {
-      return await sendViaSmtp(to, subject, text);
+      return await sendViaSmtp(to, subject, text, attachments);
     }
     return { status: "skipped", error: "No email provider configured (RESEND_API_KEY or SMTP_*)" };
   } catch (error) {
@@ -128,10 +188,11 @@ async function dispatchEmail(to: string, subject: string, text: string): Promise
 }
 
 /** Staff notify to scott@… after the lead is already saved. Never throws. */
-export async function notifyLeadEmail(lead: LeadRecord): Promise<EmailResult> {
+export async function notifyLeadEmail(lead: LeadRecord, files: StoredPhoto[] = []): Promise<EmailResult> {
   const to = process.env.ESTIMATE_NOTIFY_EMAIL || "scott@heritagebuildgroup.com";
-  const subject = `[HBG Quote] ${PROJECT_TYPE_LABELS[lead.projectType]} — ${lead.zip} (${lead.id.slice(0, 8)})`;
-  return dispatchEmail(to, subject, leadEmailBody(lead));
+  const subject = `[HBG Quote] ${PROJECT_TYPE_LABELS[lead.projectType] || lead.projectType} — ${lead.zip} (${lead.id.slice(0, 8)})`;
+  const packed = emailAttachments(files);
+  return dispatchEmail(to, subject, staffLeadEmailText(lead, packed.attached), packed.attachments);
 }
 
 /** Customer confirmation — no pricing/promises; never throws. */
@@ -144,8 +205,11 @@ export async function sendCustomerConfirmation(lead: LeadRecord): Promise<EmailR
 }
 
 /** Staff + customer emails after save. Each is independent; never throws. */
-export async function notifyEstimateEmails(lead: LeadRecord): Promise<NotifyEmailsResult> {
-  const staff = await notifyLeadEmail(lead);
+export async function notifyEstimateEmails(
+  lead: LeadRecord,
+  files: StoredPhoto[] = [],
+): Promise<NotifyEmailsResult> {
+  const staff = await notifyLeadEmail(lead, files);
   const customer = await sendCustomerConfirmation(lead);
   return { staff, customer };
 }

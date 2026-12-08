@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Metal Roofing & Siding Butler County PA",
-  description: "Metal roofing, standing seam roofing, metal siding, and commercial exterior services for properties across Butler County, Pennsylvania.",
+  description: "Exposed-fastener and standing seam metal roofing, metal siding, and commercial exteriors for homes and properties across Butler County, Pennsylvania.",
   path: "/service-areas/butler-county-pa",
 });
 
@@ -21,7 +21,7 @@ export default function Page() {
         sections: [
           {
             title: "Metal roofing across varied properties",
-            copy: "Roof shape, weather exposure, pipes, and site access can vary a lot from one Butler County property to another. Standing seam and other metal roofing should be planned around those conditions.",
+            copy: "Roof shape, weather exposure, pipes, and site access vary across Butler County. Exposed-fastener metal is one of the main roofs we install on homes. Standing seam is planned the same way when that profile fits.",
           },
           {
             title: "Siding for homes and working buildings",

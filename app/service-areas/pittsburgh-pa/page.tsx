@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Metal Roofing & Siding Pittsburgh PA",
-  description: "Premium metal roofing, standing seam roofing, metal siding, and commercial metal exterior projects throughout Pittsburgh and Greater Pittsburgh, PA.",
+  description: "Exposed-fastener and standing seam metal roofing, metal siding, and commercial exteriors throughout Pittsburgh and Greater Pittsburgh, PA.",
   path: "/service-areas/pittsburgh-pa",
 });
 
@@ -20,8 +20,8 @@ export default function Page() {
         imageKind: "hero",
         sections: [
           {
-            title: "Standing seam metal roofing in Pittsburgh",
-            copy: "A standing seam metal roof has a clean, durable look that works on homes and commercial buildings. The job starts with the roof shape and includes valleys, edges, pipes, drainage, and where the roof meets the walls.",
+            title: "Metal roofing for Pittsburgh homes",
+            copy: "Exposed-fastener metal roofing is one of the main systems we install on homes. Standing seam is the concealed-fastener option when that finish fits the house. The job includes valleys, edges, pipes, drainage, and where the roof meets the walls.",
           },
           {
             title: "Metal siding for Pittsburgh properties",

@@ -9,12 +9,12 @@ import {
   BUSINESS_EMAIL,
   BUSINESS_HIC,
   CONTACT_HREF,
-  ESTIMATE_HREF,
   LEGAL_NAME,
   SERVICE_AREA_REGION,
   SERVICE_AREA_STATEMENT,
 } from "@/lib/seo";
 import { FINANCING_HREF } from "@/lib/financing";
+import { estimateHrefForPath } from "@/lib/services";
 import { trackFinancingClick } from "@/lib/analytics";
 
 const primaryLinks = [
@@ -27,6 +27,7 @@ const primaryLinks = [
 const lightHeaderPaths = new Set([
   "/about",
   "/estimate",
+  "/estimate/thanks",
   "/projects",
   "/contact",
   "/service-areas",
@@ -43,6 +44,7 @@ export function Header() {
   const pathname = usePathname();
   const onLight = lightHeaderPaths.has(pathname) || pathname.startsWith("/service-areas/");
   const estimateActive = pathname === "/estimate";
+  const estimateHref = estimateHrefForPath(pathname);
   const servicesActive =
     allServiceHrefs.has(pathname) ||
     pathname.startsWith("/barn-siding") ||
@@ -180,7 +182,7 @@ export function Header() {
           <PhoneLink className="nav__phone" onClick={() => setOpen(false)} />
           <Link
             className={`nav__cta${estimateActive ? " active" : ""}`}
-            href={ESTIMATE_HREF}
+            href={estimateHref}
             onClick={() => setOpen(false)}
           >
             Request a Quote
@@ -194,7 +196,8 @@ export function Header() {
 /** Fixed mobile call + quote bar — hidden on contact and estimate pages. */
 export function MobileContactCta() {
   const pathname = usePathname();
-  const hidden = pathname === CONTACT_HREF || pathname === "/estimate";
+  const hidden = pathname === CONTACT_HREF || pathname === "/estimate" || pathname.startsWith("/estimate/");
+  const estimateHref = estimateHrefForPath(pathname);
 
   useEffect(() => {
     if (hidden) {
@@ -209,13 +212,15 @@ export function MobileContactCta() {
   return (
     <div className="mobile-contact-cta" role="group" aria-label="Contact options">
       <PhoneLink prefix="Call " />
-      <Link href={ESTIMATE_HREF}>Request a Quote</Link>
+      <Link href={estimateHref}>Request a Quote</Link>
     </div>
   );
 }
 
 export function Footer() {
+  const pathname = usePathname();
   const serviceLinks = uniqueCategoryLinks();
+  const estimateHref = estimateHrefForPath(pathname);
   return (
     <footer className="footer">
       <div className="footer__top wrap">
@@ -254,7 +259,7 @@ export function Footer() {
             <Link href="/service-areas">Service Areas</Link>
           </nav>
         </div>
-        <Link className="arrow-link" href={ESTIMATE_HREF}>
+        <Link className="arrow-link" href={estimateHref}>
           REQUEST A QUOTE <span>↗</span>
         </Link>
       </div>

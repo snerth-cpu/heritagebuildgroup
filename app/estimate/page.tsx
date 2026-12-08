@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EstimateForm } from "@/components/estimate-form";
 import { Mark } from "@/components/brand-logo";
+import { PROJECT_TYPE_LABELS, projectTypeFromServiceSlug } from "@/lib/estimate/types";
 import { getLeadService, leadServices, estimateHrefForService } from "@/lib/services";
 import { PhoneLink } from "@/components/phone-link";
 import { BUSINESS_EMAIL, pageMetadata } from "@/lib/seo";
@@ -19,6 +20,7 @@ type PageProps = {
 export default async function Page({ searchParams }: PageProps) {
   const params = (await searchParams) || {};
   const selected = getLeadService(params.service);
+  const preselected = projectTypeFromServiceSlug(params.service);
 
   return (
     <section className="estimate">
@@ -30,9 +32,9 @@ export default async function Page({ searchParams }: PageProps) {
           <p className="estimate-aside__copy">
             Tell us a little about your project, and we&apos;ll be in touch to discuss the details.
           </p>
-          {selected ? (
+          {preselected ? (
             <p className="estimate-selected" role="status">
-              Suggested project type: <strong>{selected.projectTypeLabel}</strong>
+              Suggested project type: <strong>{PROJECT_TYPE_LABELS[preselected]}</strong>
             </p>
           ) : null}
           <nav className="estimate-services" aria-label="Select project type">
@@ -55,7 +57,7 @@ export default async function Page({ searchParams }: PageProps) {
             <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
           </p>
         </aside>
-        <EstimateForm serviceSlug={selected?.slug} />
+        <EstimateForm serviceSlug={params.service} />
       </div>
     </section>
   );
