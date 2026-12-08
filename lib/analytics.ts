@@ -234,13 +234,20 @@ export function waitForGtag(timeoutMs = 4000): Promise<boolean> {
   });
 }
 
-/** Sends a GA4 event through the existing gtag install. No-ops off production hosts. */
+/**
+ * Sends a GA4 event through the existing gtag install. No-ops off production hosts.
+ * `send_to` is applied after caller params so it always targets `GA_MEASUREMENT_ID`.
+ * Callers cannot route these events to the Google Ads website-call conversion.
+ */
 export function trackEvent(name: string, params?: GaEventParams) {
   if (typeof window === "undefined") return;
   if (!shouldEnableProductionGa()) return;
   ensureGtag();
   if (typeof window.gtag !== "function") return;
-  window.gtag("event", name, params);
+  window.gtag("event", name, {
+    ...params,
+    send_to: GA_MEASUREMENT_ID,
+  });
 }
 
 /**
