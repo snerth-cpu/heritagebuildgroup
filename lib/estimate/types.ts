@@ -137,7 +137,7 @@ export const ESTIMATE_FORM_GROUPS: { label: string; types: ProjectType[] }[] = [
   { label: "Siding", types: ["metal_siding", "vinyl_siding", "fiber_cement_siding"] },
   {
     label: "Windows & Doors",
-    types: ["window_replacement", "door_replacement", "garage_door"],
+    types: ["window_replacement", "door_replacement"],
   },
   { label: "Buildings & Garages", types: ["pole_building", "board_and_batten", "garage"] },
   { label: "Other", types: ["additions_renovations", "commercial", "other"] },
@@ -170,8 +170,6 @@ export function projectTypeFromServiceSlug(slug?: string | null): ProjectType | 
       return "window_replacement";
     case "door-replacement":
       return "door_replacement";
-    case "garage-doors":
-      return "garage_door";
     case "additions":
       return "additions_renovations";
     case "commercial":

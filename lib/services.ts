@@ -11,8 +11,7 @@ export type ServiceSlug =
   | "vinyl-siding"
   | "fiber-cement-siding"
   | "window-replacement"
-  | "door-replacement"
-  | "garage-doors";
+  | "door-replacement";
 
 export type ServiceFaq = { question: string; answer: string };
 
@@ -90,7 +89,6 @@ const SERVICE_ESTIMATE_SLUGS = new Set<string>([
   "fiber-cement-siding",
   "window-replacement",
   "door-replacement",
-  "garage-doors",
   "commercial",
   "additions",
 ]);
@@ -746,7 +744,6 @@ export const leadServices: LeadService[] = [
       { label: "Door Replacement", href: "/door-replacement" },
       { label: "Vinyl Siding", href: "/vinyl-siding" },
       { label: "Fiber-Cement Siding", href: "/fiber-cement-siding" },
-      { label: "Garage Doors", href: "/garage-doors" },
     ],
     faqs: [
       {
@@ -809,7 +806,6 @@ export const leadServices: LeadService[] = [
     ],
     related: [
       { label: "Window Replacement", href: "/window-replacement" },
-      { label: "Garage Doors", href: "/garage-doors" },
       { label: "Vinyl Siding", href: "/vinyl-siding" },
       { label: "Fiber-Cement Siding", href: "/fiber-cement-siding" },
     ],
@@ -819,81 +815,11 @@ export const leadServices: LeadService[] = [
         answer: "Yes. Exterior entry door replacement is available. Include photos of the existing opening with your estimate request.",
       },
       {
-        question: "Do you install garage doors too?",
-        answer: "Yes—see our Garage Doors page for garage door installation and replacement.",
-      },
-      {
         question: "Where do you replace exterior doors?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
       },
     ],
     projectTypeLabel: "Exterior Door Replacement",
-    asksScope: false,
-    asksBuildingStatus: true,
-  },
-  {
-    slug: "garage-doors",
-    path: "/garage-doors",
-    navLabel: "Garage Doors",
-    showOnHome: false,
-    cardTitle: "GARAGE DOORS",
-    cardCopy: "Garage door installation and replacement for homes and detached garages.",
-    cardKind: "garageDoor",
-    headline: "Garage Door Installation in Western Pennsylvania and Northeast Ohio",
-    heroTitle: "GARAGE DOOR INSTALLATION & REPLACEMENT.",
-    kicker: "GARAGE DOORS · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `HBG installs and replaces garage doors on homes and detached garages across ${LEAD_SERVICE_AREA}. This is the door, installed—not a new garage building.`,
-    heroKind: "garageDoor",
-    metaTitle: "Garage Door Installation in Western PA & NE Ohio",
-    metaDescription: `Garage door installation and replacement in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
-    lead: "Garage doors are sized to the opening and how you use the garage day to day.",
-    body: [
-      "We scope single or double doors, insulation needs, and opener coordination when included in the estimate.",
-      "This page is for garage door units. New detached garage buildings are covered under Garages.",
-    ],
-    depth: [
-      {
-        eyebrow: "INSTALL / REPLACE",
-        title: "Fit the opening.",
-        copy: "Panels, tracks, and hardware planned for reliable operation.",
-      },
-      {
-        eyebrow: "NOT A NEW GARAGE",
-        title: "Building vs. door.",
-        copy: "Need a new detached garage structure? See our Garages page.",
-      },
-    ],
-    photos: [
-      {
-        src: "/images/representative/garage-door.jpg",
-        alt: "Representative garage door on a two-car garage",
-        representative: true,
-        caption: REPRESENTATIVE_IMAGE_CAPTION,
-        position: "center 50%",
-      },
-    ],
-    related: [
-      { label: "Garages", href: "/garages" },
-      { label: "Door Replacement", href: "/door-replacement" },
-      { label: "Window Replacement", href: "/window-replacement" },
-      { label: "Pole Buildings", href: "/pole-buildings" },
-    ],
-    faqs: [
-      {
-        question: "Do you install and replace garage doors?",
-        answer: "Yes. Garage door installation and replacement are available for homes and detached garages.",
-      },
-      {
-        question: "Is this the same as building a new garage?",
-        answer:
-          "No. This page covers the garage door unit. New detached garage construction is on our Garages page.",
-      },
-      {
-        question: "Where do you install garage doors?",
-        answer: `We serve ${LEAD_SERVICE_AREA}.`,
-      },
-    ],
-    projectTypeLabel: "Garage Door Installation / Replacement",
     asksScope: false,
     asksBuildingStatus: true,
   },

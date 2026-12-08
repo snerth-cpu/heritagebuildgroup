@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/barn-siding", .9, "monthly"],
     ["/window-replacement", .9, "monthly"],
     ["/door-replacement", .9, "monthly"],
-    ["/garage-doors", .9, "monthly"],
     ["/pole-buildings", .9, "monthly"],
     ["/garages", .9, "monthly"],
     ["/buildings", .8, "monthly"],

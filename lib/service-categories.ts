@@ -74,7 +74,7 @@ export const serviceCategories: ServiceCategory[] = [
     id: "windows-doors",
     title: "Windows & Doors",
     eyebrow: "WINDOWS & DOORS",
-    summary: "Window, exterior door, and garage door installation and replacement.",
+    summary: "Window and exterior door installation and replacement.",
     items: [
       {
         label: "Window Replacement",
@@ -86,12 +86,6 @@ export const serviceCategories: ServiceCategory[] = [
         label: "Exterior Door Replacement",
         href: "/door-replacement",
         imageKind: "doors",
-        realProjectPhoto: false,
-      },
-      {
-        label: "Garage Door Installation & Replacement",
-        href: "/garage-doors",
-        imageKind: "garageDoor",
         realProjectPhoto: false,
       },
     ],
