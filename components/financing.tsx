@@ -183,25 +183,40 @@ export function FinancingHomeSection() {
 /** Compact financing callout for service pages — sits near estimate CTAs. */
 export function FinancingCompact({
   context = "your project",
+  showDetailsLink = false,
+  embedded = false,
 }: {
   context?: string;
+  /** When the apply button leaves the site, also link to the HBG financing page. */
+  showDetailsLink?: boolean;
+  /** Section heading is already on the page. */
+  embedded?: boolean;
 }) {
   return (
     <aside className="financing-compact" aria-label="Financing options">
       <div className="financing-compact__inner">
         <div>
-          <p className="eyebrow">FLEXIBLE FINANCING</p>
-          <h3>Pay over time for {context}.</h3>
+          {embedded ? null : <p className="eyebrow">FLEXIBLE FINANCING</p>}
+          {embedded ? null : <h3>Pay over time for {context}.</h3>}
           <p>
             Explore financing options up to $100,000 through Acorn Finance. Checking prequalified
             offers does not impact your credit score.
           </p>
         </div>
-        {isAcornApplicationLive ? (
-          <FinancingCta location="service_compact" apply className="button button--ghost" />
-        ) : (
-          <FinancingCta location="service_compact" className="button button--ghost" />
-        )}
+        <div className="button-row">
+          {isAcornApplicationLive ? (
+            <FinancingCta location="service_compact" apply className="button button--ghost" />
+          ) : (
+            <FinancingCta location="service_compact" className="button button--ghost">
+              {showDetailsLink ? "FINANCING DETAILS" : undefined}
+            </FinancingCta>
+          )}
+          {showDetailsLink && isAcornApplicationLive ? (
+            <FinancingCta location="service_compact" className="text-button text-button--ink">
+              FINANCING DETAILS
+            </FinancingCta>
+          ) : null}
+        </div>
       </div>
       <p className="financing-compact__note">
         Subject to credit approval. Rates, terms, and eligibility vary by lender.
