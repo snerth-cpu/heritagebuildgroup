@@ -110,15 +110,15 @@ export const leadServices: LeadService[] = [
     path: "/metal-roofing",
     navLabel: "Metal Roofing",
     cardTitle: "METAL ROOFING",
-    cardCopy: "Metal roof installation and replacement for homes, garages, barns, and commercial buildings.",
+    cardCopy: "Exposed-fastener and standing seam metal roofs for homes, garages, barns, and commercial buildings.",
     cardKind: "roof",
     headline: "Metal Roof Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "METAL ROOF REPLACEMENT & INSTALLATION.",
     kicker: "METAL ROOFING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `Standing seam and exposed-fastener metal roofs for homes, garages, barns, and commercial buildings across ${LEAD_SERVICE_AREA}. HBG sources the materials and installs the roof.`,
+    heroCopy: `Exposed-fastener metal roofing is one of the main systems we install on homes across ${LEAD_SERVICE_AREA}. Standing seam is available when that finish fits the house. HBG sources the materials and installs the roof.`,
     heroKind: "roof",
     metaTitle: "Metal Roofing Installation in Western PA & NE Ohio",
-    metaDescription: `Standing seam and exposed-fastener metal roof installation for homes, barns, and commercial buildings across ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
+    metaDescription: `Exposed-fastener and standing seam metal roofs for homes across ${LEAD_SERVICE_AREA}. HBG Construction installs the roof. Request a free estimate.`,
     lead: "Metal roofing installed for new construction and roof replacements.",
     body: [
       "HBG Construction installs exposed-fastener and standing seam metal roofs for homes, garages, barns, and commercial buildings.",
@@ -146,7 +146,7 @@ export const leadServices: LeadService[] = [
       {
         src: "/images/metal-roofing-roof.png",
         alt: "Completed corrugated metal roofing on an HBG commercial exterior project",
-        caption: "Metal roof on a completed HBG commercial exterior.",
+        caption: "Exposed-fastener metal roof on a completed HBG commercial exterior.",
       },
     ],
     related: [
@@ -162,9 +162,14 @@ export const leadServices: LeadService[] = [
           "We install them. HBG Construction is the roofing contractor, from material sourcing through installation, on homes, garages, barns, and commercial buildings.",
       },
       {
+        question: "Do you install exposed-fastener metal roofs on homes?",
+        answer:
+          "Yes. Exposed-fastener metal roofing is one of the main systems we install on houses. We also install it on garages, barns, and commercial buildings. Standing seam is available when that profile fits the roof better.",
+      },
+      {
         question: "What metal roofing systems do you install?",
         answer:
-          "Standing seam and exposed-fastener metal roofing. The profile and color are chosen for the building and written into the estimate.",
+          "Exposed-fastener and standing seam metal roofing. Exposed-fastener is a primary residential system. The profile and color are written into the estimate.",
       },
       {
         question: "Do you replace an existing roof?",

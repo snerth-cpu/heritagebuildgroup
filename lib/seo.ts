@@ -113,6 +113,8 @@ export const localBusinessSchema = {
   knowsAbout: [
     "Metal roofing",
     "Standing seam metal roofing",
+    "Exposed-fastener metal roofing",
+    "Residential exposed-fastener metal roofing",
     "Metal siding",
     "Residential board-and-batten metal siding",
     "Barn siding replacement",

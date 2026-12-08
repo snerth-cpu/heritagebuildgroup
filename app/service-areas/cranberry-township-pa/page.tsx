@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Metal Roofing & Siding Cranberry Township PA",
-  description: "Residential and commercial metal roofing and siding in Cranberry Township, PA, with standing seam roofing and coordinated exterior systems.",
+  description: "Residential and commercial metal roofing and siding in Cranberry Township, PA, including exposed-fastener roofs on homes.",
   path: "/service-areas/cranberry-township-pa",
 });
 
@@ -21,7 +21,7 @@ export default function Page() {
         sections: [
           {
             title: "Residential metal roofing",
-            copy: "For a Cranberry Township home, metal roofing can look clean and last. We look at roof shape, nearby materials, drainage, and the visible details before we write the scope.",
+            copy: "Exposed-fastener metal roofing is one of the main systems we install on Cranberry Township homes. Standing seam is available when that finish fits the house. We look at roof shape, drainage, and the visible details before we write the scope.",
           },
           {
             title: "Metal siding and exterior updates",

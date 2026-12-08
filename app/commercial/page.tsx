@@ -81,7 +81,7 @@ export default function Page() {
         },
         {
           title: "Roofs planned for the building",
-          copy: "Standing seam and other metal roofs are scoped around drainage, rooftop equipment, and where the roof meets the walls.",
+          copy: "Exposed-fastener and standing seam metal roofs are scoped around drainage, rooftop equipment, and where the roof meets the walls.",
         },
         {
           title: "Older buildings, updated",

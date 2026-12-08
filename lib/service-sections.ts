@@ -32,8 +32,8 @@ export const serviceSections: Record<ServiceSlug, ServiceSectionContent> = {
         copy: "Panels, trim, and flashing are scoped together so edges and penetrations belong to the same job.",
       },
       {
-        title: "Matched to the building",
-        copy: "Standing seam and exposed-fastener roofs are chosen for the roof shape, the use of the building, and the look you want.",
+        title: "Exposed fastener on homes",
+        copy: "Exposed-fastener metal is one of the main roofs we install on houses. Standing seam is the concealed-fastener option when that line fits the home.",
       },
       {
         title: "Homes and working buildings",
@@ -49,12 +49,12 @@ export const serviceSections: Record<ServiceSlug, ServiceSectionContent> = {
       "Profiles and colors are selected for the project. We do not publish a catalog of materials for sale without installation.",
     options: [
       {
-        title: "Standing seam",
-        copy: "Concealed-fastener panels with a clean line. A strong fit for homes and commercial roofs where the finish is part of the building.",
+        title: "Exposed-fastener metal",
+        copy: "A primary residential metal roof. We install it on houses across Western Pennsylvania and Northeast Ohio, and on garages, barns, and commercial buildings. Fasteners stay visible. Trim and flashing are part of the job.",
       },
       {
-        title: "Exposed-fastener metal",
-        copy: "A practical metal roof for barns, shops, garages, and many commercial buildings, installed with the trim the roof needs.",
+        title: "Standing seam",
+        copy: "Concealed fasteners and a clean line, for homes and commercial roofs when that finish is the right fit.",
       },
       {
         title: "Roof replacement",
