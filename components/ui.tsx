@@ -50,11 +50,6 @@ const projectImages: Record<string, { src: string; alt: string; position?: strin
     alt: "Representative exterior entry door on a home porch",
     position: "center 45%",
   },
-  garageDoor: {
-    src: "/images/representative/garage-door.jpg",
-    alt: "Representative garage door on a two-car garage",
-    position: "center 50%",
-  },
 };
 
 export function Button({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
@@ -63,7 +58,7 @@ export function Button({ href, children, light = false }: { href: string; childr
 export function SectionHead({ kicker, title, copy, id }: { kicker: string; title: string; copy?: string; id?: string }) {
   return <div className="section-head"><p className="eyebrow">{kicker}</p><h2 id={id}>{title}</h2>{copy && <p className="section-copy">{copy}</p>}</div>;
 }
-const REPRESENTATIVE_KINDS = new Set(["shingle", "vinyl", "fiber", "windows", "doors", "garageDoor"]);
+const REPRESENTATIVE_KINDS = new Set(["shingle", "vinyl", "fiber", "windows", "doors"]);
 
 export function AssetPanel({
   kind = "finished",

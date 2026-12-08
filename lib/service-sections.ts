@@ -285,8 +285,8 @@ export const serviceSections: Record<ServiceSlug, ServiceSectionContent> = {
         copy: "Extra height and work space when the garage is also a shop.",
       },
       {
-        title: "Doors",
-        copy: "Door size is part of the building plan. Garage door units themselves are covered on the garage doors page.",
+        title: "Openings",
+        copy: "Door count, width, and height are part of the building plan.",
       },
       {
         title: "Metal roof or siding",
@@ -553,8 +553,8 @@ export const serviceSections: Record<ServiceSlug, ServiceSectionContent> = {
         copy: "Style and finish are chosen for the house, then installed so the entry looks complete.",
       },
       {
-        title: "Separate from garage doors",
-        copy: "Garage door units are their own service. This page is the entry door.",
+        title: "The entry door",
+        copy: "This page covers the exterior entry door, from removal through the finished trim.",
       },
     ],
     optionsTitle: "ENTRY DOOR OPTIONS.",
@@ -591,62 +591,5 @@ export const serviceSections: Record<ServiceSlug, ServiceSectionContent> = {
       ["04", "Check the close", "Operation, seal, and exterior trim are reviewed before we finish."],
     ],
     financingContext: "an exterior door",
-  },
-  "garage-doors": {
-    benefitsTitle: "A DOOR SIZED TO THE OPENING.",
-    benefitsIntro:
-      "HBG installs and replaces garage doors on homes and detached garages. This is the door unit, installed. A new garage building is a different project.",
-    benefits: [
-      {
-        title: "Fit and operation",
-        copy: "The door, track, and hardware are planned for the opening and for daily use.",
-      },
-      {
-        title: "Single or double",
-        copy: "The size follows the bay. It is written into the estimate.",
-      },
-      {
-        title: "Insulation, when specified",
-        copy: "Insulated doors are included only when they are part of the written scope.",
-      },
-      {
-        title: "Not a new garage",
-        copy: "Need the building itself? Detached garage construction is on the garages page.",
-      },
-    ],
-    optionsTitle: "GARAGE DOOR OPTIONS.",
-    optionsIntro:
-      "Style and insulation are selected for the opening. We install the door. The photo is representative, not an HBG project.",
-    options: [
-      {
-        title: "New installation",
-        copy: "A door installed in an opening that is ready for it.",
-      },
-      {
-        title: "Replacement",
-        copy: "The existing door comes out and a new one is installed in that opening.",
-      },
-      {
-        title: "Opener coordination",
-        copy: "Included when the estimate says the opener is part of the job.",
-      },
-      {
-        title: "With a new garage",
-        copy: "If we are building the garage, the door can be part of that building estimate instead.",
-      },
-    ],
-    workKicker: "FINISH REFERENCE",
-    workTitle: "A REPRESENTATIVE GARAGE DOOR.",
-    workIntro:
-      "This image shows a residential garage door. It is not an HBG project photo. We label it so it is not mistaken for our work.",
-    whyIntro: `A garage door has to fit, run, and look finished. ${INSTALL_CLOSE}`,
-    processTitle: "HOW A GARAGE DOOR IS INSTALLED.",
-    processSteps: [
-      ["01", "Measure the opening", "Width, height, and how you use the garage come first."],
-      ["02", "Written estimate", "Door style, insulation, and any opener work are priced in writing."],
-      ["03", "Install", "The door, track, and hardware in the scope are installed."],
-      ["04", "Run the door", "We check operation before the job is complete."],
-    ],
-    financingContext: "a garage door",
   },
 };

@@ -305,7 +305,7 @@ export function FinancingPageContent() {
             "Roofing",
             "Siding",
             "Windows & doors",
-            "Garages & garage doors",
+            "Garages",
             "Pole buildings",
             "Decks & outdoor living",
             "Additions",
