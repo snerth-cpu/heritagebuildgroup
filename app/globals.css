@@ -597,6 +597,25 @@
   .home-hero--photo .home-hero__content{position:relative;z-index:1;max-width:none;background:#1a1b1a;padding:28px 0 40px}
   .nav--open{background:#171817}
 }
+.simple-hero.financing-hero{padding:118px 0 8px}
+.financing-hero h1{font-family:var(--sans);font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;max-width:18em}
+.financing-hero>p:not(.financing-pending){margin:0 0 18px;max-width:38rem;font-size:17px;line-height:1.5;color:#3c3e39}
+.financing-hero .button-row{margin-top:0;align-items:center;gap:16px 28px}
+.financing-how{padding:40px 0 12px}
+.financing-how h2{font-family:var(--sans);font-weight:500;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;line-height:1.2;margin:0 0 14px}
+.financing-how ol{margin:0 0 16px;padding-left:1.2em;max-width:40rem}
+.financing-how li{margin:0 0 8px;font-size:17px;line-height:1.45}
+.financing-credit{max-width:40rem;margin:0 0 18px;color:#3c3e39}
+.financing-phone{margin:0 0 8px;font-size:18px}
+.financing-disclosure{padding:28px 0 88px}
+.financing-disclosure p{font-size:14px;line-height:1.6;color:#3c3e39}
+@media(max-width:620px){
+  .simple-hero.financing-hero{padding:104px 0 4px}
+  .financing-hero h1{font-size:30px}
+  .financing-hero .button-row{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 22px}
+  .financing-how{padding-top:32px}
+  .financing-disclosure{padding-bottom:108px}
+}
 @media(max-width:620px){
   .home-section{padding:64px 0}
   .home-groups,.home-areas{grid-template-columns:1fr}
