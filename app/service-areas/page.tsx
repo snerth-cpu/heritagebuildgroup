@@ -23,7 +23,7 @@ export default function Page() {
       </nav>
       <div className="area-directory__ohio">
         <h2>Northeast Ohio</h2>
-        <p>Send the ZIP code with your estimate and we will confirm whether we can take the job. Specific Ohio towns are listed here after coverage is confirmed.</p>
+        <p>Send the ZIP code with your estimate and we will confirm whether we can take the job.</p>
         <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
       </div>
     </section>

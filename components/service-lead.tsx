@@ -108,12 +108,14 @@ export function ServicePageFrame({
         </div>
       </section>
 
-      <section className="service-block wrap" aria-labelledby="service-details">
-        <h2 id="service-details" className="plain-title">
-          What affects the job
-        </h2>
-        <DetailList points={details} />
-      </section>
+      {details.length ? (
+        <section className="service-block wrap" aria-labelledby="service-details">
+          <h2 id="service-details" className="plain-title">
+            What affects the job
+          </h2>
+          <DetailList points={details} />
+        </section>
+      ) : null}
 
       {children ? <div className="service-photo wrap">{children}</div> : null}
       {!children && photo ? (
@@ -163,7 +165,10 @@ export function ServiceLeadPage({
 
   return (
     <ServicePageFrame
-      jsonLd={[leadServiceSchema(service), faqSchema(service.faqs)]}
+      jsonLd={[
+        leadServiceSchema(service),
+        ...(service.faqs.length ? [faqSchema(service.faqs)] : []),
+      ]}
       breadcrumb={{ name: service.navLabel, path: service.path }}
       title={service.navLabel}
       copy={service.heroCopy}

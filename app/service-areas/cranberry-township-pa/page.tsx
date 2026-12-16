@@ -14,7 +14,6 @@ export default function Page() {
         name: "Cranberry Township",
         path: "/service-areas/cranberry-township-pa",
         intro: "Roofing, siding, and exterior work for homes and commercial properties in Cranberry Township.",
-        planning: "Tell us whether the property is a house or a commercial building, and send photos if access or the roof shape is tight.",
       }}
     />
   );

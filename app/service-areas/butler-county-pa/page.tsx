@@ -14,7 +14,6 @@ export default function Page() {
         name: "Butler County",
         path: "/service-areas/butler-county-pa",
         intro: "Roofing, siding, garages, and pole buildings for homes, small towns, and rural properties across Butler County.",
-        planning: "Lot access and roof shape vary between neighborhoods and working properties. Photos of the driveway and the roof help us plan the visit.",
       }}
     />
   );

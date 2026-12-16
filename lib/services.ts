@@ -113,7 +113,7 @@ export const leadServices: LeadService[] = [
     headline: "Metal Roof Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "METAL ROOF REPLACEMENT & INSTALLATION.",
     kicker: "METAL ROOFING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "Exposed-fastener metal is one of the main roofs we install on homes. The screws stay visible. Standing seam hides the fasteners when that cleaner line fits the house. We install the roof.",
+    heroCopy: "Exposed-fastener metal is one of the main roofs we install on homes. The screws stay visible. Standing seam hides the fasteners when that cleaner line fits the house.",
     heroKind: "roof",
     metaTitle: "Metal Roofing Installation in Western PA & NE Ohio",
     metaDescription: `Exposed-fastener and standing seam metal roofs for homes across ${LEAD_SERVICE_AREA}. HBG Construction installs the roof. Request a free estimate.`,
@@ -149,33 +149,12 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you install metal roofs, or only sell the materials?",
-        answer:
-          "We install them. HBG Construction is the roofing contractor, from material sourcing through installation, on homes, garages, barns, and commercial buildings.",
-      },
-      {
-        question: "Do you install exposed-fastener metal roofs on homes?",
-        answer:
-          "Yes. Exposed-fastener metal roofing is one of the main systems we install on houses. We also install it on garages, barns, and commercial buildings. Standing seam is available when that profile fits the roof better.",
-      },
-      {
-        question: "What metal roofing systems do you install?",
-        answer:
-          "Exposed-fastener and standing seam metal roofing. Exposed-fastener is a primary residential system. The profile and color are written into the estimate.",
-      },
-      {
         question: "Do you replace an existing roof?",
-        answer:
-          "Yes. Replacement and new-construction metal roofs are both estimated. Tear-off and decking needs are discussed before work starts.",
+        answer: "Yes. Replacement and new metal roofs are both part of the work.",
       },
       {
         question: "Where do you install metal roofs?",
         answer: `Across ${LEAD_SERVICE_AREA}, including the Pittsburgh area, Cranberry Township, and Butler, Mercer, and Erie counties.`,
-      },
-      {
-        question: "How do I get a metal roofing estimate?",
-        answer:
-          "Request a free estimate or call. Share the building type, ZIP code, and a short description. Photos help when you have them.",
       },
     ],
     processTitle: "FROM ESTIMATE TO INSTALLATION.",
@@ -199,7 +178,7 @@ export const leadServices: LeadService[] = [
     headline: "Metal Siding Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "METAL SIDING INSTALLATION & REPLACEMENT.",
     kicker: "METAL SIDING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "We install metal siding on homes, barns, and commercial buildings, including the trim and the openings. The profile is chosen for the building and written into the estimate.",
+    heroCopy: "We install metal siding on homes, barns, and commercial buildings.",
     heroKind: "siding",
     heroContain: true,
     metaTitle: "Metal Siding Installation in Western PA & NE Ohio",
@@ -250,28 +229,8 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you install metal siding, or sell panels only?",
-        answer:
-          "HBG Construction specializes in professional metal siding installation, providing a complete solution from material sourcing through installation. We do not sell metal siding as a materials-only order.",
-      },
-      {
-        question: "What metal siding styles do you install?",
-        answer:
-          "Board-and-batten for homes and barns, and metal wall panels for larger commercial and agricultural walls. The profile is chosen for the building and written into the estimate.",
-      },
-      {
-        question: "Is barn siding the same as a new pole building?",
-        answer:
-          "No. Barn siding replacement updates the exterior on an existing barn. A new pole building is a new structure—see our Pole Buildings page.",
-      },
-      {
         question: "Where do you install metal siding?",
         answer: `Across ${LEAD_SERVICE_AREA}, including the Pittsburgh area, Cranberry Township, and Butler, Mercer, and Erie counties.`,
-      },
-      {
-        question: "How do I request a metal siding estimate?",
-        answer:
-          "Request a free estimate and tell us the building type, ZIP code, and whether this is replacement or new construction. Photos help.",
       },
     ],
     serviceAreaCopy: `Metal siding installation across ${LEAD_SERVICE_AREA}, including Pittsburgh, Cranberry Township, Butler County, Mercer County, and Erie County.`,
@@ -290,7 +249,7 @@ export const leadServices: LeadService[] = [
     headline: "Barn Siding Replacement in Western Pennsylvania and Northeast Ohio",
     heroTitle: "BARN SIDING REPLACEMENT & UPGRADES.",
     kicker: "EXISTING BARNS · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "Barn siding is work on an existing barn. It is not a new pole building. We install the new metal exterior, including the openings and the trim.",
+    heroCopy: "Barn siding is work on an existing barn.",
     heroKind: "siding",
     heroContain: true,
     metaTitle: "Barn Siding Replacement in Western PA & NE Ohio",
@@ -335,23 +294,7 @@ export const leadServices: LeadService[] = [
       { label: "Metal Roofing", href: "/metal-roofing" },
       { label: "Barn Project", href: "/projects/black-board-and-batten-barn" },
     ],
-    faqs: [
-      {
-        question: "Is this for an existing barn or a new building?",
-        answer:
-          "Barn siding is for an existing barn. New pole buildings—including kits and construction—are listed under Pole Buildings.",
-      },
-      {
-        question: "Do you only do metal siding on barns?",
-        answer:
-          "Our documented barn project used black board-and-batten metal siding. Ask about the look and scope that fit your barn.",
-      },
-      {
-        question: "How do I request a barn siding estimate?",
-        answer:
-          "Request a free estimate. The form selects barn siding for you, and you can change it. Include the ZIP code and a short description. Photos help.",
-      },
-    ],
+    faqs: [],
     projectTypeLabel: "Barn siding",
     asksScope: true,
     asksBuildingStatus: false,
@@ -366,7 +309,7 @@ export const leadServices: LeadService[] = [
     headline: "Pole Building Construction in Western Pennsylvania and Northeast Ohio",
     heroTitle: "POLE BUILDING CONSTRUCTION.",
     kicker: "POLE BUILDINGS · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "Pole buildings are new construction. We build the structure for barns, shops, and storage. A kit is included only when we are the ones building it.",
+    heroCopy: "Pole buildings are new construction for barns, shops, and storage.",
     heroKind: "pole",
     heroContain: true,
     metaTitle: "Pole Building Construction in Western PA & NE Ohio",
@@ -403,23 +346,7 @@ export const leadServices: LeadService[] = [
       { label: "Metal Roofing", href: "/metal-roofing" },
       { label: "Metal Siding", href: "/metal-siding" },
     ],
-    faqs: [
-      {
-        question: "Do you build the pole building, or only sell the kit?",
-        answer:
-          "We build it. A complete building kit can be part of that construction. The written estimate lists what is included. We do not sell kits for you to build yourself.",
-      },
-      {
-        question: "Are all options included in every pole building?",
-        answer:
-          "No. Optional items are included only when they are written into your estimate. Ask about doors, height, finish, and other choices for your site.",
-      },
-      {
-        question: "Is barn siding the same service?",
-        answer:
-          "No. Pole buildings are new construction. Replacing siding on an existing barn is covered on our Barn Siding page.",
-      },
-    ],
+    faqs: [],
     projectTypeLabel: "Pole building",
     asksScope: false,
     asksBuildingStatus: false,
@@ -434,7 +361,7 @@ export const leadServices: LeadService[] = [
     headline: "Detached Garage Construction in Western Pennsylvania and Northeast Ohio",
     heroTitle: "DETACHED GARAGE CONSTRUCTION.",
     kicker: "GARAGES · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "Garages are detached. We plan the bays and the door height around how you park and use the building.",
+    heroCopy: "Detached garages.",
     heroKind: "installation",
     metaTitle: "Detached Garage Construction in Western PA & NE Ohio",
     metaDescription: `Detached garage construction in ${LEAD_SERVICE_AREA}. Sized for parking, storage, and shop use. Request a free estimate from HBG Construction.`,
@@ -465,16 +392,6 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you build detached garages?",
-        answer:
-          "Yes. Detached garage construction is a main service. Tell us size, door needs, and whether you want metal roofing or siding.",
-      },
-      {
-        question: "How is a garage different from a pole building?",
-        answer:
-          "Garages are sized for parking and related storage or shop use. Larger post-frame barns, shops, and kits are listed under Pole Buildings.",
-      },
-      {
         question: "Where do you build garages?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
       },
@@ -494,7 +411,7 @@ export const leadServices: LeadService[] = [
     headline: "Asphalt Shingle Roofing in Western Pennsylvania and Northeast Ohio",
     heroTitle: "ASPHALT SHINGLE ROOFING.",
     kicker: "SHINGLE ROOFING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "We install and replace asphalt shingle roofs on homes. The shingle, tear-off, decking, ventilation, and flashing are one written scope.",
+    heroCopy: "We install and replace asphalt shingle roofs on homes.",
     heroKind: "shingle",
     metaTitle: "Asphalt Shingle Roofing in Western PA & NE Ohio",
     metaDescription: `Asphalt shingle roof installation and replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -532,16 +449,6 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you install asphalt shingle roofs?",
-        answer:
-          "Yes. HBG Construction installs and replaces asphalt shingle roofing for homes. Share photos and your ZIP code when you request a free estimate.",
-      },
-      {
-        question: "Do you also install metal roofing?",
-        answer:
-          "Yes. Metal roofing is a primary service—see our Metal Roofing page if that is a better fit for the building.",
-      },
-      {
         question: "Where do you install shingle roofs?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
       },
@@ -561,7 +468,7 @@ export const leadServices: LeadService[] = [
     headline: "Vinyl Siding Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "VINYL SIDING INSTALLATION & REPLACEMENT.",
     kicker: "VINYL SIDING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "We install and replace vinyl siding on homes. The profile, trim, and openings are part of the same job.",
+    heroCopy: "We install and replace vinyl siding on homes.",
     heroKind: "vinyl",
     metaTitle: "Vinyl Siding Installation in Western PA & NE Ohio",
     metaDescription: `Vinyl siding installation and replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -599,15 +506,6 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you install vinyl siding?",
-        answer: "Yes. We install and replace vinyl siding for residential exteriors.",
-      },
-      {
-        question: "How is this different from metal siding?",
-        answer:
-          "Vinyl is a residential cladding option. Metal siding—including board-and-batten—is covered on our Metal Siding page.",
-      },
-      {
         question: "Where do you install vinyl siding?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
       },
@@ -627,7 +525,7 @@ export const leadServices: LeadService[] = [
     headline: "Fiber-Cement Siding Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "FIBER-CEMENT SIDING INSTALLATION.",
     kicker: "FIBER-CEMENT · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "We install fiber-cement siding on homes. Lap or panel style, trim, and openings are scoped together.",
+    heroCopy: "We install lap and panel fiber-cement siding on homes.",
     heroKind: "fiber",
     metaTitle: "Fiber-Cement Siding in Western PA & NE Ohio",
     metaDescription: `Fiber-cement siding installation for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -665,15 +563,6 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you install fiber-cement siding?",
-        answer: "Yes. Fiber-cement siding installation is available for residential exteriors.",
-      },
-      {
-        question: "Is this the same as vinyl or metal siding?",
-        answer:
-          "No. Fiber-cement is its own product line. See Vinyl Siding or Metal Siding if those better match your project.",
-      },
-      {
         question: "Where do you install fiber-cement siding?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
       },
@@ -693,7 +582,7 @@ export const leadServices: LeadService[] = [
     headline: "Window Replacement in Western Pennsylvania and Northeast Ohio",
     heroTitle: "WINDOW REPLACEMENT.",
     kicker: "WINDOWS · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "We replace exterior windows. Each opening is measured, and the exterior trim is included in the estimate.",
+    heroCopy: "We replace exterior windows.",
     heroKind: "windows",
     metaTitle: "Window Replacement in Western PA & NE Ohio",
     metaDescription: `Exterior window replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -730,12 +619,8 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you replace windows?",
-        answer: "Yes. Exterior window replacement is available for homes. Share counts and photos when you request a free estimate.",
-      },
-      {
-        question: "Can windows and doors be estimated together?",
-        answer: "Yes. Tell us both scopes on the estimate form so we can plan one visit when it makes sense.",
+        question: "Can you replace windows and doors on the same job?",
+        answer: "Yes.",
       },
       {
         question: "Where do you replace windows?",
@@ -757,7 +642,7 @@ export const leadServices: LeadService[] = [
     headline: "Exterior Door Replacement in Western Pennsylvania and Northeast Ohio",
     heroTitle: "EXTERIOR DOOR REPLACEMENT.",
     kicker: "EXTERIOR DOORS · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "We replace exterior entry doors. The opening is measured. Weather sealing, trim, and sidelights are included when they are part of the job.",
+    heroCopy: "We replace exterior entry doors.",
     heroKind: "doors",
     metaTitle: "Exterior Door Replacement in Western PA & NE Ohio",
     metaDescription: `Exterior entry door replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -793,10 +678,6 @@ export const leadServices: LeadService[] = [
       { label: "Fiber-Cement Siding", href: "/fiber-cement-siding" },
     ],
     faqs: [
-      {
-        question: "Do you replace exterior doors?",
-        answer: "Yes. Exterior entry door replacement is available. Include photos of the existing opening with your estimate request.",
-      },
       {
         question: "Where do you replace exterior doors?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,

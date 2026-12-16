@@ -31,7 +31,6 @@ export default function Page() {
     <>
       <section className="plain-page wrap">
         <h1>Our work</h1>
-        <p>Photos from finished HBG jobs. Before and during shots are on each project page.</p>
       </section>
       <section className="home-section wrap project-index">
         <div className="home-work">

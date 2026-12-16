@@ -486,9 +486,6 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
       <p className="form-note form-note--consent">
         By submitting, you agree that HBG Construction may contact you about your estimate request.
       </p>
-      <p className="form-note form-note--reassure">
-        No obligation. We&apos;ll contact you to discuss your project.
-      </p>
       <p className="form-note">PA registered and fully insured</p>
     </form>
   );

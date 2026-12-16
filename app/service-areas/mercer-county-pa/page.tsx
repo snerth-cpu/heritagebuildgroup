@@ -14,7 +14,6 @@ export default function Page() {
         name: "Mercer County",
         path: "/service-areas/mercer-county-pa",
         intro: "Roofing, siding, and buildings for homes, businesses, and working properties in Mercer County.",
-        planning: "Working properties often need a door height and an access plan before the crew is scheduled.",
       }}
     />
   );

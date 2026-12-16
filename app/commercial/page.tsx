@@ -15,29 +15,9 @@ export const metadata = pageMetadata({
 
 const faqs: ServiceFaq[] = [
   {
-    question: "Do you install commercial metal roofing and siding?",
+    question: "Where do you do commercial exterior work?",
     answer:
-      "Yes. HBG Construction installs commercial metal roofing and siding in Pittsburgh and across Western Pennsylvania and Northeast Ohio. We are the installation contractor, from material sourcing through the finished exterior.",
-  },
-  {
-    question: "Do you work on existing buildings and new construction?",
-    answer:
-      "Yes. We work on occupied and existing buildings as well as new construction, and we coordinate with property teams and general contractors as needed.",
-  },
-  {
-    question: "What kinds of commercial properties do you serve?",
-    answer:
-      "Office, retail, church, auto, mixed-use, warehouse, industrial, and light-commercial buildings—including older block buildings that need a cleaner exterior.",
-  },
-  {
-    question: "Can the roof and walls be one project?",
-    answer:
-      "Yes, when that is what the building needs. Roofing, siding, or a full exterior update are each written into the estimate.",
-  },
-  {
-    question: "How do we request a commercial estimate?",
-    answer:
-      "Request a free estimate and share the property type, location, and whether the work is roofing, siding, or both. The form selects commercial exteriors, and you can change it.",
+      "Across Western Pennsylvania and Northeast Ohio, including Pittsburgh, Cranberry Township, and Butler, Mercer, and Erie counties.",
   },
 ];
 
@@ -68,25 +48,17 @@ export default function Page() {
       jsonLd={[serviceSchema, faqSchema(faqs)]}
       breadcrumb={{ name: "Commercial exteriors", path: PAGE_PATH }}
       title="Commercial exteriors"
-      copy="We install metal roofs and metal walls on commercial buildings. Drainage, rooftop equipment, and access are part of the plan. Roof and wall work can be one project when both need it."
+      copy="Metal roofs and metal walls for commercial buildings. HBG can handle the roof and the siding together."
       estimateHref={estimateHrefForService("commercial")}
       showFinancing={false}
       details={[
         {
-          title: "Buildings we work on",
-          copy: "Office, retail, church, auto, mixed-use, warehouse, industrial, and light-commercial buildings, including older block buildings.",
+          title: "Buildings",
+          copy: "Offices, retail, churches, auto shops, mixed-use buildings, warehouses, and light-industrial buildings.",
         },
         {
           title: "Drainage and rooftop equipment",
-          copy: "The roof is planned around how water leaves the building and around the equipment already on it.",
-        },
-        {
-          title: "Access",
-          copy: "Occupied buildings need a plan for how the crew gets on the roof and walls without guessing on the day of the job.",
-        },
-        {
-          title: "Roof and walls together",
-          copy: "When both need work, they are coordinated so the trim and the transitions match. Either scope can also stand alone.",
+          copy: "Drainage and the equipment already on the roof.",
         },
       ]}
       photo={{

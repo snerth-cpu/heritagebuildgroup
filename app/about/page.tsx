@@ -15,9 +15,6 @@ export default function Page() {
     <>
       <section className="plain-page wrap">
         <h1>About</h1>
-        <p>
-          HBG Construction installs roofs and siding, replaces windows and doors, and builds garages and pole buildings across Western Pennsylvania and Northeast Ohio.
-        </p>
       </section>
       <div className="plain-photo wrap">
         <Image
@@ -29,9 +26,7 @@ export default function Page() {
         />
       </div>
       <section className="plain-page wrap about-follow">
-        <p>
-          We put the work and the price in writing before we start. You’ll have one person to call from the estimate through the job.
-        </p>
+        <p>You’ll have one person to call from the estimate through the job.</p>
         <p>
           <PhoneLink />
         </p>

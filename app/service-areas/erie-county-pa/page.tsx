@@ -15,7 +15,7 @@ export default function Page() {
         name: "Erie County",
         path: "/service-areas/erie-county-pa",
         intro: "Roofing, siding, barns, garages, and commercial exteriors across Erie County.",
-        planning: "Lake-effect weather is part of planning a roof in Erie County. Tell us the building type and send photos of the current roof or walls.",
+        planning: "Lake-effect weather is part of planning a roof in Erie County.",
       }}
     />
   );

@@ -15,29 +15,13 @@ export const metadata = pageMetadata({
 
 const faqs: ServiceFaq[] = [
   {
-    question: "What kind of additions do you build?",
-    answer:
-      "Room and structure additions planned around an existing home or building, including living space and practical spaces such as mudrooms and utility areas.",
-  },
-  {
-    question: "Will the addition match the existing building?",
-    answer:
-      "That is the point of the scope. Roof, walls, and finish are planned so the addition meets what you already have.",
-  },
-  {
-    question: "Can the addition include new roofing or siding?",
-    answer:
-      "Yes, when those finishes are part of the project. Metal roofing and metal siding are estimated with the addition when you want them.",
+    question: "Can the addition include roofing or siding?",
+    answer: "Yes. The roof and the siding can be part of the same job.",
   },
   {
     question: "Where do you build additions?",
     answer:
       "Across Western Pennsylvania and Northeast Ohio, including the Pittsburgh area, Cranberry Township, and Butler, Mercer, and Erie counties.",
-  },
-  {
-    question: "How do I request an addition estimate?",
-    answer:
-      "Request a free estimate. The form selects additions, and you can change it. Share how you want to use the space and the project ZIP code.",
   },
 ];
 
@@ -62,24 +46,9 @@ export default function Page() {
       jsonLd={[serviceSchema, faqSchema(faqs)]}
       breadcrumb={{ name: "Additions", path: PAGE_PATH }}
       title="Additions"
-      copy="An addition ties into a building you already have. The roof and the exterior finish are included when they are part of the scope."
+      copy="Mudrooms, utility rooms, and other rooms added onto a house."
       estimateHref={estimateHrefForService("additions")}
-      details={[
-        {
-          title: "Tied to the existing structure",
-          copy: "The new space has to meet the roof, the walls, and the way you enter the building you already have.",
-        },
-        {
-          title: "Roof and exterior finishes",
-          copy: "When the addition needs a roof or siding, those finishes are written into the same estimate. A separate garage is its own job.",
-        },
-        {
-          title: "How you will use it",
-          copy: "Living space, a mudroom, or a utility room starts with the use and the ZIP code.",
-        },
-      ]}
-      projectHref="/projects/complete-metal-exterior-transformation"
-      projectLabel="Metal finishes from another HBG job"
+      details={[]}
       faqs={faqs}
     />
   );

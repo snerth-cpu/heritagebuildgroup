@@ -232,7 +232,7 @@ export function FinancingPageContent() {
       <section className="simple-hero wrap financing-hero">
         <h1>Home improvement financing</h1>
         <p>
-          Planning a roof, siding, or another exterior project? We’ll put the cost in writing. If you’d rather pay over time, you can check financing offers through Acorn Finance.
+          Planning a roof, siding, or another exterior project? If you’d rather pay over time, you can check financing offers through Acorn Finance.
         </p>
         <div className="button-row financing-hero__actions">
           {isAcornApplicationLive ? (

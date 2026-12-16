@@ -14,7 +14,6 @@ export default function Page() {
         name: "Greater Pittsburgh",
         path: "/service-areas/pittsburgh-pa",
         intro: "Roofing, siding, windows, doors, garages, and pole buildings for homes and commercial buildings in Greater Pittsburgh.",
-        planning: "Older houses and occupied commercial buildings usually need a plan for access and for how the new work meets what is already there.",
       }}
     />
   );

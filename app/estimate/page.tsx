@@ -23,9 +23,6 @@ export default async function Page({ searchParams }: PageProps) {
       <div className="wrap estimate__grid">
         <aside className="estimate-aside">
           <h1>Get a free estimate</h1>
-          <p className="estimate-aside__copy">
-            Tell us a little about your project, and we&apos;ll be in touch to discuss the details.
-          </p>
           {preselected ? (
             <p className="estimate-selected" role="status">
               Suggested project type: <strong>{PROJECT_TYPE_LABELS[preselected]}</strong>

@@ -165,36 +165,30 @@ export const exteriorProjectGallery = {
     {
       src: "/images/02_before_front.jpeg",
       alt: "Building exterior before metal roofing and siding renovation",
-      caption: "Existing conditions.",
       feature: true,
     },
     {
       src: "/images/03_before_side_roof.jpeg",
       alt: "Side wall and roof during exterior preparation",
-      caption: "Prep along the side wall.",
     },
   ] satisfies ProjectImage[],
   during: [
     {
       src: "/images/04_installation_wide_panels.jpeg",
       alt: "Metal siding panels staged during installation",
-      caption: "Panels staged for install.",
       feature: true,
     },
     {
       src: "/images/05_installation_close.jpeg",
       alt: "Installation crew working on the metal exterior",
-      caption: "Close work on the wall.",
     },
     {
       src: "/images/06_installation_facade.jpeg",
       alt: "Metal siding installation across the building facade",
-      caption: "Facade taking shape.",
     },
     {
       src: "/images/07_near_complete_roof_siding.jpeg",
       alt: "Nearly complete metal roofing and siding",
-      caption: "Nearly wrapped.",
       feature: true,
     },
     {
