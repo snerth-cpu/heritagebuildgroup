@@ -13,8 +13,9 @@ export default function Page() {
     <LocationPage
       location={{
         name: "Erie County",
+        heading: "Roofing and siding in Erie County",
         path: "/service-areas/erie-county-pa",
-        intro: "Roofing, siding, barns, garages, and commercial exteriors across Erie County.",
+        intro: "Barns, garages, and commercial exteriors.",
         planning: "Lake-effect weather is part of planning a roof in Erie County.",
       }}
     />

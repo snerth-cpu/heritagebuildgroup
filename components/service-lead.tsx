@@ -156,9 +156,11 @@ export function ServicePageFrame({
 export function ServiceLeadPage({
   service,
   children,
+  title,
 }: {
   service: LeadService;
   children?: React.ReactNode;
+  title?: string;
 }) {
   const sections = serviceSections[service.slug];
   const quoteHref = estimateHrefForService(service.slug);
@@ -170,7 +172,7 @@ export function ServiceLeadPage({
         ...(service.faqs.length ? [faqSchema(service.faqs)] : []),
       ]}
       breadcrumb={{ name: service.navLabel, path: service.path }}
-      title={service.navLabel}
+      title={title ?? service.navLabel}
       copy={service.heroCopy}
       estimateHref={quoteHref}
       details={sections.details}

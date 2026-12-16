@@ -12,8 +12,9 @@ export default function Page() {
     <LocationPage
       location={{
         name: "Butler County",
+        heading: "Roofing and siding in Butler County",
         path: "/service-areas/butler-county-pa",
-        intro: "Roofing, siding, garages, and pole buildings for homes, small towns, and rural properties across Butler County.",
+        intro: "Garages and pole buildings for homes, small towns, and rural properties.",
       }}
     />
   );

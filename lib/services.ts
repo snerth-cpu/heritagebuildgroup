@@ -411,7 +411,7 @@ export const leadServices: LeadService[] = [
     headline: "Asphalt Shingle Roofing in Western Pennsylvania and Northeast Ohio",
     heroTitle: "ASPHALT SHINGLE ROOFING.",
     kicker: "SHINGLE ROOFING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "We install and replace asphalt shingle roofs on homes.",
+    heroCopy: "We install and replace asphalt shingle roofs on homes across Western Pennsylvania and Northeast Ohio.",
     heroKind: "shingle",
     metaTitle: "Asphalt Shingle Roofing in Western PA & NE Ohio",
     metaDescription: `Asphalt shingle roof installation and replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -447,12 +447,7 @@ export const leadServices: LeadService[] = [
       { label: "Vinyl Siding", href: "/vinyl-siding" },
       { label: "Garages", href: "/garages" },
     ],
-    faqs: [
-      {
-        question: "Where do you install shingle roofs?",
-        answer: `We serve ${LEAD_SERVICE_AREA}.`,
-      },
-    ],
+    faqs: [],
     projectTypeLabel: "Shingle roofing",
     asksScope: true,
     asksBuildingStatus: true,

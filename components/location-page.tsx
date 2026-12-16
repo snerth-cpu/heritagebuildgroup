@@ -18,6 +18,7 @@ const services = [
 
 export type LocationContent = {
   name: string;
+  heading: string;
   path: string;
   intro: string;
   planning?: string;
@@ -36,7 +37,7 @@ export function LocationPage({ location }: { location: LocationContent }) {
         ]}
       />
       <section className="plain-page wrap">
-        <h1>{location.name}</h1>
+        <h1>{location.heading}</h1>
         <p>{location.intro}</p>
         {location.planning ? <p>{location.planning}</p> : null}
         <nav className="area-services" aria-label="Services in this area">

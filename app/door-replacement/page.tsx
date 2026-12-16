@@ -11,5 +11,5 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <ServiceLeadPage service={service} />;
+  return <ServiceLeadPage service={service} title="Exterior door replacement" />;
 }

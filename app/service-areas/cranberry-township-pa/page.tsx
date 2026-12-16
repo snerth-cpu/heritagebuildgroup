@@ -12,8 +12,9 @@ export default function Page() {
     <LocationPage
       location={{
         name: "Cranberry Township",
+        heading: "Roofing and siding in Cranberry Township",
         path: "/service-areas/cranberry-township-pa",
-        intro: "Roofing, siding, and exterior work for homes and commercial properties in Cranberry Township.",
+        intro: "Windows, doors, garages, and pole buildings for homes and commercial properties.",
       }}
     />
   );

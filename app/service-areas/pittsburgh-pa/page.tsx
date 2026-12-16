@@ -12,8 +12,9 @@ export default function Page() {
     <LocationPage
       location={{
         name: "Greater Pittsburgh",
+        heading: "Roofing and siding in Greater Pittsburgh",
         path: "/service-areas/pittsburgh-pa",
-        intro: "Roofing, siding, windows, doors, garages, and pole buildings for homes and commercial buildings in Greater Pittsburgh.",
+        intro: "Windows, doors, garages, and pole buildings for homes and commercial buildings.",
       }}
     />
   );

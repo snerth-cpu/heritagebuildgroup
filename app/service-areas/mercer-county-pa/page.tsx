@@ -12,8 +12,9 @@ export default function Page() {
     <LocationPage
       location={{
         name: "Mercer County",
+        heading: "Roofing and siding in Mercer County",
         path: "/service-areas/mercer-county-pa",
-        intro: "Roofing, siding, and buildings for homes, businesses, and working properties in Mercer County.",
+        intro: "Garages and pole buildings for homes, businesses, and working properties.",
       }}
     />
   );
