@@ -185,7 +185,7 @@ export function Header() {
             href={estimateHref}
             onClick={() => setOpen(false)}
           >
-            Request a Quote
+            Get a free estimate
           </Link>
         </nav>
       </div>
@@ -212,7 +212,7 @@ export function MobileContactCta() {
   return (
     <div className="mobile-contact-cta" role="group" aria-label="Contact options">
       <PhoneLink prefix="Call " />
-      <Link href={estimateHref}>Request a Quote</Link>
+      <Link href={estimateHref}>Get a free estimate</Link>
     </div>
   );
 }
@@ -226,7 +226,6 @@ export function Footer() {
       <div className="footer__top wrap">
         <Mark size="footer" />
         <div>
-          <p className="eyebrow">EXTERIOR CONSTRUCTION</p>
           <p>{SERVICE_AREA_STATEMENT}</p>
           <p className="footer__contact">
             <PhoneLink />
@@ -260,7 +259,7 @@ export function Footer() {
           </nav>
         </div>
         <Link className="arrow-link" href={estimateHref}>
-          REQUEST A QUOTE <span>↗</span>
+          Get a free estimate <span>↗</span>
         </Link>
       </div>
       <div className="footer__bottom wrap">

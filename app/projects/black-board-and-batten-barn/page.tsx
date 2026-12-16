@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui";
-import { Mark } from "@/components/brand-logo";
+import { ProjectCTA } from "@/components/ui";
 import { ProjectGallery } from "@/components/project-gallery";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo";
-import { absoluteUrl, ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import {
   barnBeforeAfterPairs,
   barnBeforeAfterPrimary,
@@ -59,18 +58,12 @@ export default function Page() {
           />
         </div>
         <div className="wrap">
-          <p className="eyebrow">PROJECT</p>
-          <h1>
-            BLACK BOARD-AND-BATTEN
-            <br />
-            BARN
-          </h1>
-          <p>Metal siding on an existing barn—before, during, and after.</p>
+          <h1>Black board-and-batten barn</h1>
+          <p>Metal siding on an existing barn. Finished photos first, then the walls before the work and the install.</p>
         </div>
       </section>
 
       <section className="case-intro wrap">
-        <p className="eyebrow">OVERVIEW</p>
         <div>
           <p className="lead">New black vertical metal siding over the original structure.</p>
           <nav className="inline-links" aria-label="Services shown in this project">
@@ -83,11 +76,13 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="project-stage wrap">
+        <h2 className="plain-title">Finished</h2>
+        <ProjectGallery images={after} shape="portrait" />
+      </section>
+
       <section className="project-compare wrap">
-        <div className="project-section-head">
-          <p className="eyebrow">COMPARE</p>
-          <h2>BEFORE / AFTER</h2>
-        </div>
+        <h2 className="plain-title">Before and after</h2>
         <p className="ba-pair__label">{barnBeforeAfterPrimary.label}</p>
         <div className="ba-pair ba-pair--visible ba-pair--hero" aria-label={`${barnBeforeAfterPrimary.label} before and after`}>
           <figure className="ba-pair__item">
@@ -99,7 +94,7 @@ export default function Page() {
                 sizes="(max-width: 800px) 100vw, 620px"
               />
             </div>
-            <figcaption>BEFORE</figcaption>
+            <figcaption>Before</figcaption>
           </figure>
           <figure className="ba-pair__item">
             <div className="ba-pair__frame">
@@ -110,7 +105,7 @@ export default function Page() {
                 sizes="(max-width: 800px) 100vw, 620px"
               />
             </div>
-            <figcaption>AFTER</figcaption>
+            <figcaption>After</figcaption>
           </figure>
         </div>
 
@@ -123,13 +118,13 @@ export default function Page() {
                   <div className="ba-pair__frame">
                     <Image src={pair.before.src} alt={pair.before.alt} fill sizes="(max-width: 800px) 100vw, 620px" />
                   </div>
-                  <figcaption>BEFORE</figcaption>
+                  <figcaption>Before</figcaption>
                 </figure>
                 <figure className="ba-pair__item">
                   <div className="ba-pair__frame">
                     <Image src={pair.after.src} alt={pair.after.alt} fill sizes="(max-width: 800px) 100vw, 620px" />
                   </div>
-                  <figcaption>AFTER</figcaption>
+                  <figcaption>After</figcaption>
                 </figure>
               </div>
             </div>
@@ -138,46 +133,18 @@ export default function Page() {
       </section>
 
       <section className="project-stage wrap">
-        <div className="project-section-head">
-          <p className="eyebrow">BEFORE</p>
-          <h2>STARTING POINT</h2>
-        </div>
+        <h2 className="plain-title">Before</h2>
         <ProjectGallery images={before} shape="portrait" />
       </section>
 
       <section className="project-stage project-stage--cream">
         <div className="wrap">
-          <div className="project-section-head">
-            <p className="eyebrow">DURING</p>
-            <h2>THE WORK</h2>
-          </div>
+          <h2 className="plain-title">During</h2>
           <ProjectGallery images={during} shape="portrait" />
         </div>
       </section>
 
-      <section className="project-stage wrap">
-        <div className="project-section-head">
-          <p className="eyebrow">AFTER</p>
-          <h2>FINISHED</h2>
-        </div>
-        <ProjectGallery images={after} shape="portrait" />
-      </section>
-
-      <section className="cta-band">
-        <div className="wrap">
-          <Mark size="cta" />
-          <div>
-            <p className="eyebrow">NEXT PROJECT</p>
-            <h2>TELL US ABOUT YOURS.</h2>
-            <p className="cta-band__copy">
-              Metal siding, metal roofing, pole buildings, garages, and exterior work across Western Pennsylvania and Northeast Ohio.
-            </p>
-          </div>
-          <Button href={ESTIMATE_HREF} light>
-            REQUEST A FREE ESTIMATE
-          </Button>
-        </div>
-      </section>
+      <ProjectCTA copy="Metal siding, metal roofing, pole buildings, garages, and exterior work across Western Pennsylvania and Northeast Ohio." />
     </>
   );
 }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FinancingCompact } from "@/components/financing";
 import { BreadcrumbJsonLd, JsonLd, ServiceAreaLinks } from "@/components/seo";
-import { PageHero, Process, ProjectCTA, SectionHead } from "@/components/ui";
+import { PageHero, Process, ProjectCTA } from "@/components/ui";
 import { serviceSections, type ServicePoint } from "@/lib/service-sections";
 import { absoluteUrl } from "@/lib/seo";
 import {
@@ -14,25 +14,6 @@ import {
   type ServiceFaq,
   type ServicePhoto,
 } from "@/lib/services";
-
-const WHY_HBG: ServicePoint[] = [
-  {
-    title: "Craftsmanship",
-    copy: "Edges, openings, and transitions are finished to one standard. The work is meant to look right and hold up.",
-  },
-  {
-    title: "Quality materials, installed",
-    copy: "We select materials for the building and install them. HBG is the contractor on the project.",
-  },
-  {
-    title: "A written estimate",
-    copy: "Scope and price are in writing before work starts, with one point of contact through completion.",
-  },
-  {
-    title: "Registered and insured",
-    copy: "PA registered and fully insured, HIC #PA223621, serving Western Pennsylvania and Northeast Ohio.",
-  },
-];
 
 function PointGrid({ points }: { points: ServicePoint[] }) {
   return (
@@ -48,9 +29,12 @@ function PointGrid({ points }: { points: ServicePoint[] }) {
 }
 
 function ProjectPhotos({ photos }: { photos: ServicePhoto[] }) {
+  const ordered = [...photos].sort(
+    (a, b) => Number(Boolean(a.representative)) - Number(Boolean(b.representative)),
+  );
   return (
     <>
-      {photos.map((photo) => (
+      {ordered.map((photo) => (
         <figure
           className={`asset-panel wide-visual${photo.contain ? " asset-panel--contain" : ""}${
             photo.representative ? " asset-panel--representative" : ""
@@ -89,32 +73,24 @@ function ProjectPhotos({ photos }: { photos: ServicePhoto[] }) {
 export function ServicePageFrame({
   jsonLd = [],
   breadcrumb,
-  kicker,
   title,
   copy,
   kind,
   contain,
   estimateHref,
-  benefitsTitle,
   benefitsIntro,
   benefits,
-  optionsTitle,
   optionsIntro,
   options,
-  workKicker,
-  workTitle,
   workIntro,
   photos,
   children,
-  whyIntro,
-  processTitle,
   processSteps,
   financingContext,
   areaHeading,
   areaCopy,
   faqs,
   related,
-  ctaTitle,
   ctaCopy,
 }: {
   jsonLd?: object[];
@@ -160,59 +136,50 @@ export function ServicePageFrame({
       />
 
       <PageHero
-        kicker={kicker}
+        kicker=""
         title={title}
         copy={copy}
         kind={kind}
         contain={contain}
         estimateHref={estimateHref}
-        estimateLabel="REQUEST A FREE ESTIMATE"
+        estimateLabel="Get a free estimate"
         showCall
         service
       />
 
       <section className="service-block wrap">
-        <SectionHead id="service-benefits" kicker="BENEFITS" title={benefitsTitle} copy={benefitsIntro} />
+        <h2 id="service-benefits" className="plain-title">The work</h2>
+        {benefitsIntro ? <p className="plain-copy">{benefitsIntro}</p> : null}
         <PointGrid points={benefits} />
       </section>
 
       <section className="service-block wrap service-block--line">
-        <SectionHead id="service-options" kicker="MATERIALS & INSTALLATION" title={optionsTitle} copy={optionsIntro} />
+        <h2 id="service-options" className="plain-title">Details to plan</h2>
+        {optionsIntro ? <p className="plain-copy">{optionsIntro}</p> : null}
         <PointGrid points={options} />
       </section>
 
       <section className="service-block service-work wrap">
-        <SectionHead id="service-work" kicker={workKicker} title={workTitle} copy={workIntro} />
+        <h2 id="service-work" className="plain-title">From the job</h2>
+        {workIntro ? <p className="plain-copy">{workIntro}</p> : null}
         {children}
         <ProjectPhotos photos={photos} />
       </section>
 
-      <section className="service-block wrap service-block--line">
-        <SectionHead
-          id="service-why"
-          kicker="WHY HBG CONSTRUCTION"
-          title="CRAFTSMANSHIP, MATERIALS, AND FOLLOW-THROUGH."
-          copy={whyIntro}
-        />
-        <PointGrid points={WHY_HBG} />
-      </section>
-
-      <Process kicker="INSTALLATION" title={processTitle} steps={processSteps} />
+      <Process title="How the job goes" steps={processSteps} />
 
       <section className="service-block wrap service-block--line">
-        <SectionHead
-          id="service-financing"
-          kicker="FINANCING"
-          title="FINANCING FOR QUALIFIED HOMEOWNERS."
-          copy={`Qualified homeowners can spread the cost of ${financingContext} over time. Terms and the application are on the financing page.`}
-        />
+        <h2 id="service-financing" className="plain-title">Financing</h2>
+        <p className="plain-copy">
+          Qualified homeowners can spread the cost of {financingContext} over time. Terms and the application are on the financing page.
+        </p>
         <FinancingCompact context={financingContext} showDetailsLink embedded />
       </section>
 
       <ServiceAreaLinks heading={areaHeading} copy={areaCopy} />
 
       <section className="faq wrap" aria-labelledby="service-faq">
-        <SectionHead id="service-faq" kicker="FAQ" title="COMMON QUESTIONS." />
+        <h2 id="service-faq" className="plain-title">Questions</h2>
         <div className="faq-list">
           {faqs.map((item) => (
             <article key={item.question}>
@@ -224,9 +191,8 @@ export function ServicePageFrame({
       </section>
 
       <section className="related-links wrap" aria-labelledby="related-services">
-        <p className="eyebrow">RELATED</p>
         <div>
-          <h2 id="related-services">Other services</h2>
+          <h2 id="related-services" className="plain-title">Other services</h2>
           <nav aria-label="Related services">
             {related.map((item) => (
               <Link href={item.href} key={item.href}>
@@ -239,10 +205,10 @@ export function ServicePageFrame({
       </section>
 
       <ProjectCTA
-        title={ctaTitle}
+        title="Get a free estimate"
         copy={ctaCopy}
         estimateHref={estimateHref}
-        estimateLabel="REQUEST A FREE ESTIMATE"
+        estimateLabel="Get a free estimate"
         showCall
       />
     </>
@@ -263,8 +229,8 @@ export function ServiceLeadPage({
     <ServicePageFrame
       jsonLd={[leadServiceSchema(service), faqSchema(service.faqs)]}
       breadcrumb={{ name: service.navLabel, path: service.path }}
-      kicker={service.kicker}
-      title={service.heroTitle}
+      kicker=""
+      title={service.headline}
       copy={service.heroCopy}
       kind={service.heroKind}
       contain={service.heroContain}

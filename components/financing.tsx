@@ -171,7 +171,7 @@ export function FinancingHomeSection() {
           <div className="button-row financing-home__actions">
             <FinancingCta location="homepage_section" />
             <Link className="text-button text-button--ink" href={ESTIMATE_HREF}>
-              REQUEST A FREE ESTIMATE <span>↗</span>
+              Get a free estimate <span>↗</span>
             </Link>
           </div>
         </div>
@@ -230,8 +230,7 @@ export function FinancingPageContent() {
   return (
     <>
       <section className="simple-hero wrap financing-hero">
-        <p className="eyebrow">HOME IMPROVEMENT FINANCING</p>
-        <h1>FLEXIBLE FINANCING FOR YOUR NEXT PROJECT.</h1>
+        <h1>Financing for the project</h1>
         <p>
           HBG Construction partners with Acorn Finance so homeowners can explore financing options
           for roofing, siding, windows, doors, decks, garages, and other home improvement work—
@@ -241,11 +240,11 @@ export function FinancingPageContent() {
           {isAcornApplicationLive ? (
             <FinancingCta location="financing_page_apply" apply />
           ) : (
-            <Button href={ESTIMATE_HREF}>REQUEST A FREE ESTIMATE</Button>
+            <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
           )}
           {isAcornApplicationLive ? (
             <Link className="text-button text-button--ink" href={ESTIMATE_HREF}>
-              REQUEST A FREE ESTIMATE <span>↗</span>
+              Get a free estimate <span>↗</span>
             </Link>
           ) : null}
         </div>
@@ -332,7 +331,7 @@ export function FinancingPageContent() {
               <FinancingCta location="financing_page_apply" apply light />
             ) : null}
             <Button href={ESTIMATE_HREF} light>
-              REQUEST A FREE ESTIMATE
+              Get a free estimate
             </Button>
           </div>
         </div>

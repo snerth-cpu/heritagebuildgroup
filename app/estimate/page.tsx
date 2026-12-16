@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { EstimateForm } from "@/components/estimate-form";
-import { Mark } from "@/components/brand-logo";
 import { PROJECT_TYPE_LABELS, projectTypeFromServiceSlug } from "@/lib/estimate/types";
 import { getLeadService, leadServices, estimateHrefForService } from "@/lib/services";
 import { PhoneLink } from "@/components/phone-link";
@@ -26,9 +25,7 @@ export default async function Page({ searchParams }: PageProps) {
     <section className="estimate">
       <div className="wrap estimate__grid">
         <aside className="estimate-aside">
-          <Mark size="section" className="brand--ink" />
-          <p className="eyebrow">FREE ESTIMATE</p>
-          <h1>GET A FREE ESTIMATE.</h1>
+          <h1>Get a free estimate</h1>
           <p className="estimate-aside__copy">
             Tell us a little about your project, and we&apos;ll be in touch to discuss the details.
           </p>

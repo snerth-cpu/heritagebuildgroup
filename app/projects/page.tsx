@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AssetPanel, ProjectCTA, SectionHead } from "@/components/ui";
-import { Mark } from "@/components/brand-logo";
+import { ProjectCTA } from "@/components/ui";
 import { barnProjectImagesFlat } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 
@@ -11,47 +10,45 @@ export const metadata = pageMetadata({
   path: "/projects",
 });
 
+const projects = [
+  {
+    href: "/projects/black-board-and-batten-barn",
+    name: "Black board-and-batten barn",
+    copy: "Siding on an existing barn, from the original walls through the finished black metal.",
+    src: barnProjectImagesFlat.afterHero.src,
+    alt: barnProjectImagesFlat.afterHero.alt,
+  },
+  {
+    href: "/projects/complete-metal-exterior-transformation",
+    name: "Metal roofing and siding",
+    copy: "A full exterior: the building before the work, the install, and the finished metal.",
+    src: "/images/metal-exterior-wide.png",
+    alt: "Completed metal roofing and vertical metal siding",
+  },
+];
+
 export default function Page() {
   return (
     <>
-      <section className="simple-hero wrap">
-        <Mark size="section" className="brand--ink" />
-        <p className="eyebrow">PROJECTS</p>
-        <h1>COMPLETED WORK.</h1>
-        <p>Photos from real metal roofing, siding, and building projects.</p>
+      <section className="plain-page wrap">
+        <h1>Our work</h1>
+        <p>Photos from finished HBG jobs. Before and during shots are on each project page.</p>
       </section>
-      <section className="project-list wrap">
-        <SectionHead kicker="GALLERY" title="RECENT PROJECTS" />
-        <div className="project-list__stack">
-          <Link href="/projects/complete-metal-exterior-transformation" className="project-card">
-            <AssetPanel kind="after" />
-            <div>
-              <p className="eyebrow">METAL ROOFING • METAL SIDING</p>
-              <h2>COMMERCIAL EXTERIOR UPDATE</h2>
-              <p>Before, during, and finished photos of a full metal exterior.</p>
-              <span>VIEW PHOTOS ↗</span>
-            </div>
-          </Link>
-          <Link href="/projects/black-board-and-batten-barn" className="project-card">
-            <div className="asset-panel">
-              <Image
-                src={barnProjectImagesFlat.afterHero.src}
-                alt={barnProjectImagesFlat.afterHero.alt}
-                fill
-                sizes="(max-width: 800px) 100vw, 60vw"
-                style={{ objectFit: "cover", objectPosition: "center 40%" }}
-              />
-            </div>
-            <div>
-              <p className="eyebrow">METAL SIDING</p>
-              <h2>BLACK BOARD-AND-BATTEN BARN</h2>
-              <p>Before, during, and after photos from a barn siding project.</p>
-              <span>VIEW PHOTOS ↗</span>
-            </div>
-          </Link>
+      <section className="home-section wrap project-index">
+        <div className="home-work">
+          {projects.map((project) => (
+            <Link className="home-work__card" href={project.href} key={project.href}>
+              <div className="home-work__photo">
+                <Image src={project.src} alt={project.alt} fill sizes="(max-width: 800px) 100vw, 50vw" />
+              </div>
+              <h2>{project.name}</h2>
+              <p>{project.copy}</p>
+              <span>View the project</span>
+            </Link>
+          ))}
         </div>
       </section>
-      <ProjectCTA />
+      <ProjectCTA copy="Tell us the project and the ZIP code." />
     </>
   );
 }

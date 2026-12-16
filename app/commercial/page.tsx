@@ -117,14 +117,14 @@ export default function Page() {
       workIntro="These photos are from one documented HBG exterior renovation: the building before the work, the finished metal walls, and the metal roof."
       photos={[
         {
-          src: "/images/02_before_front.jpeg",
-          alt: "Commercial building exterior before HBG metal roofing and siding renovation",
-          caption: "Existing conditions before the metal exterior.",
-        },
-        {
           src: "/images/01_finished_exterior_hero.jpeg",
           alt: "Completed commercial elevation with black vertical metal siding by HBG Construction",
           caption: "Finished metal siding on the same project.",
+        },
+        {
+          src: "/images/02_before_front.jpeg",
+          alt: "Commercial building exterior before HBG metal roofing and siding renovation",
+          caption: "Existing conditions before the metal exterior.",
         },
         {
           src: "/images/metal-roofing-roof.png",

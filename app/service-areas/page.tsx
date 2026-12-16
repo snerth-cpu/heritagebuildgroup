@@ -28,7 +28,7 @@ export default function Page() {
             <p className="eyebrow">WESTERN PENNSYLVANIA · NORTHEAST OHIO</p>
             <h1>METAL EXTERIORS &amp; BUILDINGS ACROSS THE REGION.</h1>
             <p>Serving Western Pennsylvania and Northeast Ohio. HBG Construction installs metal roofing and metal siding and builds pole buildings for homes and commercial properties.</p>
-            <Link className="button" href={ESTIMATE_HREF}>REQUEST AN ESTIMATE <span>↗</span></Link>
+            <Link className="button" href={ESTIMATE_HREF}>Get a free estimate <span>↗</span></Link>
           </div>
           <AssetPanel kind="roof" />
         </div>

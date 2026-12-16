@@ -13,19 +13,19 @@ export const metadata = pageMetadata({
 
 const offerings = [
   {
-    title: "POLE BUILDINGS",
+    title: "Pole buildings",
     copy: "Post-frame barns, storage, and light-commercial buildings.",
     href: "/pole-buildings",
     kind: "pole",
   },
   {
-    title: "GARAGES",
+    title: "Garages",
     copy: "Detached, attached, and shop-style garages for vehicles, storage, and work space.",
     href: "/garages",
     kind: "installation",
   },
   {
-    title: "ADDITIONS",
+    title: "Additions",
     copy: "Home and property additions that connect cleanly to what you already have.",
     href: "/additions",
     kind: "teamwork",
@@ -38,13 +38,12 @@ export default function Page() {
       <section className="page-hero">
         <div className="wrap page-hero__grid">
           <div>
-            <p className="eyebrow">POST-FRAME &amp; BUILDINGS • WESTERN PENNSYLVANIA</p>
-            <h1>POLE BUILDINGS, GARAGES &amp; ADDITIONS.</h1>
+            <h1>Pole buildings, garages, and additions</h1>
             <p>
               Custom buildings planned around how you use the property—then finished with a durable exterior when metal roofing or siding is part of the job.
             </p>
             <div className="button-row page-hero__actions">
-              <Button href={ESTIMATE_HREF}>REQUEST A FREE ESTIMATE</Button>
+              <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
             </div>
           </div>
           <AssetPanel kind="pole" />
@@ -53,8 +52,7 @@ export default function Page() {
 
       <section className="home-services wrap">
         <div className="home-heading">
-          <p className="eyebrow">WHAT WE BUILD</p>
-          <h2>BUILDING SERVICES</h2>
+          <h2>Building services</h2>
         </div>
         <div className="home-services__grid">
           {offerings.map(({ title, copy, href, kind }) => (
@@ -63,7 +61,7 @@ export default function Page() {
               <div>
                 <h3>{title}</h3>
                 <p>{copy}</p>
-                <span>LEARN MORE ↗</span>
+                <span>View service</span>
               </div>
             </Link>
           ))}
@@ -72,7 +70,6 @@ export default function Page() {
       </section>
 
       <section className="related-links wrap">
-        <p className="eyebrow">ALSO OFFERED</p>
         <div>
           <h2>Metal exteriors</h2>
           <p className="related-links__copy">
@@ -87,7 +84,7 @@ export default function Page() {
       </section>
 
       <ServiceAreaLinks heading="Building construction service areas" />
-      <ProjectCTA title="REQUEST A FREE ESTIMATE." estimateLabel="REQUEST A FREE ESTIMATE" />
+      <ProjectCTA />
     </>
   );
 }
