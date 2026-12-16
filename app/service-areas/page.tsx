@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { AssetPanel, ProjectCTA, SectionHead } from "@/components/ui";
-import { Mark } from "@/components/brand-logo";
-import { pageMetadata, serviceAreas, ESTIMATE_HREF } from "@/lib/seo";
+import { Button } from "@/components/ui";
+import { ESTIMATE_HREF, pageMetadata, serviceAreas, SERVICE_AREA_STATEMENT } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Metal Roofing & Siding Service Areas | Western PA & Northeast Ohio",
@@ -10,67 +9,23 @@ export const metadata = pageMetadata({
   path: "/service-areas",
 });
 
-const descriptions = [
-  "Our primary market for exposed-fastener and standing seam metal roofing, metal siding, pole buildings, and commercial exterior projects.",
-  "Metal roofing and siding for homes, commercial properties, and growing areas north of Pittsburgh.",
-  "Residential and commercial roofing, siding, and post-frame work for suburban, small-town, and rural properties.",
-  "Durable metal roofing, siding, and buildings for homes, businesses, and working properties across Mercer County.",
-  "Metal exteriors and post-frame construction for homes, barns, garages, and commercial properties across Erie County.",
-];
-
 export default function Page() {
   return (
-    <>
-      <section className="page-hero">
-        <div className="wrap page-hero__grid">
-          <div>
-            <Mark size="cta" className="brand--on-dark" />
-            <p className="eyebrow">WESTERN PENNSYLVANIA · NORTHEAST OHIO</p>
-            <h1>METAL EXTERIORS &amp; BUILDINGS ACROSS THE REGION.</h1>
-            <p>Serving Western Pennsylvania and Northeast Ohio. HBG Construction installs metal roofing and metal siding and builds pole buildings for homes and commercial properties.</p>
-            <Link className="button" href={ESTIMATE_HREF}>Get a free estimate <span>↗</span></Link>
-          </div>
-          <AssetPanel kind="roof" />
-        </div>
-      </section>
-      <section className="area-hub wrap">
-        <SectionHead
-          kicker="SERVICE AREAS"
-          title="LOCAL KNOWLEDGE. CONSISTENT STANDARDS."
-          copy="Every property is different: the building, the access, the weather, and what you want done. We plan the job around the actual building—not a one-size-fits-all package."
-        />
-        <div className="area-hub__grid">
-          {serviceAreas.map((area, index) => (
-            <Link href={area.href} key={area.href}>
-              <span>0{index + 1}</span>
-              <h2>{area.label}</h2>
-              <p>{descriptions[index]}</p>
-              <strong>EXPLORE AREA ↗</strong>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <section className="location-copy wrap">
-        <div className="location-copy__intro">
-          <p className="eyebrow">REGIONAL SCOPE</p>
-          <p className="lead">Serving Western Pennsylvania and Northeast Ohio, the work stays the same: durable metal, clean details, solid buildings, and clear communication.</p>
-        </div>
-        <div className="location-copy__grid">
-          <article>
-            <h2>Residential metal exteriors</h2>
-            <p>Metal roofing and siding for homes, including exposed-fastener metal roofs and residential board-and-batten. We plan the work around what is already there.</p>
-          </article>
-          <article>
-            <h2>Pole buildings and barns</h2>
-            <p>Post-frame buildings for barns, garages, storage, and light-commercial use are planned around how you use the property.</p>
-          </article>
-          <article>
-            <h2>Commercial exterior projects</h2>
-            <p>Metal is a strong, low-maintenance option for commercial buildings. A clear proposal and one point of contact keep the work aligned with how the property is used.</p>
-          </article>
-        </div>
-      </section>
-      <ProjectCTA />
-    </>
+    <section className="plain-page wrap area-directory">
+      <h1>Service areas</h1>
+      <p>{SERVICE_AREA_STATEMENT}</p>
+      <nav className="area-directory__list" aria-label="Pennsylvania service areas">
+        {serviceAreas.map((area) => (
+          <Link href={area.href} key={area.href}>
+            {area.label}
+          </Link>
+        ))}
+      </nav>
+      <div className="area-directory__ohio">
+        <h2>Northeast Ohio</h2>
+        <p>Send the ZIP code with your estimate and we will confirm whether we can take the job. Specific Ohio towns are listed here after coverage is confirmed.</p>
+        <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
+      </div>
+    </section>
   );
 }

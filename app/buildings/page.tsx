@@ -20,7 +20,7 @@ const offerings = [
   },
   {
     title: "Garages",
-    copy: "Detached, attached, and shop-style garages for vehicles, storage, and work space.",
+    copy: "Detached garages for vehicles, storage, and shop space.",
     href: "/garages",
     kind: "installation",
   },

@@ -489,7 +489,7 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
       <p className="form-note form-note--reassure">
         No obligation. We&apos;ll contact you to discuss your project.
       </p>
-      <p className="form-note">PA Registered & Fully Insured</p>
+      <p className="form-note">PA registered and fully insured</p>
     </form>
   );
 }

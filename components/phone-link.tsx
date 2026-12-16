@@ -35,9 +35,11 @@ export function PhoneLink({
       onClick={onClick}
       aria-label={ariaLabel || `Call ${BUSINESS_PHONE}`}
     >
-      {prefix}
-      <span className={PHONE_TRACKING_CLASS}>{BUSINESS_PHONE}</span>
-      {suffix}
+      <span className="phone-link__text">
+        {prefix}
+        <span className={PHONE_TRACKING_CLASS}>{BUSINESS_PHONE}</span>
+        {suffix}
+      </span>
     </a>
   );
 }

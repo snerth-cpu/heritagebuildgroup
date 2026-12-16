@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ProjectCTA } from "@/components/ui";
 import { ProjectGallery } from "@/components/project-gallery";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -52,13 +51,12 @@ export default function Page() {
         </div>
         <div className="wrap">
           <h1>Metal roofing and siding</h1>
-          <p>A finished exterior, then the building before the work and during the install.</p>
+          <p>We installed a metal roof, vertical metal siding, and matching trim.</p>
         </div>
       </section>
 
       <section className="case-intro wrap">
         <div>
-          <p className="lead">Dark vertical metal siding, matching roofing, and trim details.</p>
           <nav className="inline-links" aria-label="Services shown in this project">
             {project.services.map((service) => (
               <Link href={service.href} key={service.href}>
@@ -70,11 +68,6 @@ export default function Page() {
       </section>
 
       <section className="project-stage wrap">
-        <h2 className="plain-title">Finished</h2>
-        <ProjectGallery images={after} />
-      </section>
-
-      <section className="project-stage wrap">
         <h2 className="plain-title">Before</h2>
         <ProjectGallery images={before} />
       </section>
@@ -82,30 +75,9 @@ export default function Page() {
       <section className="project-stage project-stage--cream">
         <div className="wrap">
           <h2 className="plain-title">During</h2>
-          <ProjectGallery images={during} />
+          <ProjectGallery images={during.filter((image) => image.feature)} />
         </div>
       </section>
-
-      <section className="project-taxonomy wrap">
-        <div>
-          <p>
-            <strong>Services</strong>
-            <br />
-            Metal roofing, metal siding, exterior renovation
-          </p>
-          <p>
-            <strong>Location</strong>
-            <br />
-            Not published
-          </p>
-          <p>
-            <strong>Materials</strong>
-            <br />
-            Specific product details not provided
-          </p>
-        </div>
-      </section>
-      <ProjectCTA />
     </>
   );
 }

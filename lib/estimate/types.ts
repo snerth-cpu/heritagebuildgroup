@@ -97,22 +97,22 @@ export type EstimateFieldErrors = Partial<
 
 /** Labels aligned with site service names. Legacy keys retained for saved leads. */
 export const PROJECT_TYPE_LABELS: Record<ProjectType, string> = {
-  metal_roofing: "Metal Roofing",
-  shingle_roofing: "Shingle Roofing",
-  metal_siding: "Metal Siding",
-  vinyl_siding: "Vinyl Siding",
-  fiber_cement_siding: "Fiber-Cement Siding",
-  window_replacement: "Window Replacement",
-  door_replacement: "Exterior Door Replacement",
-  garage_door: "Garage Door Installation / Replacement",
-  pole_building: "Pole Building",
+  metal_roofing: "Metal roofing",
+  shingle_roofing: "Shingle roofing",
+  metal_siding: "Metal siding",
+  vinyl_siding: "Vinyl siding",
+  fiber_cement_siding: "Fiber-cement siding",
+  window_replacement: "Window replacement",
+  door_replacement: "Exterior door replacement",
+  garage_door: "Garage door installation / replacement",
+  pole_building: "Pole building",
   garage: "Garage",
-  pole_buildings_garages: "Pole Buildings & Garages",
-  board_and_batten: "Barn Siding",
-  window_door_replacement: "Windows & Doors",
+  pole_buildings_garages: "Pole buildings & garages",
+  board_and_batten: "Barn siding",
+  window_door_replacement: "Windows & doors",
   decks: "Decks",
   additions_renovations: "Additions",
-  commercial: "Commercial Exteriors",
+  commercial: "Commercial exteriors",
   other: "Other",
 };
 
@@ -136,10 +136,10 @@ export const ESTIMATE_FORM_GROUPS: { label: string; types: ProjectType[] }[] = [
   { label: "Roofing", types: ["metal_roofing", "shingle_roofing"] },
   { label: "Siding", types: ["metal_siding", "vinyl_siding", "fiber_cement_siding"] },
   {
-    label: "Windows & Doors",
+    label: "Windows & doors",
     types: ["window_replacement", "door_replacement"],
   },
-  { label: "Buildings & Garages", types: ["pole_building", "board_and_batten", "garage"] },
+  { label: "Buildings & garages", types: ["pole_building", "board_and_batten", "garage"] },
   { label: "Other", types: ["additions_renovations", "commercial", "other"] },
 ];
 

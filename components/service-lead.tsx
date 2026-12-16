@@ -1,21 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FinancingCompact } from "@/components/financing";
-import { BreadcrumbJsonLd, JsonLd, ServiceAreaLinks } from "@/components/seo";
-import { PageHero, Process, ProjectCTA } from "@/components/ui";
+import { FinancingCta } from "@/components/financing";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/seo";
+import { Button } from "@/components/ui";
 import { serviceSections, type ServicePoint } from "@/lib/service-sections";
 import { absoluteUrl } from "@/lib/seo";
 import {
   estimateHrefForService,
   faqSchema,
-  LEAD_SERVICE_AREA,
   leadServiceSchema,
   type LeadService,
   type ServiceFaq,
   type ServicePhoto,
 } from "@/lib/services";
 
-function PointGrid({ points }: { points: ServicePoint[] }) {
+function DetailList({ points }: { points: ServicePoint[] }) {
   return (
     <div className="service-points">
       {points.map((point) => (
@@ -28,45 +27,37 @@ function PointGrid({ points }: { points: ServicePoint[] }) {
   );
 }
 
-function ProjectPhotos({ photos }: { photos: ServicePhoto[] }) {
-  const ordered = [...photos].sort(
-    (a, b) => Number(Boolean(a.representative)) - Number(Boolean(b.representative)),
-  );
+function ServicePhotoFigure({ photo }: { photo: ServicePhoto }) {
   return (
-    <>
-      {ordered.map((photo) => (
-        <figure
-          className={`asset-panel wide-visual${photo.contain ? " asset-panel--contain" : ""}${
-            photo.representative ? " asset-panel--representative" : ""
-          }`}
-          key={photo.src + photo.alt}
-        >
-          {photo.contain ? (
-            <Image
-              className="asset-panel__photo"
-              src={photo.src}
-              alt={photo.alt}
-              width={1024}
-              height={768}
-              sizes="(max-width: 800px) 100vw, 80vw"
-            />
-          ) : (
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(max-width: 800px) 100vw, 80vw"
-              style={{ objectFit: "cover", objectPosition: photo.position || "center" }}
-            />
-          )}
-          {photo.representative || photo.caption ? (
-            <figcaption className="asset-panel__caption">
-              {photo.caption || "Representative image — not an HBG project"}
-            </figcaption>
-          ) : null}
-        </figure>
-      ))}
-    </>
+    <figure
+      className={`asset-panel wide-visual service-photo__frame${photo.contain ? " asset-panel--contain" : ""}${
+        photo.representative ? " asset-panel--representative" : ""
+      }`}
+    >
+      {photo.contain ? (
+        <Image
+          className="asset-panel__photo"
+          src={photo.src}
+          alt={photo.alt}
+          width={1024}
+          height={768}
+          sizes="(max-width: 800px) 100vw, 80vw"
+        />
+      ) : (
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes="(max-width: 800px) 100vw, 80vw"
+          style={{ objectFit: "cover", objectPosition: photo.position || "center" }}
+        />
+      )}
+      {photo.representative || photo.caption ? (
+        <figcaption className="asset-panel__caption">
+          {photo.caption || "Representative image — not an HBG project"}
+        </figcaption>
+      ) : null}
+    </figure>
   );
 }
 
@@ -75,53 +66,27 @@ export function ServicePageFrame({
   breadcrumb,
   title,
   copy,
-  kind,
-  contain,
   estimateHref,
-  benefitsIntro,
-  benefits,
-  optionsIntro,
-  options,
-  workIntro,
-  photos,
-  children,
-  processSteps,
-  financingContext,
-  areaHeading,
-  areaCopy,
+  details,
+  photo,
+  projectHref,
+  projectLabel,
+  showFinancing = true,
   faqs,
-  related,
-  ctaCopy,
+  children,
 }: {
   jsonLd?: object[];
   breadcrumb: { name: string; path: string };
-  kicker: string;
   title: string;
   copy: string;
-  kind: string;
-  contain?: boolean;
   estimateHref: string;
-  benefitsTitle: string;
-  benefitsIntro: string;
-  benefits: ServicePoint[];
-  optionsTitle: string;
-  optionsIntro: string;
-  options: ServicePoint[];
-  workKicker: string;
-  workTitle: string;
-  workIntro: string;
-  photos: ServicePhoto[];
-  children?: React.ReactNode;
-  whyIntro: string;
-  processTitle: string;
-  processSteps: readonly [string, string, string][];
-  financingContext: string;
-  areaHeading: string;
-  areaCopy: string;
+  details: ServicePoint[];
+  photo?: ServicePhoto;
+  projectHref?: string;
+  projectLabel?: string;
+  showFinancing?: boolean;
   faqs: ServiceFaq[];
-  related: { label: string; href: string }[];
-  ctaTitle: string;
-  ctaCopy: string;
+  children?: React.ReactNode;
 }) {
   return (
     <>
@@ -135,82 +100,53 @@ export function ServicePageFrame({
         ]}
       />
 
-      <PageHero
-        kicker=""
-        title={title}
-        copy={copy}
-        kind={kind}
-        contain={contain}
-        estimateHref={estimateHref}
-        estimateLabel="Get a free estimate"
-        showCall
-        service
-      />
-
-      <section className="service-block wrap">
-        <h2 id="service-benefits" className="plain-title">The work</h2>
-        {benefitsIntro ? <p className="plain-copy">{benefitsIntro}</p> : null}
-        <PointGrid points={benefits} />
-      </section>
-
-      <section className="service-block wrap service-block--line">
-        <h2 id="service-options" className="plain-title">Details to plan</h2>
-        {optionsIntro ? <p className="plain-copy">{optionsIntro}</p> : null}
-        <PointGrid points={options} />
-      </section>
-
-      <section className="service-block service-work wrap">
-        <h2 id="service-work" className="plain-title">From the job</h2>
-        {workIntro ? <p className="plain-copy">{workIntro}</p> : null}
-        {children}
-        <ProjectPhotos photos={photos} />
-      </section>
-
-      <Process title="How the job goes" steps={processSteps} />
-
-      <section className="service-block wrap service-block--line">
-        <h2 id="service-financing" className="plain-title">Financing</h2>
-        <p className="plain-copy">
-          Qualified homeowners can spread the cost of {financingContext} over time. Terms and the application are on the financing page.
-        </p>
-        <FinancingCompact context={financingContext} showDetailsLink embedded />
-      </section>
-
-      <ServiceAreaLinks heading={areaHeading} copy={areaCopy} />
-
-      <section className="faq wrap" aria-labelledby="service-faq">
-        <h2 id="service-faq" className="plain-title">Questions</h2>
-        <div className="faq-list">
-          {faqs.map((item) => (
-            <article key={item.question}>
-              <h3>{item.question}</h3>
-              <p>{item.answer}</p>
-            </article>
-          ))}
+      <section className="plain-page wrap service-open">
+        <h1>{title}</h1>
+        <p>{copy}</p>
+        <div className="button-row">
+          <Button href={estimateHref}>Get a free estimate</Button>
         </div>
       </section>
 
-      <section className="related-links wrap" aria-labelledby="related-services">
-        <div>
-          <h2 id="related-services" className="plain-title">Other services</h2>
-          <nav aria-label="Related services">
-            {related.map((item) => (
-              <Link href={item.href} key={item.href}>
-                {item.label}
-                <span>↗</span>
-              </Link>
+      <section className="service-block wrap" aria-labelledby="service-details">
+        <h2 id="service-details" className="plain-title">
+          What affects the job
+        </h2>
+        <DetailList points={details} />
+      </section>
+
+      {children ? <div className="service-photo wrap">{children}</div> : null}
+      {!children && photo ? (
+        <section className="service-photo wrap" aria-label="Project photo">
+          <ServicePhotoFigure photo={photo} />
+        </section>
+      ) : null}
+
+      <nav className="service-links wrap" aria-label="Related links">
+        <Link href="/service-areas">Service areas</Link>
+        {showFinancing ? (
+          <FinancingCta location="service_compact" className="service-links__item">
+            Financing
+          </FinancingCta>
+        ) : null}
+        {projectHref ? <Link href={projectHref}>{projectLabel || "See the project"}</Link> : null}
+      </nav>
+
+      {faqs.length ? (
+        <section className="faq wrap" aria-labelledby="service-faq">
+          <h2 id="service-faq" className="plain-title">
+            Questions
+          </h2>
+          <div className="faq-list">
+            {faqs.map((item) => (
+              <article key={item.question}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </article>
             ))}
-          </nav>
-        </div>
-      </section>
-
-      <ProjectCTA
-        title="Get a free estimate"
-        copy={ctaCopy}
-        estimateHref={estimateHref}
-        estimateLabel="Get a free estimate"
-        showCall
-      />
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }
@@ -229,32 +165,15 @@ export function ServiceLeadPage({
     <ServicePageFrame
       jsonLd={[leadServiceSchema(service), faqSchema(service.faqs)]}
       breadcrumb={{ name: service.navLabel, path: service.path }}
-      kicker=""
-      title={service.headline}
+      title={service.navLabel}
       copy={service.heroCopy}
-      kind={service.heroKind}
-      contain={service.heroContain}
       estimateHref={quoteHref}
-      benefitsTitle={sections.benefitsTitle}
-      benefitsIntro={sections.benefitsIntro}
-      benefits={sections.benefits}
-      optionsTitle={sections.optionsTitle}
-      optionsIntro={sections.optionsIntro}
-      options={sections.options}
-      workKicker={sections.workKicker}
-      workTitle={sections.workTitle}
-      workIntro={sections.workIntro}
-      photos={service.photos}
-      whyIntro={sections.whyIntro}
-      processTitle={sections.processTitle}
-      processSteps={sections.processSteps}
-      financingContext={sections.financingContext}
-      areaHeading={`${service.navLabel} service area`}
-      areaCopy={service.serviceAreaCopy || `${service.navLabel} across ${LEAD_SERVICE_AREA}.`}
+      details={sections.details}
+      photo={children ? undefined : service.photos[0]}
+      projectHref={sections.projectHref}
+      projectLabel={sections.projectLabel}
+      showFinancing={sections.showFinancing !== false}
       faqs={service.faqs}
-      related={service.related}
-      ctaTitle="REQUEST A FREE ESTIMATE."
-      ctaCopy={`Ready to talk about ${service.navLabel.toLowerCase()}? Tell us the project and the ZIP code.`}
     >
       {children}
     </ServicePageFrame>

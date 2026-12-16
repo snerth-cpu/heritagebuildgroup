@@ -61,81 +61,26 @@ export default function Page() {
     <ServicePageFrame
       jsonLd={[serviceSchema, faqSchema(faqs)]}
       breadcrumb={{ name: "Additions", path: PAGE_PATH }}
-      kicker="ADDITIONS · WESTERN PENNSYLVANIA & NORTHEAST OHIO"
-      title="ADDITIONS THAT FIT WHAT YOU ALREADY HAVE."
-      copy="HBG plans and builds room and structure additions around the existing home or building, then finishes the connection as one project."
-      kind="teamwork"
+      title="Additions"
+      copy="An addition ties into a building you already have. The roof and the exterior finish are included when they are part of the scope."
       estimateHref={estimateHrefForService("additions")}
-      benefitsTitle="MORE SPACE, TIED TO THE BUILDING YOU HAVE."
-      benefitsIntro="An addition has to meet the existing roof, walls, and finish. The use of the new space comes first."
-      benefits={[
+      details={[
         {
-          title: "Planned around use",
-          copy: "Living space, a mudroom, or a utility addition starts with how you will use it and how you enter it.",
+          title: "Tied to the existing structure",
+          copy: "The new space has to meet the roof, the walls, and the way you enter the building you already have.",
         },
         {
-          title: "Connected, not stuck on",
-          copy: "Roof, walls, and exterior finish are scoped so the new work belongs with the original building.",
+          title: "Roof and exterior finishes",
+          copy: "When the addition needs a roof or siding, those finishes are written into the same estimate. A separate garage is its own job.",
         },
         {
-          title: "Finishes in the same estimate",
-          copy: "When the addition needs roofing or siding, those are planned with the structure instead of left for later.",
-        },
-        {
-          title: "A written scope",
-          copy: "What is built, and what is not, is in the estimate before construction starts.",
+          title: "How you will use it",
+          copy: "Living space, a mudroom, or a utility room starts with the use and the ZIP code.",
         },
       ]}
-      optionsTitle="ADDITION OPTIONS WE BUILD."
-      optionsIntro="These are construction scopes, not materials sold for someone else to assemble."
-      options={[
-        {
-          title: "Living space",
-          copy: "Room additions planned around access, light, and a finished look that suits the house.",
-        },
-        {
-          title: "Utility and work space",
-          copy: "Mudrooms, utility rooms, and other practical square footage.",
-        },
-        {
-          title: "Roof and wall finishes",
-          copy: "Metal roofing, metal siding, or other exterior finishes when they are part of the addition.",
-        },
-        {
-          title: "Tied to related buildings",
-          copy: "A garage or other outbuilding is its own service when you need a separate structure instead of an addition.",
-        },
-      ]}
-      workKicker="ON THE JOB"
-      workTitle="THE CREW STANDARD."
-      workIntro="HBG has not published a standalone addition project. The photo below is an HBG crew on a metal exterior installation, shown so the standard of work is visible. It is not an addition."
-      photos={[
-        {
-          src: "/images/05_installation_close.jpeg",
-          alt: "HBG installation crew working on a metal exterior",
-          caption: "HBG crew on a metal exterior project. Not a documented addition.",
-        },
-      ]}
-      whyIntro="Additions are judged by the connection: the roof line, the wall, and the finish. Experienced Amish craftsmanship supports that work. You still get project management, a written estimate, and one point of contact."
-      processTitle="HOW AN ADDITION IS BUILT."
-      processSteps={[
-        ["01", "Define the space", "Tell us how you will use the addition, and the ZIP code."],
-        ["02", "Written estimate", "Size, connection to the existing building, and finishes are priced in writing."],
-        ["03", "Build", "We construct the addition in that scope."],
-        ["04", "Finish the connection", "Roof, walls, and exterior details are completed so it reads as one building."],
-      ]}
-      financingContext="an addition"
-      areaHeading="Addition service area"
-      areaCopy="Additions across Western Pennsylvania and Northeast Ohio, including Pittsburgh, Cranberry Township, Butler County, Mercer County, and Erie County."
+      projectHref="/projects/complete-metal-exterior-transformation"
+      projectLabel="Metal finishes from another HBG job"
       faqs={faqs}
-      related={[
-        { label: "Metal Roofing", href: "/metal-roofing" },
-        { label: "Metal Siding", href: "/metal-siding" },
-        { label: "Garages", href: "/garages" },
-        { label: "Projects", href: "/projects" },
-      ]}
-      ctaTitle="REQUEST A FREE ESTIMATE."
-      ctaCopy="Tell us how you want to use the new space and where the property is."
     />
   );
 }

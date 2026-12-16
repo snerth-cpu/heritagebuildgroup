@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { ProjectCTA } from "@/components/ui";
-import { pageMetadata, BUSINESS_HIC } from "@/lib/seo";
+import { Button } from "@/components/ui";
+import { PhoneLink } from "@/components/phone-link";
+import { BUSINESS_HIC, ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "About HBG Construction | Western Pennsylvania & Northeast Ohio",
@@ -15,7 +16,7 @@ export default function Page() {
       <section className="plain-page wrap">
         <h1>About</h1>
         <p>
-          HBG Construction installs roofs and siding, replaces windows and doors, and builds garages and pole buildings across Western Pennsylvania and Northeast Ohio. {BUSINESS_HIC}. Registered and insured.
+          HBG Construction installs roofs and siding, replaces windows and doors, and builds garages and pole buildings across Western Pennsylvania and Northeast Ohio.
         </p>
       </section>
       <div className="plain-photo wrap">
@@ -27,7 +28,18 @@ export default function Page() {
           sizes="(max-width: 800px) 100vw, 1240px"
         />
       </div>
-      <ProjectCTA copy="Tell us the project and the ZIP code." />
+      <section className="plain-page wrap about-follow">
+        <p>
+          We put the work and the price in writing before we start. You’ll have one person to call from the estimate through the job.
+        </p>
+        <p>
+          <PhoneLink />
+        </p>
+        <p>PA registered and fully insured. {BUSINESS_HIC}.</p>
+        <div className="button-row">
+          <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
+        </div>
+      </section>
     </>
   );
 }

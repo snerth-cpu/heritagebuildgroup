@@ -13,7 +13,6 @@ export default function Page() {
   return (
     <section className="plain-page wrap">
       <h1>Contact</h1>
-      <p>Call, email, or send the project details. We’ll follow up about the next step.</p>
       <ul className="contact-list">
         <li>
           <PhoneLink />

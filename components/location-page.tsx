@@ -1,23 +1,63 @@
 import Link from "next/link";
-import { AssetPanel, Button, Process, ProjectCTA } from "@/components/ui";
-import { BreadcrumbJsonLd, ServiceLinks } from "@/components/seo";
-import { ESTIMATE_HREF, absoluteUrl } from "@/lib/seo";
+import { Button } from "@/components/ui";
+import { BreadcrumbJsonLd } from "@/components/seo";
+import { ESTIMATE_HREF, absoluteUrl, serviceAreas } from "@/lib/seo";
+
+const services = [
+  { label: "Metal roofing", href: "/metal-roofing" },
+  { label: "Shingle roofing", href: "/shingle-roofing" },
+  { label: "Metal siding", href: "/metal-siding" },
+  { label: "Barn siding", href: "/barn-siding" },
+  { label: "Windows", href: "/window-replacement" },
+  { label: "Exterior doors", href: "/door-replacement" },
+  { label: "Pole buildings", href: "/pole-buildings" },
+  { label: "Garages", href: "/garages" },
+  { label: "Additions", href: "/additions" },
+  { label: "Commercial exteriors", href: "/commercial" },
+] as const;
 
 export type LocationContent = {
-  name: string; path: string; kicker: string; title: string; intro: string; lead: string;
-  sections: { title: string; copy: string }[]; projectNote: string; imageKind: string;
+  name: string;
+  path: string;
+  intro: string;
+  planning?: string;
 };
 
 export function LocationPage({ location }: { location: LocationContent }) {
-  return <>
-    <BreadcrumbJsonLd items={[{ name: "Home", url: absoluteUrl("/") }, { name: "Service Areas", url: absoluteUrl("/service-areas") }, { name: location.name, url: absoluteUrl(location.path) }]} />
-    <section className="page-hero"><div className="wrap page-hero__grid"><div><p className="eyebrow">{location.kicker}</p><h1>{location.title}</h1><p>{location.intro}</p><Button href={ESTIMATE_HREF}>Get a free estimate</Button></div><AssetPanel kind={location.imageKind} /></div></section>
-    <section className="location-copy wrap"><div className="location-copy__intro"><p className="eyebrow">LOCAL CONSTRUCTION SERVICES</p><p className="lead">{location.lead}</p></div>
-      <div className="location-copy__grid">{location.sections.map((section) => <article key={section.title}><h2>{section.title}</h2><p>{section.copy}</p></article>)}</div>
-      <div className="location-project-note"><h2>Planning a project in {location.name}?</h2><p>{location.projectNote}</p><ServiceLinks /></div>
-    </section>
-    <Process />
-    <section className="nearby wrap"><p className="eyebrow">EXPLORE THE REGION</p><div><Link href="/service-areas">All Service Areas</Link><Link href="/service-areas/pittsburgh-pa">Pittsburgh</Link><Link href="/service-areas/cranberry-township-pa">Cranberry Township</Link><Link href="/service-areas/butler-county-pa">Butler County</Link><Link href="/service-areas/mercer-county-pa">Mercer County</Link><Link href="/service-areas/erie-county-pa">Erie County</Link></div></section>
-    <ProjectCTA />
-  </>;
+  const others = serviceAreas.filter((area) => area.href !== location.path);
+
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: absoluteUrl("/") },
+          { name: "Service areas", url: absoluteUrl("/service-areas") },
+          { name: location.name, url: absoluteUrl(location.path) },
+        ]}
+      />
+      <section className="plain-page wrap">
+        <h1>{location.name}</h1>
+        <p>{location.intro}</p>
+        {location.planning ? <p>{location.planning}</p> : null}
+        <nav className="area-services" aria-label="Services in this area">
+          {services.map((service) => (
+            <Link href={service.href} key={service.href}>
+              {service.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="button-row">
+          <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
+        </div>
+      </section>
+      <nav className="area-nearby wrap" aria-label="Other service areas">
+        <Link href="/service-areas">All service areas</Link>
+        {others.map((area) => (
+          <Link href={area.href} key={area.href}>
+            {area.label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
 }

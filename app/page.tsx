@@ -30,8 +30,8 @@ const recentWork = [
   {
     href: "/projects/black-board-and-batten-barn",
     name: "Black board-and-batten barn",
-    src: barnProjectImagesFlat.afterHero.src,
-    alt: barnProjectImagesFlat.afterHero.alt,
+    src: barnProjectImagesFlat.afterGable.src,
+    alt: barnProjectImagesFlat.afterGable.alt,
     position: "center 40%",
   },
   {
@@ -59,9 +59,7 @@ export default function Home() {
         <div className="home-hero__shade" />
         <div className="wrap home-hero__content">
           <h1>Roofing, siding &amp; pole buildings</h1>
-          <p>
-            We install metal and shingle roofs, replace siding, windows and doors, and build garages and pole barns across Western Pennsylvania and Northeast Ohio.
-          </p>
+          <p>Serving Western Pennsylvania and Northeast Ohio.</p>
           <div className="button-row">
             <Button href={ESTIMATE_HREF} light>
               Get a free estimate
@@ -97,30 +95,30 @@ export default function Home() {
       <section className="home-section home-section--line wrap" id="services" aria-labelledby="services-heading">
         <h2 id="services-heading">Services</h2>
         <div className="home-groups">
-          {serviceCategories.map((category) => (
-            <div key={category.id}>
-              <h3>{groupTitles[category.id] || category.title}</h3>
-              <ul>
-                {category.items.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {serviceCategories
+            .filter((category) => category.id !== "more")
+            .map((category) => (
+              <div key={category.id}>
+                <h3>{groupTitles[category.id] || category.title}</h3>
+                <ul>
+                  {category.items.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href}>{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
         </div>
-        <div className="home-also">
-          <h3>Also</h3>
-          <ul>
-            <li>
-              <Link href="/additions">Additions</Link>
-            </li>
-            <li>
-              <Link href="/commercial">Commercial exteriors</Link>
-            </li>
-          </ul>
-        </div>
+        <nav className="home-extra" aria-label="Additions and commercial exteriors">
+          {serviceCategories
+            .find((category) => category.id === "more")
+            ?.items.map((item) => (
+              <Link href={item.href} key={item.href}>
+                {item.label}
+              </Link>
+            ))}
+        </nav>
       </section>
 
       <section className="home-expect" aria-labelledby="what-to-expect">
@@ -156,17 +154,14 @@ export default function Home() {
       </section>
 
       <section className="home-close">
-        <div className="wrap">
-          <h2>Get a free estimate</h2>
-          <div className="home-close__actions">
-            <Button href={ESTIMATE_HREF} light>
-              Get a free estimate
-            </Button>
-            <PhoneLink className="text-button text-button--on-dark" />
-            <FinancingCta location="homepage_section" className="text-button text-button--on-dark">
-              Financing
-            </FinancingCta>
-          </div>
+        <div className="wrap home-close__actions">
+          <Button href={ESTIMATE_HREF} light>
+            Get a free estimate
+          </Button>
+          <PhoneLink className="text-button text-button--on-dark" />
+          <FinancingCta location="homepage_section" className="text-button text-button--on-dark">
+            Financing
+          </FinancingCta>
         </div>
       </section>
     </>

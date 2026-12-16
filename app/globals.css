@@ -616,6 +616,43 @@
   .financing-how{padding-top:32px}
   .financing-disclosure{padding-bottom:108px}
 }
+.home-hero--photo .home-hero__photo img{object-position:62% 18%}
+.home-hero--photo .home-hero__shade{background:linear-gradient(180deg,rgba(12,13,12,.2) 0%,rgba(12,13,12,0) 48%,rgba(12,13,12,.55) 100%)}
+.phone-link__text{white-space:nowrap}
+.nav__dropdown-heading,.nav__mega-toolbar-label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;opacity:.85}
+.footer__top{grid-template-columns:minmax(260px,420px) 1fr;align-items:start}
+.footer__identity p{margin:0 0 12px;max-width:none;color:#f3f1eb;font-size:16px;line-height:1.45}
+.footer__identity a,.footer__phone a{color:#fff;font-size:18px}
+.footer__registration{color:#dedbd4}
+.footer__links{display:flex;flex-wrap:wrap;gap:12px 22px;align-content:flex-start}
+.footer__links a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px}
+.footer__bottom{margin-top:40px;font-size:14px;letter-spacing:0;text-transform:none;color:#cfcbc3}
+.home-extra{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:4px}
+.home-extra a{display:inline-block;padding:14px 0;border-bottom:1px solid currentColor}
+.service-open .button-row{margin-top:4px}
+.service-block{padding:40px 0 8px}
+.service-photo{padding:12px 0 0}
+.service-photo .wide-visual{height:min(460px,68vw);margin:0}
+.service-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:22px 0 48px}
+.service-links a{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:16px}
+.area-directory__list,.area-services{display:flex;flex-direction:column;max-width:32rem;margin-top:8px}
+.area-directory__list a,.area-services a,.area-nearby a{display:block;padding:12px 0;border-top:1px solid var(--line);font-size:18px}
+.area-directory__ohio{margin-top:36px}
+.area-directory__ohio h2{font-family:var(--sans);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.2;margin:0 0 12px}
+.area-nearby{max-width:1240px;margin:0 auto 72px;padding-bottom:12px}
+.about-follow{padding-top:8px}
+.estimate-form--native legend{font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}
+.estimate-form label{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.estimate .estimate-contact{grid-column:1 / -1;font-family:var(--sans);letter-spacing:0}
+.estimate-contact a{font-family:var(--sans);letter-spacing:0;font-size:17px}
+@media(max-width:900px){
+  .home-hero--photo .home-hero__photo img{object-position:center 42%}
+  .footer__top{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .estimate{padding-top:96px}
+  .estimate h1{font-size:32px;margin:0 0 8px}
+}
 @media(max-width:620px){
   .home-section{padding:64px 0}
   .home-groups,.home-areas{grid-template-columns:1fr}

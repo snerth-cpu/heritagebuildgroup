@@ -15,7 +15,7 @@ export type ServiceNavItem = {
 };
 
 export type ServiceCategory = {
-  id: "roofing" | "siding" | "windows-doors" | "buildings-garages";
+  id: "roofing" | "siding" | "windows-doors" | "buildings-garages" | "more";
   title: string;
   eyebrow: string;
   summary: string;
@@ -30,13 +30,13 @@ export const serviceCategories: ServiceCategory[] = [
     summary: "Metal and asphalt shingle roofing for homes and outbuildings.",
     items: [
       {
-        label: "Metal Roofing",
+        label: "Metal roofing",
         href: "/metal-roofing",
         imageKind: "roof",
         realProjectPhoto: true,
       },
       {
-        label: "Asphalt Shingle Roofing",
+        label: "Shingle roofing",
         href: "/shingle-roofing",
         imageKind: "shingle",
         realProjectPhoto: false,
@@ -50,20 +50,20 @@ export const serviceCategories: ServiceCategory[] = [
     summary: "Metal, vinyl, and fiber-cement exteriors—install and replacement.",
     items: [
       {
-        label: "Metal Siding",
+        label: "Metal siding",
         href: "/metal-siding",
         imageKind: "siding",
         realProjectPhoto: true,
         contain: true,
       },
       {
-        label: "Vinyl Siding",
+        label: "Vinyl siding",
         href: "/vinyl-siding",
         imageKind: "vinyl",
         realProjectPhoto: false,
       },
       {
-        label: "Fiber-Cement Siding",
+        label: "Fiber-cement siding",
         href: "/fiber-cement-siding",
         imageKind: "fiber",
         realProjectPhoto: false,
@@ -72,18 +72,18 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: "windows-doors",
-    title: "Windows & Doors",
+    title: "Windows & doors",
     eyebrow: "WINDOWS & DOORS",
     summary: "Window and exterior door installation and replacement.",
     items: [
       {
-        label: "Window Replacement",
+        label: "Window replacement",
         href: "/window-replacement",
         imageKind: "windows",
         realProjectPhoto: false,
       },
       {
-        label: "Exterior Door Replacement",
+        label: "Exterior doors",
         href: "/door-replacement",
         imageKind: "doors",
         realProjectPhoto: false,
@@ -92,19 +92,19 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: "buildings-garages",
-    title: "Buildings & Garages",
+    title: "Buildings & garages",
     eyebrow: "BUILDINGS & GARAGES",
     summary: "Pole buildings, barns, and detached garage construction.",
     items: [
       {
-        label: "Pole Buildings",
+        label: "Pole buildings",
         href: "/pole-buildings",
         imageKind: "pole",
         realProjectPhoto: true,
         contain: true,
       },
       {
-        label: "Barns",
+        label: "Barn siding",
         href: "/barn-siding",
         imageKind: "siding",
         realProjectPhoto: true,
@@ -114,6 +114,26 @@ export const serviceCategories: ServiceCategory[] = [
         label: "Garages",
         href: "/garages",
         imageKind: "installation",
+        realProjectPhoto: true,
+      },
+    ],
+  },
+  {
+    id: "more",
+    title: "Additions & commercial",
+    eyebrow: "ADDITIONS & COMMERCIAL",
+    summary: "Additions tied to an existing building, and commercial exterior work.",
+    items: [
+      {
+        label: "Additions",
+        href: "/additions",
+        imageKind: "teamwork",
+        realProjectPhoto: false,
+      },
+      {
+        label: "Commercial exteriors",
+        href: "/commercial",
+        imageKind: "commercial",
         realProjectPhoto: true,
       },
     ],

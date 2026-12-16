@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ProjectCTA } from "@/components/ui";
 import { barnProjectImagesFlat } from "@/lib/projects";
-import { pageMetadata } from "@/lib/seo";
+import { ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Metal Roofing & Siding Projects",
@@ -14,14 +13,14 @@ const projects = [
   {
     href: "/projects/black-board-and-batten-barn",
     name: "Black board-and-batten barn",
-    copy: "Siding on an existing barn, from the original walls through the finished black metal.",
+    copy: "We installed black board-and-batten siding on the existing barn.",
     src: barnProjectImagesFlat.afterHero.src,
     alt: barnProjectImagesFlat.afterHero.alt,
   },
   {
     href: "/projects/complete-metal-exterior-transformation",
     name: "Metal roofing and siding",
-    copy: "A full exterior: the building before the work, the install, and the finished metal.",
+    copy: "We installed a metal roof, vertical metal siding, and matching trim.",
     src: "/images/metal-exterior-wide.png",
     alt: "Completed metal roofing and vertical metal siding",
   },
@@ -48,7 +47,13 @@ export default function Page() {
           ))}
         </div>
       </section>
-      <ProjectCTA copy="Tell us the project and the ZIP code." />
+      <section className="home-close">
+        <div className="wrap home-close__actions">
+          <Link className="button button--light" href={ESTIMATE_HREF}>
+            Get a free estimate <span>↗</span>
+          </Link>
+        </div>
+      </section>
     </>
   );
 }

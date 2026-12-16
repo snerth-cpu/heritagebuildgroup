@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ProjectCTA } from "@/components/ui";
 import { ProjectGallery } from "@/components/project-gallery";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -59,13 +58,12 @@ export default function Page() {
         </div>
         <div className="wrap">
           <h1>Black board-and-batten barn</h1>
-          <p>Metal siding on an existing barn. Finished photos first, then the walls before the work and the install.</p>
+          <p>We installed black board-and-batten siding on the existing barn.</p>
         </div>
       </section>
 
       <section className="case-intro wrap">
         <div>
-          <p className="lead">New black vertical metal siding over the original structure.</p>
           <nav className="inline-links" aria-label="Services shown in this project">
             {project.services.map((service) => (
               <Link href={service.href} key={service.href}>
@@ -74,11 +72,6 @@ export default function Page() {
             ))}
           </nav>
         </div>
-      </section>
-
-      <section className="project-stage wrap">
-        <h2 className="plain-title">Finished</h2>
-        <ProjectGallery images={after} shape="portrait" />
       </section>
 
       <section className="project-compare wrap">
@@ -132,19 +125,12 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="project-stage wrap">
-        <h2 className="plain-title">Before</h2>
-        <ProjectGallery images={before} shape="portrait" />
-      </section>
-
       <section className="project-stage project-stage--cream">
         <div className="wrap">
           <h2 className="plain-title">During</h2>
-          <ProjectGallery images={during} shape="portrait" />
+          <ProjectGallery images={during.filter((image) => image.feature)} shape="portrait" />
         </div>
       </section>
-
-      <ProjectCTA copy="Metal siding, metal roofing, pole buildings, garages, and exterior work across Western Pennsylvania and Northeast Ohio." />
     </>
   );
 }
