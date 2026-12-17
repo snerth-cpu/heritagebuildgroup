@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui";
-import { barnProjectImagesFlat } from "@/lib/projects";
-import { serviceCategories } from "@/lib/service-categories";
+import { barnBeforeAfterPrimary, barnProjectImagesFlat } from "@/lib/projects";
 import { PhoneLink } from "@/components/phone-link";
 import { FinancingCta } from "@/components/financing";
 import {
@@ -19,12 +18,41 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const groupTitles: Record<string, string> = {
-  roofing: "Roofing",
-  siding: "Siding",
-  "windows-doors": "Windows & doors",
-  "buildings-garages": "Buildings & garages",
-};
+const homeServices: { title: string; items: { label: string; href: string }[] }[] = [
+  {
+    title: "Shingle Roofing",
+    items: [{ label: "Shingle roofing", href: "/shingle-roofing" }],
+  },
+  {
+    title: "Metal Roofing",
+    items: [{ label: "Metal roofing", href: "/metal-roofing" }],
+  },
+  {
+    title: "Siding",
+    items: [
+      { label: "Metal siding", href: "/metal-siding" },
+      { label: "Vinyl siding", href: "/vinyl-siding" },
+      { label: "Fiber-cement siding", href: "/fiber-cement-siding" },
+      { label: "Barn siding", href: "/barn-siding" },
+    ],
+  },
+  {
+    title: "Gutters and Exteriors",
+    items: [
+      { label: "Gutters", href: ESTIMATE_HREF },
+      { label: "Window replacement", href: "/window-replacement" },
+      { label: "Exterior doors", href: "/door-replacement" },
+      { label: "Commercial exteriors", href: "/commercial" },
+    ],
+  },
+  {
+    title: "Pole Buildings and Garages",
+    items: [
+      { label: "Pole buildings", href: "/pole-buildings" },
+      { label: "Garages", href: "/garages" },
+    ],
+  },
+];
 
 const recentWork = [
   {
@@ -49,8 +77,8 @@ export default function Home() {
       <section className="home-hero home-hero--photo">
         <div className="home-hero__photo">
           <Image
-            src={barnProjectImagesFlat.afterHero.src}
-            alt={barnProjectImagesFlat.afterHero.alt}
+            src={barnBeforeAfterPrimary.after.src}
+            alt={barnBeforeAfterPrimary.after.alt}
             fill
             priority
             sizes="100vw"
@@ -58,11 +86,14 @@ export default function Home() {
         </div>
         <div className="home-hero__shade" />
         <div className="wrap home-hero__content">
-          <h1>Roofing, siding &amp; pole buildings</h1>
-          <p>Serving Western Pennsylvania and Northeast Ohio.</p>
+          <h1>Roofing Contractors Serving Greater Pittsburgh.</h1>
+          <p>
+            Shingle and metal roofing, siding, gutters and exterior contracting throughout Western Pennsylvania
+            and Northeast Ohio. Financing options available.
+          </p>
           <div className="button-row">
             <Button href={ESTIMATE_HREF} light>
-              Get a free estimate
+              Get a Free Roofing Estimate
             </Button>
             <Link className="text-button" href="/projects">
               See our work
@@ -95,30 +126,22 @@ export default function Home() {
       <section className="home-section home-section--line wrap" id="services" aria-labelledby="services-heading">
         <h2 id="services-heading">Services</h2>
         <div className="home-groups">
-          {serviceCategories
-            .filter((category) => category.id !== "more")
-            .map((category) => (
-              <div key={category.id}>
-                <h3>{groupTitles[category.id] || category.title}</h3>
-                <ul>
-                  {category.items.map((item) => (
-                    <li key={item.href}>
-                      <Link href={item.href}>{item.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          {homeServices.map((group) => (
+            <div key={group.title}>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item.href + item.label}>
+                    <Link href={item.href}>{item.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
         <nav className="home-extra" aria-label="More services">
           <Link href="/services">All services</Link>
-          {serviceCategories
-            .find((category) => category.id === "more")
-            ?.items.map((item) => (
-              <Link href={item.href} key={item.href}>
-                {item.label}
-              </Link>
-            ))}
+          <Link href="/additions">Additions</Link>
         </nav>
       </section>
 
@@ -157,7 +180,7 @@ export default function Home() {
       <section className="home-close">
         <div className="wrap home-close__actions">
           <Button href={ESTIMATE_HREF} light>
-            Get a free estimate
+            Get a Free Roofing Estimate
           </Button>
           <PhoneLink className="text-button text-button--on-dark" />
           <FinancingCta location="homepage_section" className="text-button text-button--on-dark">

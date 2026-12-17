@@ -5,9 +5,11 @@
 @media(max-width:620px){.wrap{width:min(100% - 30px,1240px)}.header__inner{height:78px;padding:0 15px}.brand__monogram{width:42px;height:42px}.brand__name{font-size:12px}.nav{top:78px}.hero{min-height:720px}.hero__content{padding-top:190px;padding-bottom:72px}.hero h1{font-size:62px}.hero__copy{font-size:16px}.button-row{align-items:flex-start;flex-direction:column;gap:18px}.hero__side{display:none}.intro,.services,.process,.editorial{padding:85px 0}.section-head{margin-bottom:40px}.section-head h2{font-size:49px}.service .asset-panel{height:330px}.transformation{padding:85px 0}.compare .asset-panel{height:330px}.process__grid{grid-template-columns:1fr}.process article,.process article+article{padding:25px 0;border-right:0;border-bottom:1px solid var(--line)}.process h3{margin:35px 0 12px}.statement{padding:100px 0}.statement h2{margin-top:45px}.cta-band{padding:75px 0}.page-hero{padding:135px 0 70px}.page-hero h1{font-size:62px}.page-hero .asset-panel{height:390px;margin-top:25px}.editorial__grid{grid-template-columns:1fr;gap:45px;margin-bottom:70px}.wide-visual{height:420px}.simple-hero{padding:145px 0 80px}.simple-hero h1{font-size:62px}.project-card .asset-panel{min-height:410px}.project-card>div{padding:38px 25px}.project-card h2{font-size:46px}.case-hero{min-height:680px}.case-hero h1{font-size:57px}.case-intro{padding:85px 0}.story__item{gap:35px;margin-bottom:85px}.story__item .asset-panel{min-height:430px}.story__item h2{font-size:46px;margin-top:25px}.about-hero{padding:145px 0 80px}.about-hero h1{font-size:58px}.about-visual{min-height:450px}.trust>article{grid-template-columns:45px 1fr;padding:35px 0}.trust article p{grid-column:2}.trust article h2{font-size:38px}.estimate{padding:130px 0 80px}.estimate h1{font-size:59px}.estimate-form{padding:35px 20px}.form-row{grid-template-columns:1fr;gap:0}.footer__top{grid-template-columns:1fr}.footer__bottom{flex-direction:column}.footer__top>.arrow-link{grid-column:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* HBG Construction brand and project photography */
+/* HBG Roofing & Contracting brand and project photography */
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .brand{gap:0}.brand__image{display:block;width:92px;height:92px;object-fit:contain}
+.logo{display:flex;align-items:center;gap:12px;color:inherit}
+.logo__name{display:none}
 .brand--nav .brand__image{width:92px;height:92px}
 .brand--compact .brand__image{width:48px;height:48px}
 .brand--section .brand__image{width:72px;height:72px}
@@ -550,7 +552,7 @@
 .home-hero--photo .home-hero__photo img{object-fit:cover;object-position:center 42%}
 .home-hero--photo .home-hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,12,.35) 0%,rgba(12,13,12,.12) 36%,rgba(12,13,12,.78) 100%)}
 .home-hero--photo .home-hero__content{position:relative;z-index:2;padding:120px 0 56px;max-width:720px}
-.home-hero--photo h1{font-family:var(--sans);font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;max-width:16ch}
+.home-hero--photo h1{font-family:var(--sans);font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;max-width:12em}
 .home-hero--photo p{max-width:38rem;font-size:18px;line-height:1.5;color:rgba(255,255,255,.92);margin:0}
 .home-hero--photo .text-button{color:#fff}
 .home-section{padding:88px 0}
@@ -563,7 +565,7 @@
 .home-work__card h3,.home-work__card h2{font-family:var(--sans);font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px}
 .home-work__card p{color:#3c3e39;margin:0 0 10px}
 .home-work__card span{border-bottom:1px solid currentColor;padding-bottom:2px}
-.home-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 32px}
+.home-groups{display:grid;grid-template-columns:repeat(5,1fr);gap:36px 28px}
 .home-groups h3,.home-also h3{font-family:var(--sans);font-size:18px;font-weight:500;letter-spacing:-.01em;margin:0 0 8px}
 .home-groups ul,.home-also ul{list-style:none;margin:0;padding:0}
 .home-groups a,.home-also a,.home-areas a{display:block;padding:12px 0;border-top:1px solid var(--line)}
@@ -581,6 +583,7 @@
 .home-close__actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
 .plain-page{padding:148px 0 12px}
 .plain-page p{max-width:40rem;font-size:18px;line-height:1.55}
+.plain-page p a{border-bottom:1px solid currentColor}
 .plain-photo{padding-bottom:72px}
 .plain-photo img{display:block;width:100%;height:auto}
 .contact-list{list-style:none;margin:28px 0 0;padding:0;max-width:420px}
@@ -616,7 +619,7 @@
   .financing-how{padding-top:32px}
   .financing-disclosure{padding-bottom:108px}
 }
-.home-hero--photo .home-hero__photo img{object-position:62% 18%}
+.home-hero--photo .home-hero__photo img{object-position:center 58%}
 .home-hero--photo .home-hero__shade{background:linear-gradient(180deg,rgba(12,13,12,.2) 0%,rgba(12,13,12,0) 48%,rgba(12,13,12,.55) 100%)}
 .phone-link__text{white-space:nowrap}
 .nav__dropdown-heading,.nav__mega-toolbar-label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;opacity:.85}
@@ -636,6 +639,13 @@
 .service-copy a{border-bottom:1px solid currentColor}
 .nav__mega-all{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:15px}
 .service-open .button-row{margin-top:4px}
+.service-assurance{max-width:42rem;margin:16px 0 0;font-size:15px;line-height:1.45;color:#3a3c38}
+.service-cta{margin-top:8px}
+.service-copy .service-cta{margin:8px 0 20px}
+.service-cta--final{padding-bottom:12px}
+@media(min-width:1100px){
+  .logo__name{display:block;max-width:9.4rem;font-family:var(--condensed);font-size:22px;font-weight:500;line-height:.92;letter-spacing:.01em}
+}
 .service-block{padding:40px 0 8px}
 .service-photo{padding:12px 0 0}
 .service-photo .wide-visual{height:min(460px,68vw);margin:0}
@@ -656,7 +666,7 @@
 .estimate .estimate-contact{grid-column:1 / -1;font-family:var(--sans);letter-spacing:0}
 .estimate-contact a{font-family:var(--sans);letter-spacing:0;font-size:17px}
 @media(max-width:900px){
-  .home-hero--photo .home-hero__photo img{object-position:center 42%}
+  .home-hero--photo .home-hero__photo img{object-position:center 58%}
   .footer__top{grid-template-columns:1fr}
 }
 @media(max-width:620px){

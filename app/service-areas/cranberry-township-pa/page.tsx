@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LocationPage } from "@/components/location-page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,7 +15,11 @@ export default function Page() {
         name: "Cranberry Township",
         heading: "Roofing and siding in Cranberry Township",
         path: "/service-areas/cranberry-township-pa",
-        intro: "Windows, doors, garages, and pole buildings for homes and commercial properties.",
+        intro: (
+          <>
+            We replace siding on homes and install metal roofs on <Link href="/commercial">commercial buildings</Link>.
+          </>
+        ),
       }}
     />
   );

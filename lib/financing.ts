@@ -1,5 +1,5 @@
 /**
- * Centralized Acorn Finance configuration for HBG Construction.
+ * Centralized Acorn Finance configuration for HBG Roofing & Contracting.
  *
  * Override with `NEXT_PUBLIC_ACORN_APPLICATION_URL` if the personalized link changes.
  * Dealer code UKVM8 is HBG’s enrolled Acorn partner ID.
@@ -50,7 +50,7 @@ export const FINANCING_APPLY_LABEL = "Check Prequalified Offers";
 
 export const FINANCING_META_TITLE = "Home Improvement Financing | Flexible Options";
 export const FINANCING_META_DESCRIPTION =
-  "Flexible home improvement financing for HBG Construction projects across Western Pennsylvania and Northeast Ohio. Check prequalified offers with no impact to your credit score to get started.";
+  "Flexible home improvement financing for HBG Roofing & Contracting projects across Western Pennsylvania and Northeast Ohio. Check prequalified offers with no impact to your credit score to get started.";
 
 /** Approved credit-check wording from Acorn Finance contractor materials. */
 export const FINANCING_CREDIT_EXPLANATION =
@@ -98,4 +98,4 @@ export const FINANCING_PROCESS = [
  * Required disclosures based on Acorn Finance public marketing materials and terms.
  * Do not claim 0% APR, guaranteed approval, or specific monthly payments.
  */
-export const FINANCING_DISCLOSURE = `Financing is provided through Acorn Finance, a lending marketplace—not a bank or lender. HBG Construction does not make loans or credit decisions. All loans and other financial products are subject to credit review and approval by participating lenders. Rates, terms, APRs, fees, and eligibility vary by lender and by applicant. Not all applicants will be approved. Checking for prequalified offers typically involves a soft credit inquiry that does not impact your credit score; a hard credit inquiry may occur if you select an offer and proceed with a lender, which could affect your credit score. Funding times vary if approved. This page does not constitute an offer or solicitation to lend.`;
+export const FINANCING_DISCLOSURE = `Financing is provided through Acorn Finance, a lending marketplace—not a bank or lender. Heritage Build Group LLC d/b/a HBG Roofing & Contracting does not make loans or credit decisions. All loans and other financial products are subject to credit review and approval by participating lenders. Rates, terms, APRs, fees, and eligibility vary by lender and by applicant. Not all applicants will be approved. Checking for prequalified offers typically involves a soft credit inquiry that does not impact your credit score; a hard credit inquiry may occur if you select an offer and proceed with a lender, which could affect your credit score. Funding times vary if approved. This page does not constitute an offer or solicitation to lend.`;

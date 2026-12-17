@@ -2,7 +2,7 @@
 
 The website intentionally does not publish unverified business facts. Provide the following before launch so LocalBusiness structured data and local profiles can be completed:
 
-- Confirmed production domain (currently assumed to be `https://heritagebuildgroup.com`)
+- Confirmed production domain. Code default is `https://www.hbgroofing.com`. The live site still answers on `heritagebuildgroup.com` until DNS, the Vercel domain, and `NEXT_PUBLIC_SITE_URL` are switched.
 - Physical or mailing business address, if it should be published
 - Verified social profile URLs
 - Google Business Profile URL, once claimed or confirmed
@@ -10,9 +10,10 @@ The website intentionally does not publish unverified business facts. Provide th
 
 Published contact details:
 
-- Legal name: Heritage Build Group LLC
+- Public name: HBG Roofing & Contracting
+- Legal name: Heritage Build Group LLC d/b/a HBG Roofing & Contracting
 - Phone: (724) 719-7237
-- Email: scott@heritagebuildgroup.com
+- Email: scott@hbgroofing.com
 
 For every future project page, provide only verified details:
 
@@ -23,4 +24,4 @@ For every future project page, provide only verified details:
 - Completion date, if approved for publication
 - Genuine project photography with descriptive captions
 
-Do not add reviews, ratings, licenses, certifications, awards, project counts, or years in business unless HBG Construction supplies and approves them.
+Do not add reviews, ratings, licenses, certifications, awards, project counts, or years in business unless HBG Roofing & Contracting supplies and approves them.

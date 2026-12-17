@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 const projectImages: Record<string, { src: string; alt: string; position?: string }> = {
-  hero: { src: "/images/metal-exterior-wide.png", alt: "Completed commercial building with black vertical ribbed metal siding and metal roofing by HBG Construction", position: "center 55%" },
+  hero: { src: "/images/metal-exterior-wide.png", alt: "Completed commercial building with black vertical ribbed metal siding and metal roofing by HBG Roofing & Contracting", position: "center 55%" },
   finished: { src: "/images/metal-exterior-wide.png", alt: "Finished commercial building with black vertical ribbed metal siding and metal roofing" },
   after: { src: "/images/metal-exterior-wide.png", alt: "Completed metal roofing and vertical ribbed metal siding after renovation" },
   before: { src: "/images/02_before_front.jpeg", alt: "Building exterior before metal roofing and siding renovation" },
@@ -15,7 +15,7 @@ const projectImages: Record<string, { src: string; alt: string; position?: strin
   detail: { src: "/images/metal-siding-front.png", alt: "Front facade of commercial building with black vertical ribbed metal siding" },
   roof: {
     src: "/images/metal-roofing-barn-install.jpg",
-    alt: "Crew installing standing seam metal roofing on a black board-and-batten barn",
+    alt: "Crew installing an exposed-fastener metal roof on a black board-and-batten barn",
     position: "center 40%",
   },
   roofDetail: { src: "/images/metal-roofing-roof.png", alt: "Angled view of corrugated metal roofing on a commercial building" },

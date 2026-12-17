@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ServiceLeadPage } from "@/components/service-lead";
+import { barnBeforeAfterPrimary } from "@/lib/projects";
 import { REPRESENTATIVE_IMAGE_CAPTION, getLeadService } from "@/lib/services";
 import { serviceStory } from "@/lib/service-stories";
 import { pageMetadata } from "@/lib/seo";
@@ -18,7 +19,23 @@ export default function Page() {
   return (
     <ServiceLeadPage
       service={service}
+      assurance="PA Registered • Fully Insured • Financing Available • Written Estimates"
+      estimateBreaks
       trailing={
+        <>
+        <section className="service-photo wrap" aria-label="Barn metal roof">
+          <figure className="asset-panel wide-visual service-photo__frame asset-panel--contain">
+            <Image
+              className="asset-panel__photo"
+              src={barnBeforeAfterPrimary.after.src}
+              alt={barnBeforeAfterPrimary.after.alt}
+              width={2400}
+              height={2012}
+              sizes="(max-width: 800px) 100vw, 80vw"
+            />
+            <figcaption className="asset-panel__caption">Exposed-fastener metal roof on an HBG barn.</figcaption>
+          </figure>
+        </section>
         <section className="service-block wrap" aria-labelledby="standing-seam">
           <h2 id="standing-seam" className="plain-title">
             Standing seam
@@ -35,6 +52,7 @@ export default function Page() {
             <figcaption className="asset-panel__caption">{REPRESENTATIVE_IMAGE_CAPTION}</figcaption>
           </figure>
         </section>
+        </>
       }
     />
   );

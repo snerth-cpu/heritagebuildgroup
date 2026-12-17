@@ -55,8 +55,8 @@ The form asks for the project ZIP only. Street, city, and state are not shown. N
 | Variable | Required? | Purpose |
 | --- | --- | --- |
 | `RESEND_API_KEY` | **Required for email** | Send staff + customer emails via [Resend](https://resend.com) (free tier) |
-| `ESTIMATE_FROM_EMAIL` | Required for production mail | Verified from-address, e.g. `HBG Construction <quotes@heritagebuildgroup.com>` |
-| `ESTIMATE_NOTIFY_EMAIL` | Optional | Staff inbox — default `scott@heritagebuildgroup.com` |
+| `ESTIMATE_FROM_EMAIL` | Required for production mail | Verified from-address, e.g. `HBG Roofing & Contracting <quotes@hbgroofing.com>`. Code fallback is `HBG Roofing & Contracting <onboarding@resend.dev>` until this is set. Resend must verify `hbgroofing.com` before that from-address will deliver. |
+| `ESTIMATE_NOTIFY_EMAIL` | Optional | Staff inbox — default `scott@hbgroofing.com`. A host env value still overrides the default. |
 | `SMTP_HOST` / `SMTP_USER` / `SMTP_PASS` | Alt to Resend | SMTP credentials |
 | `SMTP_WEBHOOK_URL` | Optional | HTTP relay if using SMTP_* without nodemailer |
 | `LEADS_ADMIN_TOKEN` | Recommended | Bearer token for `GET /api/leads` |
@@ -70,6 +70,8 @@ The form asks for the project ZIP only. Street, city, and state are not shown. N
 If email env vars are missing, **leads still save**; `emailStatus` is `skipped` and the error is stored on the lead record.
 
 ## Retrieving leads
+
+The code canonical default is `https://www.hbgroofing.com`. These curls still use the host that is live today. Switch them after `hbgroofing.com` is attached in Vercel and DNS.
 
 ```bash
 curl -H "Authorization: Bearer $LEADS_ADMIN_TOKEN" \
@@ -86,7 +88,7 @@ Locally: inspect `.data/leads/` (gitignored).
 ## GA4 / Google Ads
 
 - Measurement ID: **`G-JJ9HCGZZEM`** (single tag via `@next/third-parties`).
-- **Production hosts only:** `heritagebuildgroup.com` and `www.heritagebuildgroup.com`, and only when Netlify `CONTEXT=production` (or Vercel `VERCEL_ENV=production`). Netlify Deploy Previews / branch deploys / `*.netlify.app` / `*.vercel.app` do **not** load the tag or send events.
+- **Production hosts only:** `hbgroofing.com`, `www.hbgroofing.com`, `heritagebuildgroup.com`, and `www.heritagebuildgroup.com`, and only when Netlify `CONTEXT=production` (or Vercel `VERCEL_ENV=production`). The old domain stays on the list so tracking continues until DNS cutover. Netlify Deploy Previews / branch deploys / `*.netlify.app` / `*.vercel.app` do **not** load the tag or send events.
 - `form_start` — first real interaction with the native form (production only).
 - `estimate_cta_click` — one standard GA4 event when a visitor clicks a same-site link to `/estimate` (including `?service=` and `#estimate-form`) from any page other than `/estimate` itself. Routed only with `send_to` set to the GA4 measurement ID. Parameters are the source `page_path` (pathname only), `cta_placement`, `link_text`, and `service_slug` when the link or source page has a known service. No customer details and no raw click IDs (`gclid`, `gbraid`, `wbraid`). This is **not** a GA4 key event and **not** a Google Ads conversion — do not mark it as a key event or import it into Ads.
 - `generate_lead` — **only** after `POST /api/estimate` returns `{ ok: true, id }`, with `sessionStorage` dedupe per submission id. No PII in the event. A CTA click does not fire it.
@@ -107,14 +109,14 @@ Locally: inspect `.data/leads/` (gitignored).
 
 After a successful save the form sends **two** emails (each best-effort; a failed email never drops the saved lead):
 
-1. **Staff notify** → `scott@heritagebuildgroup.com` with the customer’s details  
+1. **Staff notify** → `scott@hbgroofing.com` (or `ESTIMATE_NOTIFY_EMAIL` when set) with the customer’s details  
 2. **Customer confirmation** → the email address the customer entered  
 
 ### A. Create Resend + API key
 
 1. Sign up at [https://resend.com](https://resend.com) (free tier is enough).
 2. Open **API Keys** → **Create API Key** → copy the key (`re_…`).
-3. **Domains** → **Add Domain** → `heritagebuildgroup.com`  
+3. **Domains** → **Add Domain** → `hbgroofing.com`  
    Add the DNS records Resend shows (SPF/DKIM). Wait until the domain shows **Verified**.  
    Without a verified domain, Resend only allows sending to your own Resend-login email using `onboarding@resend.dev` — customers and scott@ will **not** receive real mail.
 
@@ -123,9 +125,9 @@ After a successful save the form sends **two** emails (each best-effort; a faile
 1. Netlify → your site (`heritagebuildgroup` / meek-hotteok…) → **Site configuration** → **Environment variables**.
 2. Add:
    - `RESEND_API_KEY` = `re_…` (secret; not `NEXT_PUBLIC_`)
-   - `ESTIMATE_FROM_EMAIL` = `HBG Construction <quotes@heritagebuildgroup.com>`  
+   - `ESTIMATE_FROM_EMAIL` = `HBG Roofing & Contracting <quotes@hbgroofing.com>`  
      (use an address on the **verified** domain)
-   - Optional: `ESTIMATE_NOTIFY_EMAIL` = `scott@heritagebuildgroup.com` (this is already the default)
+   - Optional: `ESTIMATE_NOTIFY_EMAIL` = `scott@hbgroofing.com` (this is already the code default)
 3. Scope variables to **Production** and **Deploy Previews** (so PR #18 preview can send mail too).
 4. **Trigger a redeploy** of the deploy preview / production after saving env vars (env changes do not apply to an already-built deploy).
 
@@ -135,7 +137,7 @@ If you also use **Vercel** for production, add the same three variables there �
 
 1. Submit a TEST lead on the preview with your real email as the customer email.
 2. You should receive the short confirmation.
-3. `scott@heritagebuildgroup.com` should receive `[HBG Quote] …` with name, phone, email, address, project type, and description.
+3. `scott@hbgroofing.com` should receive `[HBG Quote] …` with name, phone, email, address, project type, and description.
 4. If staff/customer mail is missing, check Netlify function logs for `staffEmail=` / `customerEmail=` and Resend’s **Logs** dashboard for bounce/reject reasons.
 
 ## Fees / third parties
@@ -158,10 +160,10 @@ If you also use **Vercel** for production, add the same three variables there �
 - Hosting today: Vercel production + Netlify Deploy Previews (`@netlify/plugin-nextjs`).
 - **Netlify (preview + prod):** `/api/estimate` is rewritten to a native Netlify Function (`netlify/functions/estimate.mts`) so `@netlify/blobs` gets automatic site context. No manual Blobs tokens are required on Netlify. Local `.data/leads` is **not** used on Netlify’s read-only filesystem.
 - **Vercel production (current live host):** `/api/estimate` runs as a Next.js route.
-- **Required Production env on Vercel** (Netlify preview env does **not** apply to `www.heritagebuildgroup.com`):
+- **Required Production env on Vercel** (Netlify preview env does **not** apply to the live production host):
   1. `RESEND_API_KEY`
   2. `ESTIMATE_FROM_EMAIL` (verified domain sender)
-  3. `ESTIMATE_NOTIFY_EMAIL` (optional; defaults to `scott@heritagebuildgroup.com`)
+  3. `ESTIMATE_NOTIFY_EMAIL` (optional; defaults to `scott@hbgroofing.com`)
   4. Private Blob store connected to the project (OIDC) — Vercel injects `BLOB_STORE_ID` + `VERCEL_OIDC_TOKEN` (do **not** require `BLOB_READ_WRITE_TOKEN`)
   5. `LEADS_ADMIN_TOKEN` (random secret for `GET /api/leads` export)
 - Lead JSON + photos are stored with `access: "private"` under `hbg-estimate-leads/…`.
