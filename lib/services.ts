@@ -113,7 +113,7 @@ export const leadServices: LeadService[] = [
     headline: "Metal Roof Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "METAL ROOF REPLACEMENT & INSTALLATION.",
     kicker: "METAL ROOFING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: "Exposed-fastener metal is one of the main roofs we install on homes. The screws stay visible. Standing seam hides the fasteners when that cleaner line fits the house.",
+    heroCopy: "Exposed-fastener metal is the main roof we install. The fasteners stay visible and are color-matched to the roof. Standing seam hides the fasteners.",
     heroKind: "roof",
     metaTitle: "Metal Roofing Installation in Western PA & NE Ohio",
     metaDescription: `Exposed-fastener and standing seam metal roofs for homes across ${LEAD_SERVICE_AREA}. HBG Construction installs the roof. Request a free estimate.`,

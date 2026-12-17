@@ -43,7 +43,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
         heading: "Exposed-fastener and standing seam",
         paragraphs: [
           [
-            "Exposed-fastener metal is the main roof we install. The screws stay visible. That's how that system is built. It's the most affordable of the two, and it's the best value for the money. In most cases the old roof stays. We don't lay the metal straight on top of it. 1x4 furring strips go down over the existing roof to level it. If that roof is uneven, it takes more shimming before the new metal goes on.",
+            "Exposed-fastener metal is the main roof we install. The fasteners stay visible. That's how that system is built. They're color-matched to the roof, so they blend in. It's the most affordable of the two, and it's the best value for the money. In most cases the old roof stays. We don't lay the metal straight on top of it. 1x4 furring strips go down over the existing roof to level it. If that roof is uneven, it takes more shimming before the new metal goes on.",
           ],
           [
             "Standing seam hides the fasteners in the seam. It looks nicer, and it can go on a house, a garage, a barn, or a commercial building. It costs more, because the material is higher and the install takes more time. The old roof has to come off. A new asphalt shingle roof needs the old roof removed too.",
