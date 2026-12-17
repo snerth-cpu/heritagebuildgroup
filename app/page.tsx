@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui";
-import { barnProjectImagesFlat } from "@/lib/projects";
+import { barnBeforeAfterPrimary, barnProjectImagesFlat } from "@/lib/projects";
 import { PhoneLink } from "@/components/phone-link";
 import { FinancingCta } from "@/components/financing";
 import {
@@ -77,8 +77,8 @@ export default function Home() {
       <section className="home-hero home-hero--photo">
         <div className="home-hero__photo">
           <Image
-            src={barnProjectImagesFlat.afterHero.src}
-            alt={barnProjectImagesFlat.afterHero.alt}
+            src={barnBeforeAfterPrimary.after.src}
+            alt={barnBeforeAfterPrimary.after.alt}
             fill
             priority
             sizes="100vw"

@@ -619,7 +619,7 @@
   .financing-how{padding-top:32px}
   .financing-disclosure{padding-bottom:108px}
 }
-.home-hero--photo .home-hero__photo img{object-position:62% 18%}
+.home-hero--photo .home-hero__photo img{object-position:center 58%}
 .home-hero--photo .home-hero__shade{background:linear-gradient(180deg,rgba(12,13,12,.2) 0%,rgba(12,13,12,0) 48%,rgba(12,13,12,.55) 100%)}
 .phone-link__text{white-space:nowrap}
 .nav__dropdown-heading,.nav__mega-toolbar-label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;opacity:.85}
@@ -666,7 +666,7 @@
 .estimate .estimate-contact{grid-column:1 / -1;font-family:var(--sans);letter-spacing:0}
 .estimate-contact a{font-family:var(--sans);letter-spacing:0;font-size:17px}
 @media(max-width:900px){
-  .home-hero--photo .home-hero__photo img{object-position:center 42%}
+  .home-hero--photo .home-hero__photo img{object-position:center 58%}
   .footer__top{grid-template-columns:1fr}
 }
 @media(max-width:620px){
