@@ -1,36 +1,23 @@
 import { ServicePageFrame } from "@/components/service-lead";
-import { estimateHrefForService, faqSchema, type ServiceFaq } from "@/lib/services";
+import { estimateHrefForService, faqSchema } from "@/lib/services";
+import { serviceStory } from "@/lib/service-stories";
 import { SITE_URL, absoluteUrl, pageMetadata } from "@/lib/seo";
 
-const TITLE = "Home Additions in Western PA & Northeast Ohio";
-const DESCRIPTION =
-  "Home and property additions built by HBG Construction across Western Pennsylvania and Northeast Ohio. Planned to meet the building you already have.";
+const story = serviceStory("additions")!;
 const PAGE_PATH = "/additions";
 
 export const metadata = pageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
+  title: story.title,
+  description: story.description,
   path: PAGE_PATH,
 });
-
-const faqs: ServiceFaq[] = [
-  {
-    question: "Can the addition include roofing or siding?",
-    answer: "Yes. The roof and the siding can be part of the same job.",
-  },
-  {
-    question: "Where do you build additions?",
-    answer:
-      "Across Western Pennsylvania and Northeast Ohio, including the Pittsburgh area, Cranberry Township, and Butler, Mercer, and Erie counties.",
-  },
-];
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Home and Property Additions",
+  name: story.title,
   serviceType: "Addition construction",
-  description: DESCRIPTION,
+  description: story.description,
   url: absoluteUrl(PAGE_PATH),
   provider: { "@id": `${SITE_URL}/#business` },
   areaServed: [
@@ -43,13 +30,14 @@ const serviceSchema = {
 export default function Page() {
   return (
     <ServicePageFrame
-      jsonLd={[serviceSchema, faqSchema(faqs)]}
+      jsonLd={[serviceSchema, faqSchema(story.faqs)]}
       breadcrumb={{ name: "Additions", path: PAGE_PATH }}
-      title="Additions"
-      copy="Mudrooms, utility rooms, and other rooms added onto a house."
+      title={story.title}
+      copy={story.intro}
       estimateHref={estimateHrefForService("additions")}
       details={[]}
-      faqs={faqs}
+      article={story.sections}
+      faqs={story.faqs}
     />
   );
 }

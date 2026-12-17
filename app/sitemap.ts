@@ -4,6 +4,7 @@ import { absoluteUrl } from "@/lib/seo";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     ["/", 1, "weekly"],
+    ["/services", .9, "monthly"],
     ["/metal-roofing", .9, "monthly"],
     ["/shingle-roofing", .9, "monthly"],
     ["/metal-siding", .9, "monthly"],

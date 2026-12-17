@@ -30,6 +30,7 @@ const lightHeaderPaths = new Set([
   "/projects",
   "/contact",
   "/service-areas",
+  "/services",
   FINANCING_HREF,
 ]);
 
@@ -45,6 +46,7 @@ export function Header() {
   const estimateActive = pathname === "/estimate";
   const estimateHref = estimateHrefForPath(pathname);
   const servicesActive =
+    pathname === "/services" ||
     allServiceHrefs.has(pathname) ||
     pathname.startsWith("/barn-siding") ||
     pathname.startsWith("/commercial") ||
@@ -110,7 +112,17 @@ export function Header() {
                 aria-label="Services"
               >
                 <div className="nav__mega-toolbar">
-                  <span className="nav__mega-toolbar-label">Services</span>
+                  <Link
+                    href="/services"
+                    className="nav__mega-all"
+                    role="menuitem"
+                    onClick={() => {
+                      setOpen(false);
+                      setServicesOpen(false);
+                    }}
+                  >
+                    All services
+                  </Link>
                   <button
                     type="button"
                     className="nav__dropdown-close"
@@ -236,6 +248,7 @@ export function Footer() {
           <p className="footer__registration">PA registered and fully insured · {BUSINESS_HIC}</p>
         </div>
         <nav className="footer__links" aria-label="Footer">
+          <Link href="/services">All services</Link>
           {serviceLinks.map((item) => (
             <Link href={item.href} key={item.href}>
               {item.label}

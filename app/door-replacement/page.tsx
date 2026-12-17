@@ -1,15 +1,18 @@
 import { ServiceLeadPage } from "@/components/service-lead";
 import { getLeadService } from "@/lib/services";
+import { serviceStory } from "@/lib/service-stories";
 import { pageMetadata } from "@/lib/seo";
 
 const service = getLeadService("door-replacement")!;
 
+const story = serviceStory("door-replacement")!;
+
 export const metadata = pageMetadata({
-  title: service.metaTitle,
-  description: service.metaDescription,
+  title: story.title,
+  description: story.description,
   path: service.path,
 });
 
 export default function Page() {
-  return <ServiceLeadPage service={service} title="Exterior door replacement" />;
+  return <ServiceLeadPage service={service} />;
 }

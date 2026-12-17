@@ -2,13 +2,15 @@ import Image from "next/image";
 import { ServiceLeadPage } from "@/components/service-lead";
 import { barnBeforeAfterPrimary } from "@/lib/projects";
 import { getLeadService } from "@/lib/services";
+import { serviceStory } from "@/lib/service-stories";
 import { pageMetadata } from "@/lib/seo";
 
 const service = getLeadService("metal-siding")!;
+const story = serviceStory("metal-siding")!;
 
 export const metadata = pageMetadata({
-  title: service.metaTitle,
-  description: service.metaDescription,
+  title: story.title,
+  description: story.description,
   path: service.path,
 });
 

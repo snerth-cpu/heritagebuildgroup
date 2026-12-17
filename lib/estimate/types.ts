@@ -148,7 +148,16 @@ export const ESTIMATE_FORM_PROJECT_TYPES: ProjectType[] = ESTIMATE_FORM_GROUPS.f
 );
 
 /** Map site service slugs → form project type. */
+const RETIRED_ESTIMATE_SLUGS = new Set([
+  "garage-door",
+  "garage-doors",
+  "garage_door",
+  "garage-door-installation",
+  "garage-door-replacement",
+]);
+
 export function projectTypeFromServiceSlug(slug?: string | null): ProjectType | undefined {
+  if (!slug || RETIRED_ESTIMATE_SLUGS.has(slug.trim().toLowerCase())) return undefined;
   switch (slug) {
     case "metal-roofing":
       return "metal_roofing";
