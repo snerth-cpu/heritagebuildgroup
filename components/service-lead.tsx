@@ -48,6 +48,20 @@ function Article({ sections }: { sections: StorySection[] }) {
   );
 }
 
+function FaqAnswer({ item }: { item: ServiceFaq }) {
+  const link = item.answerLink;
+  if (!link) return <p>{item.answer}</p>;
+  const index = item.answer.indexOf(link.text);
+  if (index === -1) return <p>{item.answer}</p>;
+  return (
+    <p>
+      {item.answer.slice(0, index)}
+      <Link href={link.href}>{link.text}</Link>
+      {item.answer.slice(index + link.text.length)}
+    </p>
+  );
+}
+
 function DetailList({ points }: { points: ServicePoint[] }) {
   return (
     <div className="service-points">
@@ -107,6 +121,7 @@ export function ServicePageFrame({
   projectLabel,
   showFinancing = true,
   faqs,
+  faqHeading,
   children,
   trailing,
   article,
@@ -122,6 +137,7 @@ export function ServicePageFrame({
   projectLabel?: string;
   showFinancing?: boolean;
   faqs: ServiceFaq[];
+  faqHeading?: string;
   children?: React.ReactNode;
   trailing?: React.ReactNode;
   article?: StorySection[];
@@ -179,13 +195,13 @@ export function ServicePageFrame({
       {faqs.length ? (
         <section className="faq wrap" aria-labelledby="service-faq">
           <h2 id="service-faq" className="plain-title">
-            Questions
+            {faqHeading || "Questions"}
           </h2>
           <div className="faq-list">
             {faqs.map((item) => (
               <article key={item.question}>
                 <h3>{item.question}</h3>
-                <p>{item.answer}</p>
+                <FaqAnswer item={item} />
               </article>
             ))}
           </div>
@@ -231,6 +247,7 @@ export function ServiceLeadPage({
       projectLabel={sections.projectLabel}
       showFinancing={sections.showFinancing !== false}
       faqs={faqs}
+      faqHeading={story?.faqHeading}
       trailing={trailing}
       article={story?.sections}
     >

@@ -14,6 +14,7 @@ export type ServiceStory = {
   intro: string;
   sections: StorySection[];
   faqs: ServiceFaq[];
+  faqHeading?: string;
 };
 
 const area: CopyRun[] = [
@@ -95,70 +96,34 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
   "shingle-roofing": {
     title: "Asphalt Shingle Roofing in Pittsburgh, PA",
     description:
-      "Asphalt shingle roof installation and replacement for homes around Pittsburgh and across Western Pennsylvania and Northeast Ohio.",
+      "Asphalt shingle roofs in the Pittsburgh area. Send the property address and what you're seeing. HBG puts the estimate in writing.",
     intro:
-      "We install and replace asphalt shingle roofs on homes around Pittsburgh, and across Western Pennsylvania and Northeast Ohio. If metal is what you're actually after, say so. We'll tell you which roof fits the house.",
+      "We install and replace asphalt shingle roofs in the Pittsburgh area. Send us the property address and tell us what you're seeing. It could be missing shingles, a leak, or a roof that's getting old. We can usually get a first look at the roof from aerial images.",
     sections: [
       {
-        id: "shingle-house",
-        heading: "What this page is for",
+        id: "shingle-estimate",
+        heading: "What goes into the estimate",
         paragraphs: [
           [
-            "This is a house roof. Architectural shingles and standard shingles are both in the conversation, and the estimate names which one we're pricing. The photo on this page is a representative roof, not an HBG job. It shows the kind of thing we look at: hips, valleys, a chimney, and a vent, not a blank rectangle.",
+            "We look at the size and pitch of the roof and what's around chimneys, vents, and skylights. We'll put the work and the price in writing before we start.",
           ],
           [
-            "If you're comparing a shingle roof with metal, read the ",
-            { href: "/metal-roofing", text: "metal roofing" },
-            " page before you call. Exposed-fastener metal is a real option on a house. Standing seam is the other metal system. We'll price the one you want, not talk you into a material we don't install.",
-          ],
-        ],
-      },
-      {
-        id: "shingle-cost",
-        heading: "What affects the cost of a shingle roof?",
-        paragraphs: [
-          [
-            "Square footage is the start, not the whole story. A roof with a lot of hips and valleys takes more cutting than a straight gable. Chimneys, vents, and skylights each need flashing that has to be done right or the new shingles don't matter. Steeper roofs and tight lots change how the crew works.",
-          ],
-          [
-            "On a replacement we look at how many layers are up there and whether they come off. We won't promise the deck is fine until we can see it. If the wood is soft, that repair has to be in the scope before we nail a new roof over it. Tell us the age of the roof if you know it, and send photos from the ground and, if you can do it safely, from above.",
-          ],
-          [
-            "Lake-effect weather is part of planning a roof in Erie County. The rest of the area is the same kind of estimate: the house, the shape, and what has to come off.",
-          ],
-        ],
-      },
-      {
-        id: "shingle-ask",
-        heading: "What we need from you",
-        paragraphs: [
-          person,
-          area,
-          [
-            "If the walls are part of the same project, say whether you're thinking ",
-            { href: "/vinyl-siding", text: "vinyl" },
-            ", ",
-            { href: "/fiber-cement-siding", text: "fiber-cement" },
-            ", or metal. We can look at the roof by itself. We just don't want to find out about the siding after the shingles are ordered.",
+            "We also serve Western Pennsylvania and Northeast Ohio. We'll use the property address to confirm whether we cover your area.",
           ],
         ],
       },
     ],
+    faqHeading: "Common questions",
     faqs: [
       {
-        question: "Do you only do shingles on houses?",
-        answer:
-          "This page is for homes. Garages, barns, and commercial buildings are usually a metal roof conversation.",
+        question: "Do you take off the old shingles?",
+        answer: "Yes. We remove the old roofing before installing new shingles.",
       },
       {
-        question: "Can I get a metal price and a shingle price?",
+        question: "Can you give me a price for shingles and metal?",
         answer:
-          "Yes. Tell us you want both and send photos of the roof. We'll write the options so you can compare them.",
-      },
-      {
-        question: "Will you know the deck before you start?",
-        answer:
-          "We'll look at what we can see, and the estimate will say what happens if the wood isn't sound once the old roof is off.",
+          "Yes. Tell us you're considering both and we can quote them for the same roof. You can also read more about our metal roofing options.",
+        answerLink: { href: "/metal-roofing", text: "metal roofing options" },
       },
     ],
   },

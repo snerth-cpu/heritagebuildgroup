@@ -13,7 +13,12 @@ export type ServiceSlug =
   | "window-replacement"
   | "door-replacement";
 
-export type ServiceFaq = { question: string; answer: string };
+export type ServiceFaq = {
+  question: string;
+  answer: string;
+  /** Phrase inside `answer` that should link on the page. Schema text stays plain. */
+  answerLink?: { href: string; text: string };
+};
 
 export type ServicePhoto = {
   src: string;
@@ -437,7 +442,7 @@ export const leadServices: LeadService[] = [
         src: "/images/representative/asphalt-shingle-roof.jpg",
         alt: "Asphalt shingle roof on a house, with hips, valleys, and a brick chimney",
         representative: true,
-        caption: REPRESENTATIVE_IMAGE_CAPTION,
+        caption: "Example of an asphalt shingle roof. Photo is for reference.",
         position: "center 40%",
       },
     ],
