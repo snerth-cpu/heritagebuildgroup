@@ -25,7 +25,7 @@ const phoneTextNodes = [{ textContent: "(724) 719-7237" }];
 const phoneLinks = [new FakeAnchor()];
 
 const documentMock = {
-  title: "Request an Estimate | HBG Construction",
+  title: "Request an Estimate | HBG Roofing & Contracting",
   getElementById(id: string) {
     if (id === "_next-ga" || id === "_next-ga-init") return { id };
     return null;
@@ -105,7 +105,7 @@ if (helper.includes("window.gtag(\"event\", name, params)")) {
   fail("trackEvent still forwards caller params without forcing the GA4 destination");
 }
 
-const failureReturn = formSource.indexOf("if (!res.ok || !payload || !payload.ok)");
+const failureReturn = formSource.indexOf("if (!res.ok || !payload || !payload.ok || !payload.id)");
 const leadCall = formSource.indexOf("trackGenerateLeadOnce(");
 if (failureReturn === -1 || leadCall === -1 || failureReturn > leadCall) {
   fail("generate_lead is not limited to the successful save branch");
@@ -114,11 +114,8 @@ const failureBranch = formSource.slice(failureReturn, leadCall);
 if (!failureBranch.includes("return")) {
   fail("a failed estimate response can continue into generate_lead");
 }
-if (!formSource.includes('url.searchParams.set("submitted", id)')) {
-  fail("the existing /estimate?submitted= success screen was removed");
-}
-if (formSource.includes("/estimate/thanks")) {
-  fail("the success screen now navigates to /estimate/thanks");
+if (!formSource.includes("/estimate/thanks?ref=")) {
+  fail("a saved estimate no longer continues to the thanks page");
 }
 if (!phoneSource.includes("configureGoogleAdsPhoneConversion")) {
   fail("website-call setup is no longer mounted");
@@ -174,6 +171,15 @@ analytics.trackEvent("form_start", { form_id: "native_estimate" });
 await analytics.trackGenerateLeadOnce("localhost1-23456789");
 if (gtagCalls.length !== beforeOffHost) fail("localhost emitted a GA or Ads event");
 windowMock.location.hostname = "www.heritagebuildgroup.com";
+if (!analytics.isProductionGaHost("www.heritagebuildgroup.com")) {
+  fail("old domain dropped from production GA hosts");
+}
+if (!analytics.isProductionGaHost("www.hbgroofing.com")) {
+  fail("new domain is not a production GA host");
+}
+if (!analytics.isProductionGaHost("hbgroofing.com")) {
+  fail("apex of the new domain is not a production GA host");
+}
 
 const configured = await analytics.configureGoogleAdsPhoneConversion({
   phoneDisplay: BUSINESS_PHONE,

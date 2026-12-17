@@ -5,7 +5,7 @@ import { ESTIMATE_HREF, pageMetadata, serviceAreas, SERVICE_AREA_STATEMENT } fro
 export const metadata = pageMetadata({
   title: "Metal Roofing & Siding Service Areas | Western PA & Northeast Ohio",
   description:
-    "Serving Western Pennsylvania and Northeast Ohio. HBG Construction installs metal roofing, siding, and building construction for homes and commercial properties.",
+    "Serving Western Pennsylvania and Northeast Ohio. HBG Roofing & Contracting installs metal roofing, siding, and building construction for homes and commercial properties.",
   path: "/service-areas",
 });
 

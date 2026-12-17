@@ -1,4 +1,4 @@
-import { BUSINESS_PHONE } from "@/lib/seo";
+import { BUSINESS_PHONE, LEGAL_NAME, SITE_NAME } from "@/lib/seo";
 import type { StoredPhoto } from "./store";
 import { PROJECT_TYPE_LABELS, timelineLabel, type LeadRecord } from "./types";
 
@@ -62,7 +62,7 @@ function customerConfirmationBody(lead: LeadRecord) {
   return [
     `Hi ${lead.name.split(/\s+/)[0] || "there"},`,
     "",
-    "Thanks for requesting a free estimate from HBG Construction. We received your request and will follow up soon.",
+    `Thanks for requesting a free estimate from ${SITE_NAME}. We received your request and will follow up soon.`,
     "",
     "What you submitted:",
     `• Project type: ${project}`,
@@ -76,8 +76,8 @@ function customerConfirmationBody(lead: LeadRecord) {
     "Questions in the meantime?",
     `Call us at ${BUSINESS_PHONE}.`,
     "",
-    "— HBG Construction",
-    "Heritage Build Group LLC",
+    `— ${SITE_NAME}`,
+    LEGAL_NAME,
   ].join("\n");
 }
 
@@ -104,7 +104,7 @@ async function sendViaResend(
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { status: "skipped", error: "RESEND_API_KEY not set" };
 
-  const from = process.env.ESTIMATE_FROM_EMAIL || "HBG Construction <onboarding@resend.dev>";
+  const from = process.env.ESTIMATE_FROM_EMAIL || `${SITE_NAME} <onboarding@resend.dev>`;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -189,7 +189,7 @@ async function dispatchEmail(
 
 /** Staff notify to scott@… after the lead is already saved. Never throws. */
 export async function notifyLeadEmail(lead: LeadRecord, files: StoredPhoto[] = []): Promise<EmailResult> {
-  const to = process.env.ESTIMATE_NOTIFY_EMAIL || "scott@heritagebuildgroup.com";
+  const to = process.env.ESTIMATE_NOTIFY_EMAIL || "scott@hbgroofing.com";
   const subject = `[HBG Quote] ${PROJECT_TYPE_LABELS[lead.projectType] || lead.projectType} — ${lead.zip} (${lead.id.slice(0, 8)})`;
   const packed = emailAttachments(files);
   return dispatchEmail(to, subject, staffLeadEmailText(lead, packed.attached), packed.attachments);
@@ -200,7 +200,7 @@ export async function sendCustomerConfirmation(lead: LeadRecord): Promise<EmailR
   if (!lead.email) {
     return { status: "skipped", error: "No customer email" };
   }
-  const subject = "We received your HBG Construction quote request";
+  const subject = `We received your ${SITE_NAME} quote request`;
   return dispatchEmail(lead.email, subject, customerConfirmationBody(lead));
 }
 

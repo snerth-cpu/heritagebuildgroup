@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Estimate Request Received",
-    description: "HBG Construction received your free estimate request and will follow up by phone and email.",
+    description: "HBG Roofing & Contracting received your free estimate request and will follow up by phone and email.",
     path: "/estimate/thanks",
   }),
   robots: { index: false, follow: false },

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.heritagebuildgroup.com";
-export const SITE_NAME = "HBG Construction";
-export const LEGAL_NAME = "Heritage Build Group LLC";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.hbgroofing.com";
+export const SITE_NAME = "HBG Roofing & Contracting";
+/** Registered entity. The public brand is a d/b/a, not a separate company. */
+export const LEGAL_ENTITY = "Heritage Build Group LLC";
+export const LEGAL_NAME = `${LEGAL_ENTITY} d/b/a ${SITE_NAME}`;
 /** Display form — must match Google Ads `phone_conversion_number` exactly. */
 export const BUSINESS_PHONE = "(724) 719-7237";
 export const BUSINESS_PHONE_E164 = "+17247197237";
@@ -11,7 +13,7 @@ export const BUSINESS_PHONE_HREF = `tel:${BUSINESS_PHONE_E164}`;
 export const PHONE_TRACKING_CLASS = "hbg-phone";
 /** Class on clickable tel: anchors so hrefs can be updated with the forwarding number. */
 export const PHONE_LINK_CLASS = "hbg-phone-link";
-export const BUSINESS_EMAIL = "scott@heritagebuildgroup.com";
+export const BUSINESS_EMAIL = "scott@hbgroofing.com";
 export const BUSINESS_HIC = "PA HIC #PA223621";
 /** Canonical service-area statement (footer and standalone lines). */
 export const SERVICE_AREA_STATEMENT = "Serving Western Pennsylvania and Northeast Ohio.";
@@ -24,9 +26,9 @@ export const BUSINESS_TRUST_LINE =
 export const SOCIAL_IMAGE = "/images/metal-exterior-wide.png";
 export const ESTIMATE_HREF = "/estimate#estimate-form";
 export const CONTACT_HREF = "/contact";
-export const HOME_TITLE = "HBG Construction | Roofing, Siding & Contracting";
+export const HOME_TITLE = "HBG Roofing & Contracting | Roofing, Siding & Contracting";
 export const HOME_DESCRIPTION =
-  `Roofing, siding & contracting from HBG Construction. Serving Western Pennsylvania and Northeast Ohio with windows, doors, garages, and pole buildings.`;
+  `Roofing, siding & contracting from HBG Roofing & Contracting. Serving Western Pennsylvania and Northeast Ohio with windows, doors, garages, and pole buildings.`;
 
 // Remaining before complete LocalBusiness markup:
 // TODO: BUSINESS_STREET_ADDRESS, CITY, STATE, POSTAL_CODE — do not publish until approved
@@ -61,7 +63,7 @@ export function pageMetadata({
       title,
       description,
       url: pageUrl,
-      images: [{ url: imageUrl, width: 1536, height: 1152, alt: "Completed black metal roofing and siding project by HBG Construction" }],
+      images: [{ url: imageUrl, width: 1536, height: 1152, alt: "Completed black metal roofing and siding project by HBG Roofing & Contracting" }],
     },
     twitter: { card: "summary_large_image", title, description, images: [imageUrl] },
   };
@@ -92,14 +94,14 @@ export const localBusinessSchema = {
   "@id": `${SITE_URL}/#business`,
   name: SITE_NAME,
   legalName: LEGAL_NAME,
-  alternateName: ["Heritage Build Group"],
+  alternateName: ["Heritage Build Group", "Heritage Build Group LLC", "HBG Construction"],
   url: SITE_URL,
   telephone: "+1-724-719-7237",
   email: BUSINESS_EMAIL,
-  logo: absoluteUrl("/brand/hbg-primary.png"),
+  logo: absoluteUrl("/brand/hbg-roofing-primary-black.png"),
   image: absoluteUrl(SOCIAL_IMAGE),
   description:
-    `HBG Construction installs metal roofing and metal siding, and builds pole buildings and detached garages in ${SERVICE_AREA_REGION}.`,
+    `HBG Roofing & Contracting installs metal roofing and metal siding, and builds pole buildings and detached garages in ${SERVICE_AREA_REGION}.`,
   areaServed: [
     { "@type": "AdministrativeArea", name: "Western Pennsylvania" },
     { "@type": "City", name: "Pittsburgh", containedInPlace: { "@type": "State", name: "Pennsylvania" } },

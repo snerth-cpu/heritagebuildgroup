@@ -3,9 +3,9 @@ import { PhoneLink } from "@/components/phone-link";
 import { BUSINESS_EMAIL, ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact HBG Construction",
+  title: "Contact",
   description:
-    "Call, email, or request an estimate from HBG Construction for pole buildings, garages, additions, and metal exterior projects in Western Pennsylvania and Northeast Ohio.",
+    "Call, email, or request an estimate from HBG Roofing & Contracting for pole buildings, garages, additions, and metal exterior projects in Western Pennsylvania and Northeast Ohio.",
   path: "/contact",
 });
 

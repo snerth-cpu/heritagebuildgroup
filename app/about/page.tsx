@@ -4,9 +4,9 @@ import { PhoneLink } from "@/components/phone-link";
 import { BUSINESS_HIC, ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About HBG Construction | Western Pennsylvania & Northeast Ohio",
+  title: "About | Western Pennsylvania & Northeast Ohio",
   description:
-    "HBG Construction is a contractor for metal roofing, metal siding, pole buildings, garages, and commercial exteriors. Serving Western Pennsylvania and Northeast Ohio.",
+    "HBG Roofing & Contracting is a contractor for metal roofing, metal siding, pole buildings, garages, and commercial exteriors. Serving Western Pennsylvania and Northeast Ohio.",
   path: "/about",
 });
 

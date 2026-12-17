@@ -26,15 +26,20 @@ export const GOOGLE_ADS_PHONE_CONVERSION =
     ? `${GOOGLE_ADS_ID}/${GOOGLE_ADS_PHONE_CONVERSION_LABEL}`
     : "");
 
-/** Live site hosts that may load production GA4 `G-JJ9HCGZZEM`. */
+/**
+ * Live site hosts that may load production GA4 `G-JJ9HCGZZEM`.
+ * The old domain stays on this list until DNS cutover so the live site keeps tracking.
+ */
 export const PRODUCTION_GA_HOSTS = new Set([
   "heritagebuildgroup.com",
   "www.heritagebuildgroup.com",
+  "hbgroofing.com",
+  "www.hbgroofing.com",
 ]);
 
 /**
  * Temporary Tag Assistant / preview verification only.
- * Never set on Production. When `1`, marketing tags may load off heritagebuildgroup.com.
+ * Never set on Production. When `1`, marketing tags may load off the live domains.
  */
 export function isTagDebugEnabled() {
   return (process.env.NEXT_PUBLIC_ENABLE_TAG_DEBUG || "").trim() === "1";
@@ -74,7 +79,7 @@ export function isProductionGaHost(hostname: string) {
 }
 
 /**
- * Production GA4 only on the live heritagebuildgroup.com site.
+ * Production GA4 only on the live site hosts in PRODUCTION_GA_HOSTS.
  * Uses Netlify/Vercel deploy context + hostname (www included).
  * Preview / branch / temporary *.netlify.app / *.vercel.app → off.
  */

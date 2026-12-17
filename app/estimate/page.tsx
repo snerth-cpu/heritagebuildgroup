@@ -6,7 +6,7 @@ import { BUSINESS_EMAIL, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Get a Free Estimate | Roofing, Siding & Contracting",
   description:
-    "Request a free estimate from HBG Construction for metal roofing, siding, pole buildings, garages, and exterior projects in Western Pennsylvania and Northeast Ohio.",
+    "Request a free estimate from HBG Roofing & Contracting for metal roofing, siding, pole buildings, garages, and exterior projects in Western Pennsylvania and Northeast Ohio.",
   path: "/estimate",
 });
 

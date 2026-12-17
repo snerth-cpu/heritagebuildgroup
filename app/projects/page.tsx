@@ -5,7 +5,7 @@ import { ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Metal Roofing & Siding Projects",
-  description: "Project photos from HBG Construction metal roofing, metal siding, and exterior builds across Western Pennsylvania and Northeast Ohio.",
+  description: "Project photos from HBG Roofing & Contracting metal roofing, metal siding, and exterior builds across Western Pennsylvania and Northeast Ohio.",
   path: "/projects",
 });
 

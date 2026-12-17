@@ -121,10 +121,10 @@ export const leadServices: LeadService[] = [
     heroCopy: "Exposed-fastener metal is the main roof we install. The fasteners stay visible and are color-matched to the roof. Standing seam hides the fasteners.",
     heroKind: "roof",
     metaTitle: "Metal Roofing Installation in Western PA & NE Ohio",
-    metaDescription: `Exposed-fastener and standing seam metal roofs for homes across ${LEAD_SERVICE_AREA}. HBG Construction installs the roof. Request a free estimate.`,
+    metaDescription: `Exposed-fastener and standing seam metal roofs for homes across ${LEAD_SERVICE_AREA}. HBG Roofing & Contracting installs the roof. Request a free estimate.`,
     lead: "Metal roofing installed for new construction and roof replacements.",
     body: [
-      "HBG Construction installs exposed-fastener and standing seam metal roofs for homes, garages, barns, and commercial buildings.",
+      "HBG Roofing & Contracting installs exposed-fastener and standing seam metal roofs for homes, garages, barns, and commercial buildings.",
       "We source the roofing for the project and install it, including flashing and trim in the written scope.",
     ],
     depth: [
@@ -187,10 +187,10 @@ export const leadServices: LeadService[] = [
     heroKind: "siding",
     heroContain: true,
     metaTitle: "Metal Siding Installation in Western PA & NE Ohio",
-    metaDescription: `Professional metal siding installation for homes, barns, and commercial buildings in ${LEAD_SERVICE_AREA}. Board-and-batten and metal wall systems, installed by HBG Construction.`,
+    metaDescription: `Professional metal siding installation for homes, barns, and commercial buildings in ${LEAD_SERVICE_AREA}. Board-and-batten and metal wall systems, installed by HBG Roofing & Contracting.`,
     lead: "Metal siding is an installed wall system, finished at the openings, corners, and trim.",
     body: [
-      "HBG Construction specializes in professional metal siding installation, providing a complete solution from material sourcing through installation.",
+      "HBG Roofing & Contracting specializes in professional metal siding installation, providing a complete solution from material sourcing through installation.",
       "For homes, board-and-batten is a common residential look. For commercial walls, we plan large surfaces for a consistent finish.",
       "Replacing siding on an existing barn is different from building a new pole building. If you need a new structure, see Pole Buildings.",
     ],
@@ -223,7 +223,7 @@ export const leadServices: LeadService[] = [
         src: "/images/metal-exterior-wide.png",
         alt: "Completed HBG commercial building with black vertical metal siding and metal roofing",
         position: "center 55%",
-        caption: "Completed commercial metal siding and roofing by HBG Construction.",
+        caption: "Completed commercial metal siding and roofing by HBG Roofing & Contracting.",
       },
     ],
     related: [
@@ -258,7 +258,7 @@ export const leadServices: LeadService[] = [
     heroKind: "siding",
     heroContain: true,
     metaTitle: "Barn Siding Replacement in Western PA & NE Ohio",
-    metaDescription: `Barn siding replacement for existing barns in ${LEAD_SERVICE_AREA}. Metal exteriors installed by HBG Construction—not a new pole building.`,
+    metaDescription: `Barn siding replacement for existing barns in ${LEAD_SERVICE_AREA}. Metal exteriors installed by HBG Roofing & Contracting—not a new pole building.`,
     lead: "Barn siding replacement puts a new metal exterior on the barn you already have.",
     body: [
       "We remove or cover tired siding and install metal panels with finished corners, openings, and trim.",
@@ -318,7 +318,7 @@ export const leadServices: LeadService[] = [
     heroKind: "pole",
     heroContain: true,
     metaTitle: "Pole Building Construction in Western PA & NE Ohio",
-    metaDescription: `Pole building construction in ${LEAD_SERVICE_AREA}. HBG Construction plans and builds the structure, including a complete kit when the project uses one.`,
+    metaDescription: `Pole building construction in ${LEAD_SERVICE_AREA}. HBG Roofing & Contracting plans and builds the structure, including a complete kit when the project uses one.`,
     lead: "We build the pole building. A complete kit is included only as part of that construction.",
     body: [
       "Scope covers the post-frame structure, openings, roof, and exterior finish as written in your estimate. Optional items are only included when they are in that scope—we do not imply every upgrade comes standard.",
@@ -369,7 +369,7 @@ export const leadServices: LeadService[] = [
     heroCopy: "Detached garages.",
     heroKind: "installation",
     metaTitle: "Detached Garage Construction in Western PA & NE Ohio",
-    metaDescription: `Detached garage construction in ${LEAD_SERVICE_AREA}. Sized for parking, storage, and shop use. Request a free estimate from HBG Construction.`,
+    metaDescription: `Detached garage construction in ${LEAD_SERVICE_AREA}. Sized for parking, storage, and shop use. Request a free estimate from HBG Roofing & Contracting.`,
     lead: "A useful garage starts with how you park, store, and work.",
     body: [
       "We build detached garages, including taller shop-style buildings with wider doors or extra work space.",
@@ -419,7 +419,7 @@ export const leadServices: LeadService[] = [
     heroCopy: "We install and replace asphalt shingle roofs on homes across Western Pennsylvania and Northeast Ohio.",
     heroKind: "shingle",
     metaTitle: "Asphalt Shingle Roofing in Western PA & NE Ohio",
-    metaDescription: `Asphalt shingle roof installation and replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
+    metaDescription: `Asphalt shingle roof installation and replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Roofing & Contracting.`,
     lead: "Shingle roofing is planned around the existing roof structure, ventilation, and how the roof meets walls and trim.",
     body: [
       "We scope asphalt shingle systems—including underlayment and flashing details—in a written estimate before work starts.",
@@ -471,7 +471,7 @@ export const leadServices: LeadService[] = [
     heroCopy: "We install and replace vinyl siding on homes.",
     heroKind: "vinyl",
     metaTitle: "Vinyl Siding Installation in Western PA & NE Ohio",
-    metaDescription: `Vinyl siding installation and replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
+    metaDescription: `Vinyl siding installation and replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Roofing & Contracting.`,
     lead: "Vinyl siding updates curb appeal with a low-maintenance exterior finish.",
     body: [
       "We plan panels, corners, openings, and trim so the finished wall reads as one job.",
@@ -528,7 +528,7 @@ export const leadServices: LeadService[] = [
     heroCopy: "We install lap and panel fiber-cement siding on homes.",
     heroKind: "fiber",
     metaTitle: "Fiber-Cement Siding in Western PA & NE Ohio",
-    metaDescription: `Fiber-cement siding installation for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
+    metaDescription: `Fiber-cement siding installation for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Roofing & Contracting.`,
     lead: "Fiber-cement siding gives a crisp, painted exterior with strong weather performance.",
     body: [
       "We scope lap or panel styles, trim packages, and how the siding meets openings.",
@@ -585,7 +585,7 @@ export const leadServices: LeadService[] = [
     heroCopy: "We replace exterior windows.",
     heroKind: "windows",
     metaTitle: "Window Replacement in Western PA & NE Ohio",
-    metaDescription: `Exterior window replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
+    metaDescription: `Exterior window replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Roofing & Contracting.`,
     lead: "Window replacement is scoped around sizes, operation, and how each opening finishes against the exterior.",
     body: [
       "We measure openings, confirm styles, and write a clear install scope—including trim and exterior seal details.",
@@ -645,7 +645,7 @@ export const leadServices: LeadService[] = [
     heroCopy: "We replace exterior entry doors.",
     heroKind: "doors",
     metaTitle: "Exterior Door Replacement in Western PA & NE Ohio",
-    metaDescription: `Exterior entry door replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
+    metaDescription: `Exterior entry door replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Roofing & Contracting.`,
     lead: "A new exterior door should fit the opening, seal well, and finish cleanly against the trim.",
     body: [
       "We scope door style, sidelights when needed, hardware expectations, and exterior finish details.",

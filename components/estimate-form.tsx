@@ -484,7 +484,7 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
         <span aria-hidden="true">{submitting ? "…" : "↗"}</span>
       </button>
       <p className="form-note form-note--consent">
-        By submitting, you agree that HBG Construction may contact you about your estimate request.
+        By submitting, you agree that HBG Roofing & Contracting may contact you about your estimate request.
       </p>
       <p className="form-note">PA registered and fully insured</p>
     </form>

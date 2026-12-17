@@ -6,7 +6,7 @@ import { ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Roofing, Siding, and Exterior Services",
   description:
-    "Metal and shingle roofing, siding, windows, exterior doors, pole buildings, detached garages, additions, and commercial exteriors from HBG Construction.",
+    "Metal and shingle roofing, siding, windows, exterior doors, pole buildings, detached garages, additions, and commercial exteriors from HBG Roofing & Contracting.",
   path: "/services",
 });
 
