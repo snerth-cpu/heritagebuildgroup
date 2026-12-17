@@ -34,21 +34,27 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
   "metal-roofing": {
     title: "Metal Roofing Installation in Pittsburgh, PA",
     description:
-      "Exposed-fastener and standing seam metal roofs for homes, garages, barns, and commercial buildings around Pittsburgh and across Western Pennsylvania and Northeast Ohio.",
+      "Exposed-fastener and standing seam metal roofs in the Pittsburgh area. HBG looks at the roof you have and puts the estimate in writing.",
     intro:
-      "If you're around Pittsburgh and you're tired of another shingle roof, this is the metal roof conversation. We install the roof. We don't sell you a pile of panels and wish you luck.",
+      "We install exposed-fastener and standing seam metal roofs in the Pittsburgh area. If you're replacing an existing roof, we'll look at what's there now and explain what the estimate includes.",
     sections: [
       {
         id: "metal-systems",
-        heading: "The two roofs we actually install",
+        heading: "Exposed-fastener and standing seam",
         paragraphs: [
           [
-            "Exposed-fastener metal is the roof we put on most houses. The screws stay visible. That's how this system is built, not a shortcut. We install it on homes, garages, barns, and commercial buildings. Standing seam hides the fasteners in the seam. People ask for it when they want a cleaner line and the roof shape can take it.",
+            "Exposed-fastener metal is the main roof we install. The screws stay visible. That's how that system is built. It's the most affordable of the two, and it's the best value for the money. In most cases the old roof stays. We don't lay the metal straight on top of it. 1x4 furring strips go down over the existing roof to level it. If that roof is uneven, it takes more shimming before the new metal goes on.",
           ],
           [
-            "The wide photo on this page is an exposed-fastener roof we installed on a commercial building. The close-up under the heading Standing seam is a representative photo, not one of our jobs. If you're still weighing metal against asphalt, the ",
+            "Standing seam hides the fasteners in the seam. It looks nicer, and it can go on a house, a garage, a barn, or a commercial building. It costs more, because the material is higher and the install takes more time. The old roof has to come off. A new asphalt shingle roof needs the old roof removed too.",
+          ],
+          [
+            "The wide photo on this page is an exposed-fastener roof we installed on a commercial building. The close-up below is a representative standing seam roof, not one of our jobs.",
+          ],
+          [
+            "If you're comparing this with asphalt, the ",
             { href: "/shingle-roofing", text: "shingle roofing" },
-            " page is the other side of that choice.",
+            " page covers that option.",
           ],
         ],
       },
@@ -57,47 +63,32 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
         heading: "What affects the cost of a metal roof?",
         paragraphs: [
           [
-            "The price follows the roof, not a package we pull off a shelf. We look at the size and how chopped up it is. Hips, valleys, dormers, and other cuts add work. Exposed-fastener and standing seam are different roofs, so they are priced as different roofs.",
+            "The shape of the roof doesn't limit which system you can have. It changes the estimate based on the size and how difficult the roof is. Hips, valleys, dormers, and other cuts add work. Chimneys, vents, and the places where the roof meets a wall are part of what we look at too.",
           ],
           [
-            "On a replacement we need to know whether the old roof comes off. We won't know the deck until it's open, and the estimate should say what happens if the wood isn't sound. Chimneys, vents, and the places the roof dies into a wall change the metal and the time. A simple gable on a house is not the same day as a barn, or a commercial roof with equipment sitting on it.",
+            "A simple gable on a house is a different job from a barn, or from a commercial roof with equipment on it. If the walls need metal as well, ",
+            { href: "/metal-siding", text: "metal siding" },
+            " can go on the same estimate.",
           ],
           [
-            "If the walls need metal too, we can write the ",
-            { href: "/metal-siding", text: "siding" },
-            " into the same job. Lake-effect weather is part of planning a roof in Erie County. Everywhere else, send the photos and the ZIP and we'll price the roof that's actually there.",
-          ],
-        ],
-      },
-      {
-        id: "metal-ask",
-        heading: "What to send with the estimate",
-        paragraphs: [
-          person,
-          area,
-          [
-            "Tell us if this is a house, a garage, a barn, or a commercial building, and whether the roof is new or a replacement. If you'd rather look at paying over time, the ",
-            { href: "/financing", text: "financing page" },
-            " shows how to check offers through Acorn. The lender makes that call, not us.",
+            "We also cover Western Pennsylvania and Northeast Ohio. If the job is in Ohio, include the ZIP so we can confirm we cover it. We put the work and the price in writing before we start.",
           ],
         ],
       },
     ],
     faqs: [
       {
-        question: "Can you put a metal roof on a regular house?",
-        answer:
-          "Yes. Exposed-fastener metal is one of the main roofs we install on homes. Standing seam is there when that cleaner line fits the house better.",
+        question: "Can you put a metal roof on a house?",
+        answer: "Yes. We install exposed-fastener and standing seam metal roofs on homes.",
       },
       {
-        question: "Do you tear off the old shingles?",
+        question: "Do you replace an existing roof?",
         answer:
-          "Sometimes. Tell us what's on the roof now. The written estimate says whether the old roof comes off.",
+          "Yes. For exposed-fastener metal, the old roof usually stays. We level it with 1x4 furring strips, and shim more where the roof is uneven. Standing seam needs the old roof removed.",
       },
       {
         question: "Can the siding be part of the same job?",
-        answer:
-          "Yes, when the walls need it. If the roof is fine and only the walls are the problem, start with the metal siding page.",
+        answer: "Yes, when the walls need it. We can include metal siding on the same estimate.",
       },
     ],
   },
