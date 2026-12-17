@@ -26,9 +26,9 @@ export const BUSINESS_TRUST_LINE =
 export const SOCIAL_IMAGE = "/images/metal-exterior-wide.png";
 export const ESTIMATE_HREF = "/estimate#estimate-form";
 export const CONTACT_HREF = "/contact";
-export const HOME_TITLE = "HBG Roofing & Contracting | Roofing, Siding & Contracting";
+export const HOME_TITLE = "Roofing Contractors in Pittsburgh, PA | HBG Roofing & Contracting";
 export const HOME_DESCRIPTION =
-  `Roofing, siding & contracting from HBG Roofing & Contracting. Serving Western Pennsylvania and Northeast Ohio with windows, doors, garages, and pole buildings.`;
+  "Shingle and metal roofing, siding, gutters and exterior contracting throughout Western Pennsylvania and Northeast Ohio. Financing options available.";
 
 // Remaining before complete LocalBusiness markup:
 // TODO: BUSINESS_STREET_ADDRESS, CITY, STATE, POSTAL_CODE — do not publish until approved

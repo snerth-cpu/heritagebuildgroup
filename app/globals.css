@@ -552,7 +552,7 @@
 .home-hero--photo .home-hero__photo img{object-fit:cover;object-position:center 42%}
 .home-hero--photo .home-hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,12,.35) 0%,rgba(12,13,12,.12) 36%,rgba(12,13,12,.78) 100%)}
 .home-hero--photo .home-hero__content{position:relative;z-index:2;padding:120px 0 56px;max-width:720px}
-.home-hero--photo h1{font-family:var(--sans);font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;max-width:16ch}
+.home-hero--photo h1{font-family:var(--sans);font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;max-width:12em}
 .home-hero--photo p{max-width:38rem;font-size:18px;line-height:1.5;color:rgba(255,255,255,.92);margin:0}
 .home-hero--photo .text-button{color:#fff}
 .home-section{padding:88px 0}
@@ -565,7 +565,7 @@
 .home-work__card h3,.home-work__card h2{font-family:var(--sans);font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px}
 .home-work__card p{color:#3c3e39;margin:0 0 10px}
 .home-work__card span{border-bottom:1px solid currentColor;padding-bottom:2px}
-.home-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 32px}
+.home-groups{display:grid;grid-template-columns:repeat(5,1fr);gap:36px 28px}
 .home-groups h3,.home-also h3{font-family:var(--sans);font-size:18px;font-weight:500;letter-spacing:-.01em;margin:0 0 8px}
 .home-groups ul,.home-also ul{list-style:none;margin:0;padding:0}
 .home-groups a,.home-also a,.home-areas a{display:block;padding:12px 0;border-top:1px solid var(--line)}
