@@ -480,16 +480,13 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
       ) : null}
 
       <button type="submit" className="submit" disabled={submitting}>
-        <span>{submitting ? "SENDING…" : "REQUEST MY FREE ESTIMATE"}</span>
+        <span>{submitting ? "Sending…" : "Request my free estimate"}</span>
         <span aria-hidden="true">{submitting ? "…" : "↗"}</span>
       </button>
       <p className="form-note form-note--consent">
         By submitting, you agree that HBG Construction may contact you about your estimate request.
       </p>
-      <p className="form-note form-note--reassure">
-        No obligation. We&apos;ll contact you to discuss your project.
-      </p>
-      <p className="form-note">PA Registered & Fully Insured</p>
+      <p className="form-note">PA registered and fully insured</p>
     </form>
   );
 }

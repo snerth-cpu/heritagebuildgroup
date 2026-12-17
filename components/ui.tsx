@@ -1,4 +1,3 @@
-import { Mark } from "@/components/brand-logo";
 import { barnProjectImagesFlat, poleBuildingBoardAndBatten } from "@/lib/projects";
 import { PhoneLink } from "@/components/phone-link";
 import { ESTIMATE_HREF } from "@/lib/seo";
@@ -26,8 +25,8 @@ const projectImages: Record<string, { src: string; alt: string; position?: strin
   teamwork: { src: "/images/05_installation_close.jpeg", alt: "Installation crew working on the metal exterior" },
   // Representative-only kinds for expanded services (never mixed into Projects / REAL WORK).
   shingle: {
-    src: "/images/representative/shingle-roofing.jpg",
-    alt: "Representative asphalt shingle roof on a suburban home",
+    src: "/images/representative/asphalt-shingle-roof.jpg",
+    alt: "Asphalt shingle roof on a house, with hips, valleys, and a brick chimney",
     position: "center 40%",
   },
   vinyl: {
@@ -124,7 +123,7 @@ export function PageHero({
   kind = "detail",
   contain = false,
   estimateHref = ESTIMATE_HREF,
-  estimateLabel = "REQUEST A QUOTE",
+  estimateLabel = "Get a free estimate",
   showCall = false,
   service = false,
 }: PageHeroProps) {
@@ -132,8 +131,7 @@ export function PageHero({
     <section className={`page-hero${service ? " page-hero--service" : ""}`}>
       <div className="wrap page-hero__grid">
         <div>
-          <Mark size="cta" className="brand--on-dark" />
-          <p className="eyebrow">{kicker}</p>
+          {kicker ? <p className="eyebrow">{kicker}</p> : null}
           <h1>{title}</h1>
           <p>{copy}</p>
           <div className="button-row page-hero__actions">
@@ -157,8 +155,7 @@ const DEFAULT_PROCESS = [
 ] as const;
 
 export function Process({
-  kicker = "HOW A PROJECT WORKS",
-  title = "FROM ESTIMATE TO FINISH.",
+  title = "How a project goes",
   steps = DEFAULT_PROCESS,
 }: {
   kicker?: string;
@@ -167,11 +164,10 @@ export function Process({
 }) {
   return (
     <section className="process wrap">
-      <SectionHead kicker={kicker} title={title} />
+      <h2 className="plain-title">{title}</h2>
       <div className={`process__grid${steps.length === 3 ? " process__grid--three" : ""}`}>
-        {steps.map(([n, t, c]) => (
-          <article key={n}>
-            <span>{n}</span>
+        {steps.map(([, t, c]) => (
+          <article key={t}>
             <h3>{t}</h3>
             <p>{c}</p>
           </article>
@@ -190,18 +186,16 @@ type ProjectCTAProps = {
 };
 
 export function ProjectCTA({
-  title = "REQUEST A QUOTE.",
+  title = "Get a free estimate",
   copy,
   estimateHref = ESTIMATE_HREF,
-  estimateLabel = "REQUEST A QUOTE",
+  estimateLabel = "Get a free estimate",
   showCall = true,
 }: ProjectCTAProps = {}) {
   return (
     <section className="cta-band">
       <div className="wrap">
-        <Mark size="cta" />
         <div>
-          <p className="eyebrow">READY TO START?</p>
           <h2>{title}</h2>
           {copy ? <p className="cta-band__copy">{copy}</p> : null}
         </div>

@@ -106,14 +106,14 @@ export const leadServices: LeadService[] = [
   {
     slug: "metal-roofing",
     path: "/metal-roofing",
-    navLabel: "Metal Roofing",
+    navLabel: "Metal roofing",
     cardTitle: "METAL ROOFING",
     cardCopy: "Exposed-fastener and standing seam metal roofs for homes, garages, barns, and commercial buildings.",
     cardKind: "roof",
     headline: "Metal Roof Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "METAL ROOF REPLACEMENT & INSTALLATION.",
     kicker: "METAL ROOFING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `Exposed-fastener metal roofing is one of the main systems we install on homes across ${LEAD_SERVICE_AREA}. Standing seam is available when that finish fits the house. HBG sources the materials and installs the roof.`,
+    heroCopy: "Exposed-fastener metal is one of the main roofs we install on homes. The screws stay visible. Standing seam hides the fasteners when that cleaner line fits the house.",
     heroKind: "roof",
     metaTitle: "Metal Roofing Installation in Western PA & NE Ohio",
     metaDescription: `Exposed-fastener and standing seam metal roofs for homes across ${LEAD_SERVICE_AREA}. HBG Construction installs the roof. Request a free estimate.`,
@@ -136,52 +136,25 @@ export const leadServices: LeadService[] = [
     ],
     photos: [
       {
-        src: "/images/metal-roofing-barn-install.jpg",
-        alt: "HBG crew installing standing seam metal roofing on a black board-and-batten barn",
-        position: "center 40%",
-        caption: "Standing seam installation on an HBG barn project.",
-      },
-      {
         src: "/images/metal-roofing-roof.png",
         alt: "Completed corrugated metal roofing on an HBG commercial exterior project",
-        caption: "Exposed-fastener metal roof on a completed HBG commercial exterior.",
+        caption: "Exposed-fastener metal roof on an HBG commercial exterior.",
       },
     ],
     related: [
-      { label: "Metal Siding", href: "/metal-siding" },
-      { label: "Barn Siding", href: "/barn-siding" },
-      { label: "Pole Buildings", href: "/pole-buildings" },
+      { label: "Metal siding", href: "/metal-siding" },
+      { label: "Barn siding", href: "/barn-siding" },
+      { label: "Pole buildings", href: "/pole-buildings" },
       { label: "Garages", href: "/garages" },
     ],
     faqs: [
       {
-        question: "Do you install metal roofs, or only sell the materials?",
-        answer:
-          "We install them. HBG Construction is the roofing contractor, from material sourcing through installation, on homes, garages, barns, and commercial buildings.",
-      },
-      {
-        question: "Do you install exposed-fastener metal roofs on homes?",
-        answer:
-          "Yes. Exposed-fastener metal roofing is one of the main systems we install on houses. We also install it on garages, barns, and commercial buildings. Standing seam is available when that profile fits the roof better.",
-      },
-      {
-        question: "What metal roofing systems do you install?",
-        answer:
-          "Exposed-fastener and standing seam metal roofing. Exposed-fastener is a primary residential system. The profile and color are written into the estimate.",
-      },
-      {
         question: "Do you replace an existing roof?",
-        answer:
-          "Yes. Replacement and new-construction metal roofs are both estimated. Tear-off and decking needs are discussed before work starts.",
+        answer: "Yes. Replacement and new metal roofs are both part of the work.",
       },
       {
         question: "Where do you install metal roofs?",
         answer: `Across ${LEAD_SERVICE_AREA}, including the Pittsburgh area, Cranberry Township, and Butler, Mercer, and Erie counties.`,
-      },
-      {
-        question: "How do I get a metal roofing estimate?",
-        answer:
-          "Request a free estimate or call. Share the building type, ZIP code, and a short description. Photos help when you have them.",
       },
     ],
     processTitle: "FROM ESTIMATE TO INSTALLATION.",
@@ -191,21 +164,21 @@ export const leadServices: LeadService[] = [
       ["03", "Schedule the installation", "When you are ready, we schedule the crew and materials."],
     ],
     serviceAreaCopy: `Metal roof installation across ${LEAD_SERVICE_AREA}, including Pittsburgh, Cranberry Township, Butler County, Mercer County, and Erie County.`,
-    projectTypeLabel: "Metal Roofing",
+    projectTypeLabel: "Metal roofing",
     asksScope: false,
     asksBuildingStatus: true,
   },
   {
     slug: "metal-siding",
     path: "/metal-siding",
-    navLabel: "Metal Siding",
+    navLabel: "Metal siding",
     cardTitle: "METAL SIDING",
     cardCopy: "Professional metal siding installation for homes, barns, and commercial walls—including board-and-batten.",
     cardKind: "siding",
     headline: "Metal Siding Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "METAL SIDING INSTALLATION & REPLACEMENT.",
     kicker: "METAL SIDING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `Professional metal siding installation for homes, barns, and commercial buildings across ${LEAD_SERVICE_AREA}. HBG sources the materials and installs the finished wall.`,
+    heroCopy: "We install metal siding on homes, barns, and commercial buildings.",
     heroKind: "siding",
     heroContain: true,
     metaTitle: "Metal Siding Installation in Western PA & NE Ohio",
@@ -249,46 +222,26 @@ export const leadServices: LeadService[] = [
       },
     ],
     related: [
-      { label: "Barn Siding", href: "/barn-siding" },
-      { label: "Metal Roofing", href: "/metal-roofing" },
-      { label: "Pole Buildings", href: "/pole-buildings" },
-      { label: "Commercial", href: "/commercial" },
+      { label: "Barn siding", href: "/barn-siding" },
+      { label: "Metal roofing", href: "/metal-roofing" },
+      { label: "Pole buildings", href: "/pole-buildings" },
+      { label: "Commercial exteriors", href: "/commercial" },
     ],
     faqs: [
-      {
-        question: "Do you install metal siding, or sell panels only?",
-        answer:
-          "HBG Construction specializes in professional metal siding installation, providing a complete solution from material sourcing through installation. We do not sell metal siding as a materials-only order.",
-      },
-      {
-        question: "What metal siding styles do you install?",
-        answer:
-          "Board-and-batten for homes and barns, and metal wall panels for larger commercial and agricultural walls. The profile is chosen for the building and written into the estimate.",
-      },
-      {
-        question: "Is barn siding the same as a new pole building?",
-        answer:
-          "No. Barn siding replacement updates the exterior on an existing barn. A new pole building is a new structure—see our Pole Buildings page.",
-      },
       {
         question: "Where do you install metal siding?",
         answer: `Across ${LEAD_SERVICE_AREA}, including the Pittsburgh area, Cranberry Township, and Butler, Mercer, and Erie counties.`,
       },
-      {
-        question: "How do I request a metal siding estimate?",
-        answer:
-          "Request a free estimate and tell us the building type, ZIP code, and whether this is replacement or new construction. Photos help.",
-      },
     ],
     serviceAreaCopy: `Metal siding installation across ${LEAD_SERVICE_AREA}, including Pittsburgh, Cranberry Township, Butler County, Mercer County, and Erie County.`,
-    projectTypeLabel: "Metal Siding",
+    projectTypeLabel: "Metal siding",
     asksScope: true,
     asksBuildingStatus: true,
   },
   {
     slug: "barn-siding",
     path: "/barn-siding",
-    navLabel: "Barn Siding",
+    navLabel: "Barn siding",
     showOnHome: false,
     cardTitle: "BARN SIDING",
     cardCopy: "Replace and upgrade siding on existing barns—distinct from new pole building construction.",
@@ -296,7 +249,7 @@ export const leadServices: LeadService[] = [
     headline: "Barn Siding Replacement in Western Pennsylvania and Northeast Ohio",
     heroTitle: "BARN SIDING REPLACEMENT & UPGRADES.",
     kicker: "EXISTING BARNS · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `HBG replaces and upgrades siding on existing barns across ${LEAD_SERVICE_AREA}. We install the new exterior on the building you already have—this is not a new pole building, and it is not a materials-only order.`,
+    heroCopy: "Barn siding is work on an existing barn.",
     heroKind: "siding",
     heroContain: true,
     metaTitle: "Barn Siding Replacement in Western PA & NE Ohio",
@@ -341,38 +294,22 @@ export const leadServices: LeadService[] = [
       { label: "Metal Roofing", href: "/metal-roofing" },
       { label: "Barn Project", href: "/projects/black-board-and-batten-barn" },
     ],
-    faqs: [
-      {
-        question: "Is this for an existing barn or a new building?",
-        answer:
-          "Barn siding is for an existing barn. New pole buildings—including kits and construction—are listed under Pole Buildings.",
-      },
-      {
-        question: "Do you only do metal siding on barns?",
-        answer:
-          "Our documented barn project used black board-and-batten metal siding. Ask about the look and scope that fit your barn.",
-      },
-      {
-        question: "How do I request a barn siding estimate?",
-        answer:
-          "Request a free estimate. The form selects barn siding for you, and you can change it. Include the ZIP code and a short description. Photos help.",
-      },
-    ],
-    projectTypeLabel: "Barn Siding",
+    faqs: [],
+    projectTypeLabel: "Barn siding",
     asksScope: true,
     asksBuildingStatus: false,
   },
   {
     slug: "pole-buildings",
     path: "/pole-buildings",
-    navLabel: "Pole Buildings",
+    navLabel: "Pole buildings",
     cardTitle: "POLE BUILDINGS",
     cardCopy: "New pole buildings, planned and built for barns, shops, and storage.",
     cardKind: "pole",
     headline: "Pole Building Construction in Western Pennsylvania and Northeast Ohio",
     heroTitle: "POLE BUILDING CONSTRUCTION.",
     kicker: "POLE BUILDINGS · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `HBG Construction builds new pole buildings across ${LEAD_SERVICE_AREA}. When the project uses a complete kit, that kit is part of the building we construct—not a package left for someone else.`,
+    heroCopy: "Pole buildings are new construction for barns, shops, and storage.",
     heroKind: "pole",
     heroContain: true,
     metaTitle: "Pole Building Construction in Western PA & NE Ohio",
@@ -409,24 +346,8 @@ export const leadServices: LeadService[] = [
       { label: "Metal Roofing", href: "/metal-roofing" },
       { label: "Metal Siding", href: "/metal-siding" },
     ],
-    faqs: [
-      {
-        question: "Do you build the pole building, or only sell the kit?",
-        answer:
-          "We build it. A complete building kit can be part of that construction. The written estimate lists what is included. We do not sell kits for you to build yourself.",
-      },
-      {
-        question: "Are all options included in every pole building?",
-        answer:
-          "No. Optional items are included only when they are written into your estimate. Ask about doors, height, finish, and other choices for your site.",
-      },
-      {
-        question: "Is barn siding the same service?",
-        answer:
-          "No. Pole buildings are new construction. Replacing siding on an existing barn is covered on our Barn Siding page.",
-      },
-    ],
-    projectTypeLabel: "Pole Building",
+    faqs: [],
+    projectTypeLabel: "Pole building",
     asksScope: false,
     asksBuildingStatus: false,
   },
@@ -440,7 +361,7 @@ export const leadServices: LeadService[] = [
     headline: "Detached Garage Construction in Western Pennsylvania and Northeast Ohio",
     heroTitle: "DETACHED GARAGE CONSTRUCTION.",
     kicker: "GARAGES · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `HBG builds detached garages for vehicles, storage, and shop space across ${LEAD_SERVICE_AREA}. The garage is constructed for your lot—not sold as a kit to assemble yourself.`,
+    heroCopy: "Detached garages.",
     heroKind: "installation",
     metaTitle: "Detached Garage Construction in Western PA & NE Ohio",
     metaDescription: `Detached garage construction in ${LEAD_SERVICE_AREA}. Sized for parking, storage, and shop use. Request a free estimate from HBG Construction.`,
@@ -462,18 +383,7 @@ export const leadServices: LeadService[] = [
         copy: "When the garage doubles as storage or shop space, layout and durability come first.",
       },
     ],
-    photos: [
-      {
-        src: "/images/04_installation_wide_panels.jpeg",
-        alt: "Metal siding panels staged during an HBG exterior installation",
-        caption: "HBG metal exterior installation. Not a standalone garage project photo.",
-      },
-      {
-        src: "/images/01_finished_exterior_hero.jpeg",
-        alt: "Completed long elevation with black metal siding by HBG Construction",
-        caption: "Completed HBG metal exterior, showing the finish used when a garage includes metal.",
-      },
-    ],
+    photos: [],
     related: [
       { label: "Pole Buildings", href: "/pole-buildings" },
       { label: "Metal Roofing", href: "/metal-roofing" },
@@ -481,16 +391,6 @@ export const leadServices: LeadService[] = [
       { label: "Additions", href: "/additions" },
     ],
     faqs: [
-      {
-        question: "Do you build detached garages?",
-        answer:
-          "Yes. Detached garage construction is a main service. Tell us size, door needs, and whether you want metal roofing or siding.",
-      },
-      {
-        question: "How is a garage different from a pole building?",
-        answer:
-          "Garages are sized for parking and related storage or shop use. Larger post-frame barns, shops, and kits are listed under Pole Buildings.",
-      },
       {
         question: "Where do you build garages?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
@@ -503,7 +403,7 @@ export const leadServices: LeadService[] = [
   {
     slug: "shingle-roofing",
     path: "/shingle-roofing",
-    navLabel: "Shingle Roofing",
+    navLabel: "Shingle roofing",
     showOnHome: false,
     cardTitle: "SHINGLE ROOFING",
     cardCopy: "Asphalt shingle roofing for homes—install and replacement scoped in writing.",
@@ -511,7 +411,7 @@ export const leadServices: LeadService[] = [
     headline: "Asphalt Shingle Roofing in Western Pennsylvania and Northeast Ohio",
     heroTitle: "ASPHALT SHINGLE ROOFING.",
     kicker: "SHINGLE ROOFING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `HBG installs and replaces asphalt shingle roofs on homes across ${LEAD_SERVICE_AREA}. The roof is estimated and installed as one project.`,
+    heroCopy: "We install and replace asphalt shingle roofs on homes across Western Pennsylvania and Northeast Ohio.",
     heroKind: "shingle",
     metaTitle: "Asphalt Shingle Roofing in Western PA & NE Ohio",
     metaDescription: `Asphalt shingle roof installation and replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -534,8 +434,8 @@ export const leadServices: LeadService[] = [
     ],
     photos: [
       {
-        src: "/images/representative/shingle-roofing.jpg",
-        alt: "Representative asphalt shingle roof on a suburban home",
+        src: "/images/representative/asphalt-shingle-roof.jpg",
+        alt: "Asphalt shingle roof on a house, with hips, valleys, and a brick chimney",
         representative: true,
         caption: REPRESENTATIVE_IMAGE_CAPTION,
         position: "center 40%",
@@ -547,30 +447,15 @@ export const leadServices: LeadService[] = [
       { label: "Vinyl Siding", href: "/vinyl-siding" },
       { label: "Garages", href: "/garages" },
     ],
-    faqs: [
-      {
-        question: "Do you install asphalt shingle roofs?",
-        answer:
-          "Yes. HBG Construction installs and replaces asphalt shingle roofing for homes. Share photos and your ZIP code when you request a free estimate.",
-      },
-      {
-        question: "Do you also install metal roofing?",
-        answer:
-          "Yes. Metal roofing is a primary service—see our Metal Roofing page if that is a better fit for the building.",
-      },
-      {
-        question: "Where do you install shingle roofs?",
-        answer: `We serve ${LEAD_SERVICE_AREA}.`,
-      },
-    ],
-    projectTypeLabel: "Shingle Roofing",
+    faqs: [],
+    projectTypeLabel: "Shingle roofing",
     asksScope: true,
     asksBuildingStatus: true,
   },
   {
     slug: "vinyl-siding",
     path: "/vinyl-siding",
-    navLabel: "Vinyl Siding",
+    navLabel: "Vinyl siding",
     showOnHome: false,
     cardTitle: "VINYL SIDING",
     cardCopy: "Vinyl siding installation and replacement for homes.",
@@ -578,7 +463,7 @@ export const leadServices: LeadService[] = [
     headline: "Vinyl Siding Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "VINYL SIDING INSTALLATION & REPLACEMENT.",
     kicker: "VINYL SIDING · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `HBG installs and replaces vinyl siding on homes across ${LEAD_SERVICE_AREA}. Panels, corners, and openings are one installation.`,
+    heroCopy: "We install and replace vinyl siding on homes.",
     heroKind: "vinyl",
     metaTitle: "Vinyl Siding Installation in Western PA & NE Ohio",
     metaDescription: `Vinyl siding installation and replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -616,27 +501,18 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you install vinyl siding?",
-        answer: "Yes. We install and replace vinyl siding for residential exteriors.",
-      },
-      {
-        question: "How is this different from metal siding?",
-        answer:
-          "Vinyl is a residential cladding option. Metal siding—including board-and-batten—is covered on our Metal Siding page.",
-      },
-      {
         question: "Where do you install vinyl siding?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
       },
     ],
-    projectTypeLabel: "Vinyl Siding",
+    projectTypeLabel: "Vinyl siding",
     asksScope: true,
     asksBuildingStatus: true,
   },
   {
     slug: "fiber-cement-siding",
     path: "/fiber-cement-siding",
-    navLabel: "Fiber-Cement Siding",
+    navLabel: "Fiber-cement siding",
     showOnHome: false,
     cardTitle: "FIBER-CEMENT SIDING",
     cardCopy: "Fiber-cement siding for a durable, painted exterior look.",
@@ -644,7 +520,7 @@ export const leadServices: LeadService[] = [
     headline: "Fiber-Cement Siding Installation in Western Pennsylvania and Northeast Ohio",
     heroTitle: "FIBER-CEMENT SIDING INSTALLATION.",
     kicker: "FIBER-CEMENT · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `HBG installs fiber-cement siding on homes across ${LEAD_SERVICE_AREA}. Boards, trim, and openings are scoped and installed together.`,
+    heroCopy: "We install lap and panel fiber-cement siding on homes.",
     heroKind: "fiber",
     metaTitle: "Fiber-Cement Siding in Western PA & NE Ohio",
     metaDescription: `Fiber-cement siding installation for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -682,27 +558,18 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you install fiber-cement siding?",
-        answer: "Yes. Fiber-cement siding installation is available for residential exteriors.",
-      },
-      {
-        question: "Is this the same as vinyl or metal siding?",
-        answer:
-          "No. Fiber-cement is its own product line. See Vinyl Siding or Metal Siding if those better match your project.",
-      },
-      {
         question: "Where do you install fiber-cement siding?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
       },
     ],
-    projectTypeLabel: "Fiber-Cement Siding",
+    projectTypeLabel: "Fiber-cement siding",
     asksScope: true,
     asksBuildingStatus: true,
   },
   {
     slug: "window-replacement",
     path: "/window-replacement",
-    navLabel: "Window Replacement",
+    navLabel: "Window replacement",
     showOnHome: false,
     cardTitle: "WINDOW REPLACEMENT",
     cardCopy: "Exterior window replacement for better comfort and curb appeal.",
@@ -710,7 +577,7 @@ export const leadServices: LeadService[] = [
     headline: "Window Replacement in Western Pennsylvania and Northeast Ohio",
     heroTitle: "WINDOW REPLACEMENT.",
     kicker: "WINDOWS · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `HBG replaces exterior windows on homes across ${LEAD_SERVICE_AREA}. Each opening is measured and installed, including the exterior finish in the estimate.`,
+    heroCopy: "We replace exterior windows.",
     heroKind: "windows",
     metaTitle: "Window Replacement in Western PA & NE Ohio",
     metaDescription: `Exterior window replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -747,26 +614,22 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you replace windows?",
-        answer: "Yes. Exterior window replacement is available for homes. Share counts and photos when you request a free estimate.",
-      },
-      {
-        question: "Can windows and doors be estimated together?",
-        answer: "Yes. Tell us both scopes on the estimate form so we can plan one visit when it makes sense.",
+        question: "Can you replace windows and doors on the same job?",
+        answer: "Yes.",
       },
       {
         question: "Where do you replace windows?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
       },
     ],
-    projectTypeLabel: "Window Replacement",
+    projectTypeLabel: "Window replacement",
     asksScope: false,
     asksBuildingStatus: true,
   },
   {
     slug: "door-replacement",
     path: "/door-replacement",
-    navLabel: "Door Replacement",
+    navLabel: "Exterior doors",
     showOnHome: false,
     cardTitle: "EXTERIOR DOORS",
     cardCopy: "Exterior entry door replacement with clean install and finish details.",
@@ -774,7 +637,7 @@ export const leadServices: LeadService[] = [
     headline: "Exterior Door Replacement in Western Pennsylvania and Northeast Ohio",
     heroTitle: "EXTERIOR DOOR REPLACEMENT.",
     kicker: "EXTERIOR DOORS · WESTERN PENNSYLVANIA & NORTHEAST OHIO",
-    heroCopy: `HBG replaces exterior entry doors on homes across ${LEAD_SERVICE_AREA}. The door is measured, installed, and finished against the trim.`,
+    heroCopy: "We replace exterior entry doors.",
     heroKind: "doors",
     metaTitle: "Exterior Door Replacement in Western PA & NE Ohio",
     metaDescription: `Exterior entry door replacement for homes in ${LEAD_SERVICE_AREA}. Request a free estimate from HBG Construction.`,
@@ -811,15 +674,11 @@ export const leadServices: LeadService[] = [
     ],
     faqs: [
       {
-        question: "Do you replace exterior doors?",
-        answer: "Yes. Exterior entry door replacement is available. Include photos of the existing opening with your estimate request.",
-      },
-      {
         question: "Where do you replace exterior doors?",
         answer: `We serve ${LEAD_SERVICE_AREA}.`,
       },
     ],
-    projectTypeLabel: "Exterior Door Replacement",
+    projectTypeLabel: "Exterior door replacement",
     asksScope: false,
     asksBuildingStatus: true,
   },

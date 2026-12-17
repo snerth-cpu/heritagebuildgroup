@@ -1,6 +1,7 @@
-import { AssetPanel, ProjectCTA } from "@/components/ui";
-import { Mark } from "@/components/brand-logo";
-import { pageMetadata } from "@/lib/seo";
+import Image from "next/image";
+import { Button } from "@/components/ui";
+import { PhoneLink } from "@/components/phone-link";
+import { BUSINESS_HIC, ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "About HBG Construction | Western Pennsylvania & Northeast Ohio",
@@ -12,32 +13,28 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <>
-      <section className="about-hero wrap">
-        <div>
-          <Mark size="section" className="brand--ink" />
-          <p className="eyebrow">ABOUT HBG CONSTRUCTION</p>
-          <h1>LOCAL BUILDERS FOR EXTERIORS AND CUSTOM BUILDINGS.</h1>
-        </div>
+      <section className="plain-page wrap">
+        <h1>About</h1>
+      </section>
+      <div className="plain-photo wrap">
+        <Image
+          src="/images/05_installation_close.jpeg"
+          alt="HBG crew working on a metal exterior"
+          width={1600}
+          height={1067}
+          sizes="(max-width: 800px) 100vw, 1240px"
+        />
+      </div>
+      <section className="plain-page wrap about-follow">
+        <p>You’ll have one person to call from the estimate through the job.</p>
         <p>
-          Serving Western Pennsylvania and Northeast Ohio. HBG Construction works with homeowners and commercial property teams on metal roofing, metal siding, pole buildings, garages, additions, and commercial exterior work—with clear estimates and one point of contact through the job.
+          <PhoneLink />
         </p>
+        <p>PA registered and fully insured. {BUSINESS_HIC}.</p>
+        <div className="button-row">
+          <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
+        </div>
       </section>
-      <AssetPanel kind="teamwork" className="about-visual" />
-      <section className="trust wrap">
-        <p className="eyebrow">WHAT TO EXPECT</p>
-        {[
-          ["WRITTEN ESTIMATES", "Scope and pricing in writing before work starts—no vague verbal quotes."],
-          ["LICENSED & INSURED", "PA registered and fully insured, with one crew standard from start to finish."],
-          ["ONE POINT OF CONTACT", "The same person stays with your project from the first call through completion."],
-        ].map(([t, c], i) => (
-          <article key={t}>
-            <span>0{i + 1}</span>
-            <h2>{t}</h2>
-            <p>{c}</p>
-          </article>
-        ))}
-      </section>
-      <ProjectCTA />
     </>
   );
 }

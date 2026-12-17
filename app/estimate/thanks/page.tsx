@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Mark } from "@/components/brand-logo";
 import { PhoneLink } from "@/components/phone-link";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,8 +23,6 @@ export default async function EstimateThanksPage({ searchParams }: PageProps) {
   return (
     <section className="estimate">
       <div className="wrap estimate-thanks">
-        <Mark size="section" className="brand--ink" />
-        <p className="eyebrow">REQUEST RECEIVED</p>
         <h1>Thanks — we got your estimate request.</h1>
         <p>
           A confirmation is on the way to the email you entered. We will also follow up by phone.

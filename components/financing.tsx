@@ -4,15 +4,15 @@ import Link from "next/link";
 import {
   ACORN_BANNER,
   FINANCING_APPLY_LABEL,
+  FINANCING_CREDIT_EXPLANATION,
   FINANCING_CTA_LABEL,
   FINANCING_DISCLOSURE,
-  FINANCING_HIGHLIGHTS,
   FINANCING_HREF,
-  FINANCING_PROCESS,
   acornApplicationUrl,
   isAcornApplicationLive,
 } from "@/lib/financing";
 import { trackFinancingClick } from "@/lib/analytics";
+import { PhoneLink } from "@/components/phone-link";
 import { ESTIMATE_HREF } from "@/lib/seo";
 import { Button } from "@/components/ui";
 
@@ -171,7 +171,7 @@ export function FinancingHomeSection() {
           <div className="button-row financing-home__actions">
             <FinancingCta location="homepage_section" />
             <Link className="text-button text-button--ink" href={ESTIMATE_HREF}>
-              REQUEST A FREE ESTIMATE <span>↗</span>
+              Get a free estimate <span>↗</span>
             </Link>
           </div>
         </div>
@@ -230,26 +230,24 @@ export function FinancingPageContent() {
   return (
     <>
       <section className="simple-hero wrap financing-hero">
-        <p className="eyebrow">HOME IMPROVEMENT FINANCING</p>
-        <h1>FLEXIBLE FINANCING FOR YOUR NEXT PROJECT.</h1>
+        <h1>Home improvement financing</h1>
         <p>
-          HBG Construction partners with Acorn Finance so homeowners can explore financing options
-          for roofing, siding, windows, doors, decks, garages, and other home improvement work—
-          with flexible amounts up to $100,000 for qualified applicants.
+          Planning a roof, siding, or another exterior project? If you’d rather pay over time, you can check financing offers through Acorn Finance.
         </p>
-        <div className="button-row">
+        <div className="button-row financing-hero__actions">
           {isAcornApplicationLive ? (
-            <FinancingCta location="financing_page_apply" apply />
+            <FinancingCta location="financing_page_apply" apply>
+              Check offers through Acorn Finance
+            </FinancingCta>
           ) : (
-            <Button href={ESTIMATE_HREF}>REQUEST A FREE ESTIMATE</Button>
+            <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
           )}
           {isAcornApplicationLive ? (
             <Link className="text-button text-button--ink" href={ESTIMATE_HREF}>
-              REQUEST A FREE ESTIMATE <span>↗</span>
+              Get a free estimate
             </Link>
           ) : null}
         </div>
-        <AcornFinanceBanner location="financing_page_banner" className="acorn-banner--page" />
         {!isAcornApplicationLive ? (
           <p className="financing-pending" role="status">
             Online applications open once our personalized Acorn Finance link is confirmed. In the
@@ -258,84 +256,17 @@ export function FinancingPageContent() {
         ) : null}
       </section>
 
-      <section className="financing-benefits wrap" aria-labelledby="financing-benefits-heading">
-        <div className="section-head">
-          <p className="eyebrow">WHY FINANCE WITH HBG</p>
-          <h2 id="financing-benefits-heading">BUILT FOR HOMEOWNERS READY TO START.</h2>
-        </div>
-        <div className="financing-benefits__grid">
-          {FINANCING_HIGHLIGHTS.map((item) => (
-            <article key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="process wrap" aria-labelledby="financing-process-heading">
-        <div className="section-head">
-          <p className="eyebrow">HOW IT WORKS</p>
-          <h2 id="financing-process-heading">A SIMPLE APPLICATION PROCESS.</h2>
-        </div>
-        <div className="process__grid process__grid--three">
-          {FINANCING_PROCESS.map(([n, t, c]) => (
-            <article key={n}>
-              <span>{n}</span>
-              <h3>{t}</h3>
-              <p>{c}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="financing-projects wrap" aria-labelledby="financing-projects-heading">
-        <div className="home-heading home-heading--split">
-          <div>
-            <p className="eyebrow">PROJECT TYPES</p>
-            <h2 id="financing-projects-heading">FINANCING FOR THE WORK YOU NEED.</h2>
-          </div>
-          <p>
-            Use financing toward a wide range of exterior and construction projects—paired with a
-            clear written estimate from HBG.
-          </p>
-        </div>
-        <ul className="financing-projects__list">
-          {[
-            "Roofing",
-            "Siding",
-            "Windows & doors",
-            "Garages",
-            "Pole buildings",
-            "Decks & outdoor living",
-            "Additions",
-            "Commercial exteriors",
-          ].map((label) => (
-            <li key={label}>{label}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="cta-band financing-cta-band">
-        <div className="wrap">
-          <div>
-            <p className="eyebrow">NEXT STEP</p>
-            <h2>READY TO EXPLORE FINANCING?</h2>
-            <p className="cta-band__copy">
-              {isAcornApplicationLive
-                ? "Check prequalified offers or request a free estimate—we'll help you plan the project and the payment path that fits."
-                : "Request a free estimate and we'll help you plan the project and walk through financing options."}
-            </p>
-          </div>
-          <div className="button-row cta-band__actions">
-            {isAcornApplicationLive ? (
-              <FinancingCta location="financing_page_apply" apply light />
-            ) : null}
-            <Button href={ESTIMATE_HREF} light>
-              REQUEST A FREE ESTIMATE
-            </Button>
-          </div>
-        </div>
+      <section className="financing-how wrap" aria-labelledby="financing-how-heading">
+        <h2 id="financing-how-heading">How it works</h2>
+        <ol>
+          <li>Get a written estimate from HBG.</li>
+          <li>Check prequalified offers through Acorn.</li>
+          <li>Review any offer with the lender.</li>
+        </ol>
+        <p className="financing-credit">{FINANCING_CREDIT_EXPLANATION}</p>
+        <p className="financing-phone">
+          <PhoneLink />
+        </p>
       </section>
 
       <section className="financing-disclosure wrap" aria-label="Financing disclosures">

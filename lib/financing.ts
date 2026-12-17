@@ -52,6 +52,10 @@ export const FINANCING_META_TITLE = "Home Improvement Financing | Flexible Optio
 export const FINANCING_META_DESCRIPTION =
   "Flexible home improvement financing for HBG Construction projects across Western Pennsylvania and Northeast Ohio. Check prequalified offers with no impact to your credit score to get started.";
 
+/** Approved credit-check wording from Acorn Finance contractor materials. */
+export const FINANCING_CREDIT_EXPLANATION =
+  "Prequalification uses a soft credit check and will not impact your credit score. A hard inquiry may occur only if you choose an offer and proceed with a lender.";
+
 /** Approved marketing claims aligned with Acorn Finance contractor materials. */
 export const FINANCING_HIGHLIGHTS = [
   {
@@ -64,7 +68,7 @@ export const FINANCING_HIGHLIGHTS = [
   },
   {
     title: "No impact to check prequalified offers",
-    copy: "Prequalification uses a soft credit check and will not impact your credit score. A hard inquiry may occur only if you choose an offer and proceed with a lender.",
+    copy: FINANCING_CREDIT_EXPLANATION,
   },
   {
     title: "Built for home improvement projects",

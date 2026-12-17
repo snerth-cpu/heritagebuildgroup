@@ -10,7 +10,6 @@ import {
   BUSINESS_HIC,
   CONTACT_HREF,
   LEGAL_NAME,
-  SERVICE_AREA_REGION,
   SERVICE_AREA_STATEMENT,
 } from "@/lib/seo";
 import { FINANCING_HREF } from "@/lib/financing";
@@ -185,7 +184,7 @@ export function Header() {
             href={estimateHref}
             onClick={() => setOpen(false)}
           >
-            Request a Quote
+            Get a free estimate
           </Link>
         </nav>
       </div>
@@ -212,61 +211,57 @@ export function MobileContactCta() {
   return (
     <div className="mobile-contact-cta" role="group" aria-label="Contact options">
       <PhoneLink prefix="Call " />
-      <Link href={estimateHref}>Request a Quote</Link>
+      <Link href={estimateHref}>Get a free estimate</Link>
     </div>
   );
 }
 
 export function Footer() {
-  const pathname = usePathname();
   const serviceLinks = uniqueCategoryLinks();
-  const estimateHref = estimateHrefForPath(pathname);
   return (
     <footer className="footer">
       <div className="footer__top wrap">
-        <Mark size="footer" />
-        <div>
-          <p className="eyebrow">EXTERIOR CONSTRUCTION</p>
-          <p>{SERVICE_AREA_STATEMENT}</p>
-          <p className="footer__contact">
+        <div className="footer__identity">
+          <Mark size="footer" />
+          <p className="footer__phone">
             <PhoneLink />
+          </p>
+          <p>
             <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
           </p>
-          <nav className="footer__links" aria-label="Footer service links">
-            {serviceLinks.map((item) => (
-              <Link href={item.href} key={item.href}>
-                {item.label}
-              </Link>
-            ))}
-            <Link href="/barn-siding">Barn Siding</Link>
-            <Link href="/additions">Additions</Link>
-            <Link href="/commercial">Commercial Exteriors</Link>
-            <Link href="/projects">Our Work</Link>
-            <Link
-              href={FINANCING_HREF}
-              onClick={() =>
-                trackFinancingClick({
-                  location: "footer",
-                  destination: "financing_page",
-                  cta_label: "Financing",
-                })
-              }
-            >
-              Financing
-            </Link>
-            <Link href="/about">About</Link>
-            <Link href={CONTACT_HREF}>Contact</Link>
-            <Link href="/service-areas">Service Areas</Link>
-          </nav>
+          <p>{SERVICE_AREA_STATEMENT}</p>
+          <p>
+            <Link href="/service-areas">Service areas</Link>
+          </p>
+          <p className="footer__registration">PA registered and fully insured · {BUSINESS_HIC}</p>
         </div>
-        <Link className="arrow-link" href={estimateHref}>
-          REQUEST A QUOTE <span>↗</span>
-        </Link>
+        <nav className="footer__links" aria-label="Footer">
+          {serviceLinks.map((item) => (
+            <Link href={item.href} key={item.href}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/projects">Our work</Link>
+          <Link
+            href={FINANCING_HREF}
+            onClick={() =>
+              trackFinancingClick({
+                location: "footer",
+                destination: "financing_page",
+                cta_label: "Financing",
+              })
+            }
+          >
+            Financing
+          </Link>
+          <Link href="/about">About</Link>
+          <Link href={CONTACT_HREF}>Contact</Link>
+        </nav>
       </div>
       <div className="footer__bottom wrap">
-        <p>© {new Date().getFullYear()} {LEGAL_NAME}</p>
-        <p>PA Registered & Fully Insured · {BUSINESS_HIC}</p>
-        <p>{SERVICE_AREA_REGION}</p>
+        <p>
+          © {new Date().getFullYear()} {LEGAL_NAME}
+        </p>
       </div>
     </footer>
   );

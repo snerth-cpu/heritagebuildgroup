@@ -87,31 +87,31 @@ export const barnProjectImages = {
     {
       src: `${BARN_ROOT}/03_COMPLETED/completed-black-barn-front-ramp.jpg`,
       alt: "Barn front with black metal siding and standing-seam roof after renovation",
-      caption: "Front elevation finished.",
+      caption: "Front elevation.",
       feature: true,
     },
     {
       src: `${BARN_ROOT}/03_COMPLETED/completed-black-barn-corner-hero.jpg`,
       alt: "Completed barn with black board-and-batten metal siding",
-      caption: "Finished corner view.",
+      caption: "Corner.",
       feature: true,
     },
     {
       src: `${BARN_ROOT}/03_COMPLETED/completed-black-barn-gable-field.jpg`,
       alt: "Completed barn gable with charcoal vertical metal siding over a concrete block base",
-      caption: "Finished gable from the field.",
+      caption: "Gable from the field.",
       feature: true,
     },
     {
       src: `${BARN_ROOT}/03_COMPLETED/completed-black-barn-long-wall.jpg`,
       alt: "Completed barn long wall with black board-and-batten metal siding and paired upper windows",
-      caption: "Finished long wall.",
+      caption: "Long wall.",
       feature: true,
     },
     {
       src: `${BARN_ROOT}/03_COMPLETED/completed-black-barn-gable.jpg`,
       alt: "Completed barn gable with black vertical metal siding",
-      caption: "The finished gable.",
+      caption: "Gable.",
     },
   ] satisfies ProjectImage[],
 };
@@ -165,36 +165,30 @@ export const exteriorProjectGallery = {
     {
       src: "/images/02_before_front.jpeg",
       alt: "Building exterior before metal roofing and siding renovation",
-      caption: "Existing conditions.",
       feature: true,
     },
     {
       src: "/images/03_before_side_roof.jpeg",
       alt: "Side wall and roof during exterior preparation",
-      caption: "Prep along the side wall.",
     },
   ] satisfies ProjectImage[],
   during: [
     {
       src: "/images/04_installation_wide_panels.jpeg",
       alt: "Metal siding panels staged during installation",
-      caption: "Panels staged for install.",
       feature: true,
     },
     {
       src: "/images/05_installation_close.jpeg",
       alt: "Installation crew working on the metal exterior",
-      caption: "Close work on the wall.",
     },
     {
       src: "/images/06_installation_facade.jpeg",
       alt: "Metal siding installation across the building facade",
-      caption: "Facade taking shape.",
     },
     {
       src: "/images/07_near_complete_roof_siding.jpeg",
       alt: "Nearly complete metal roofing and siding",
-      caption: "Nearly wrapped.",
       feature: true,
     },
     {
@@ -207,7 +201,7 @@ export const exteriorProjectGallery = {
     {
       src: "/images/metal-exterior-wide.png",
       alt: "Completed metal roofing and vertical metal siding",
-      caption: "Finished exterior.",
+      caption: "Wide view of the roof and walls.",
       feature: true,
     },
     {
@@ -229,9 +223,9 @@ export const completeExteriorTransformation: ProjectRecord = {
   description:
     "A documented exterior renovation using dark vertical metal siding, coordinated metal roofing, contrasting trim, and custom exterior details.",
   services: [
-    { name: "Metal Roofing", href: "/metal-roofing" },
-    { name: "Metal Siding", href: "/metal-siding" },
-    { name: "Exterior Renovation", href: "/commercial" },
+    { name: "Metal roofing", href: "/metal-roofing" },
+    { name: "Metal siding", href: "/metal-siding" },
+    { name: "Commercial exteriors", href: "/commercial" },
   ],
   images: [
     "metal-exterior-wide.png",
@@ -253,9 +247,8 @@ export const blackBoardAndBattenBarn: ProjectRecord = {
   description:
     "Black board-and-batten metal siding on an existing barn—shown from start through install to finish.",
   services: [
-    { name: "Barn Siding", href: "/barn-siding" },
-    { name: "Metal Siding", href: "/metal-siding" },
-    { name: "Exterior Renovation", href: "/commercial" },
+    { name: "Barn siding", href: "/barn-siding" },
+    { name: "Metal siding", href: "/metal-siding" },
   ],
   images: [
     ...barnProjectImages.after.map((image) => image.src.replace(/^\//, "")),
