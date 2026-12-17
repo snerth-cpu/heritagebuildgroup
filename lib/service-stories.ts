@@ -46,7 +46,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
             "Exposed-fastener metal is the main roof we install. The fasteners stay visible. That's how that system is built. They're color-matched to the roof, so they blend in. It's usually the lower-cost option. When we install it over an existing roof, we put 1×4 furring strips down to level it. If the roof is uneven, we shim more before the new metal goes on. The written estimate explains whether the old roof stays or comes off.",
           ],
           [
-            "On standing seam, the fasteners are hidden under the seams. It can go on a house, a garage, a barn, or a commercial building. It costs more, because the material is higher and the install takes more time. We remove the old roof for standing seam, and we do the same for a new asphalt shingle roof.",
+            "On standing seam, the fasteners are hidden under the seams. It can go on a house, a garage, a barn, or a commercial building. It costs more, because the panels cost more and take longer to install. We remove the old roof for standing seam, and we do the same for a new asphalt shingle roof.",
           ],
           [
             "The wide photo on this page is an exposed-fastener roof we installed on a commercial building. The close-up below is a representative standing seam roof, not one of our jobs.",
