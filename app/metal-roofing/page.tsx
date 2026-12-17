@@ -18,6 +18,8 @@ export default function Page() {
   return (
     <ServiceLeadPage
       service={service}
+      assurance="PA Registered • Fully Insured • Financing Available • Written Estimates"
+      estimateBreaks
       trailing={
         <section className="service-block wrap" aria-labelledby="standing-seam">
           <h2 id="standing-seam" className="plain-title">

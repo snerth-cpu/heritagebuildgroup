@@ -11,6 +11,7 @@ import {
   CONTACT_HREF,
   LEGAL_NAME,
   SERVICE_AREA_STATEMENT,
+  SITE_NAME,
 } from "@/lib/seo";
 import { FINANCING_HREF } from "@/lib/financing";
 import { estimateHrefForPath } from "@/lib/services";
@@ -42,7 +43,10 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const pathname = usePathname();
-  const onLight = lightHeaderPaths.has(pathname) || pathname.startsWith("/service-areas/");
+  const onLight =
+    lightHeaderPaths.has(pathname) ||
+    pathname.startsWith("/service-areas/") ||
+    allServiceHrefs.has(pathname);
   const estimateActive = pathname === "/estimate";
   const estimateHref = estimateHrefForPath(pathname);
   const servicesActive =
@@ -80,6 +84,7 @@ export function Header() {
       <div className="header__inner">
         <Link href="/" className="logo" onClick={() => setOpen(false)}>
           <Mark size="nav" priority />
+          <span className="logo__name">{SITE_NAME}</span>
         </Link>
         <button
           className="menu"

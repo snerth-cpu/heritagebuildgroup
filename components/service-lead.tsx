@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { FinancingCta } from "@/components/financing";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo";
 import { Button } from "@/components/ui";
@@ -31,18 +32,37 @@ function RichParagraph({ runs }: { runs: CopyRun[] }) {
   );
 }
 
-function Article({ sections }: { sections: StorySection[] }) {
+function EstimateCta({ href }: { href: string }) {
+  return (
+    <div className="button-row service-cta">
+      <Button href={href}>Get a free estimate</Button>
+    </div>
+  );
+}
+
+function Article({
+  sections,
+  estimateHref,
+  midCta,
+}: {
+  sections: StorySection[];
+  estimateHref?: string;
+  midCta?: boolean;
+}) {
   return (
     <div className="service-copy wrap">
-      {sections.map((section) => (
-        <section key={section.id} aria-labelledby={section.id}>
-          <h2 id={section.id} className="plain-title">
-            {section.heading}
-          </h2>
-          {section.paragraphs.map((paragraph, index) => (
-            <RichParagraph runs={paragraph} key={index} />
-          ))}
-        </section>
+      {sections.map((section, sectionIndex) => (
+        <Fragment key={section.id}>
+          <section aria-labelledby={section.id}>
+            <h2 id={section.id} className="plain-title">
+              {section.heading}
+            </h2>
+            {section.paragraphs.map((paragraph, index) => (
+              <RichParagraph runs={paragraph} key={index} />
+            ))}
+          </section>
+          {midCta && estimateHref && sectionIndex === 0 ? <EstimateCta href={estimateHref} /> : null}
+        </Fragment>
       ))}
     </div>
   );
@@ -125,6 +145,8 @@ export function ServicePageFrame({
   children,
   trailing,
   article,
+  assurance,
+  estimateBreaks,
 }: {
   jsonLd?: object[];
   breadcrumb: { name: string; path: string };
@@ -141,6 +163,8 @@ export function ServicePageFrame({
   children?: React.ReactNode;
   trailing?: React.ReactNode;
   article?: StorySection[];
+  assurance?: string;
+  estimateBreaks?: boolean;
 }) {
   return (
     <>
@@ -160,6 +184,7 @@ export function ServicePageFrame({
         <div className="button-row">
           <Button href={estimateHref}>Get a free estimate</Button>
         </div>
+        {assurance ? <p className="service-assurance">{assurance}</p> : null}
       </section>
 
       {details.length ? (
@@ -180,7 +205,9 @@ export function ServicePageFrame({
 
       {trailing}
 
-      {article?.length ? <Article sections={article} /> : null}
+      {article?.length ? (
+        <Article sections={article} estimateHref={estimateHref} midCta={estimateBreaks} />
+      ) : null}
 
       <nav className="service-links wrap" aria-label="Related links">
         <Link href="/service-areas">Service areas</Link>
@@ -191,6 +218,12 @@ export function ServicePageFrame({
         ) : null}
         {projectHref ? <Link href={projectHref}>{projectLabel || "See the project"}</Link> : null}
       </nav>
+
+      {estimateBreaks ? (
+        <div className="wrap service-cta service-cta--final">
+          <EstimateCta href={estimateHref} />
+        </div>
+      ) : null}
 
       {faqs.length ? (
         <section className="faq wrap" aria-labelledby="service-faq">
@@ -216,11 +249,15 @@ export function ServiceLeadPage({
   children,
   title,
   trailing,
+  assurance,
+  estimateBreaks,
 }: {
   service: LeadService;
   children?: React.ReactNode;
   title?: string;
   trailing?: React.ReactNode;
+  assurance?: string;
+  estimateBreaks?: boolean;
 }) {
   const sections = serviceSections[service.slug];
   const quoteHref = estimateHrefForService(service.slug);
@@ -250,6 +287,8 @@ export function ServiceLeadPage({
       faqHeading={story?.faqHeading}
       trailing={trailing}
       article={story?.sections}
+      assurance={assurance}
+      estimateBreaks={estimateBreaks}
     >
       {children}
     </ServicePageFrame>
