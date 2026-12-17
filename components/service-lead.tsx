@@ -143,6 +143,7 @@ export function ServicePageFrame({
   faqs,
   faqHeading,
   children,
+  beforePhoto,
   trailing,
   article,
   assurance,
@@ -161,6 +162,7 @@ export function ServicePageFrame({
   faqs: ServiceFaq[];
   faqHeading?: string;
   children?: React.ReactNode;
+  beforePhoto?: React.ReactNode;
   trailing?: React.ReactNode;
   article?: StorySection[];
   assurance?: string;
@@ -195,6 +197,8 @@ export function ServicePageFrame({
           <DetailList points={details} />
         </section>
       ) : null}
+
+      {beforePhoto}
 
       {children ? <div className="service-photo wrap">{children}</div> : null}
       {!children && photo ? (

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ServicePageFrame } from "@/components/service-lead";
 import { estimateHrefForService, faqSchema } from "@/lib/services";
 import { serviceStory } from "@/lib/service-stories";
@@ -43,6 +44,15 @@ export default function Page() {
       estimateHref={estimateHrefForService("commercial")}
       showFinancing={false}
       details={[]}
+      beforePhoto={
+        <section className="service-copy wrap">
+          <h2 className="plain-title">Commercial siding replacement</h2>
+          <p>We replace siding on shops, warehouses, and other commercial buildings.</p>
+          <p>
+            <Link href="/projects/complete-metal-exterior-transformation">See the before and after</Link>
+          </p>
+        </section>
+      }
       photo={{
         src: "/images/metal-exterior-wide.png",
         alt: "Completed HBG commercial building with black vertical metal siding and metal roofing",

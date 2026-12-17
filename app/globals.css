@@ -583,6 +583,7 @@
 .home-close__actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
 .plain-page{padding:148px 0 12px}
 .plain-page p{max-width:40rem;font-size:18px;line-height:1.55}
+.plain-page p a{border-bottom:1px solid currentColor}
 .plain-photo{padding-bottom:72px}
 .plain-photo img{display:block;width:100%;height:auto}
 .contact-list{list-style:none;margin:28px 0 0;padding:0;max-width:420px}
