@@ -47,7 +47,10 @@ export default function Page() {
       beforePhoto={
         <section className="service-copy wrap">
           <h2 className="plain-title">Commercial siding replacement</h2>
-          <p>We replace siding on shops, warehouses, and other commercial buildings.</p>
+          <p>
+            We replace siding on shops, warehouses, and other commercial buildings. We also install metal
+            siding on existing block buildings.
+          </p>
           <p>
             <Link href="/projects/complete-metal-exterior-transformation">See the before and after</Link>
           </p>
