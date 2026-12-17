@@ -74,6 +74,7 @@ export function ServicePageFrame({
   showFinancing = true,
   faqs,
   children,
+  trailing,
 }: {
   jsonLd?: object[];
   breadcrumb: { name: string; path: string };
@@ -87,6 +88,7 @@ export function ServicePageFrame({
   showFinancing?: boolean;
   faqs: ServiceFaq[];
   children?: React.ReactNode;
+  trailing?: React.ReactNode;
 }) {
   return (
     <>
@@ -124,6 +126,8 @@ export function ServicePageFrame({
         </section>
       ) : null}
 
+      {trailing}
+
       <nav className="service-links wrap" aria-label="Related links">
         <Link href="/service-areas">Service areas</Link>
         {showFinancing ? (
@@ -157,10 +161,12 @@ export function ServiceLeadPage({
   service,
   children,
   title,
+  trailing,
 }: {
   service: LeadService;
   children?: React.ReactNode;
   title?: string;
+  trailing?: React.ReactNode;
 }) {
   const sections = serviceSections[service.slug];
   const quoteHref = estimateHrefForService(service.slug);
@@ -181,6 +187,7 @@ export function ServiceLeadPage({
       projectLabel={sections.projectLabel}
       showFinancing={sections.showFinancing !== false}
       faqs={service.faqs}
+      trailing={trailing}
     >
       {children}
     </ServicePageFrame>

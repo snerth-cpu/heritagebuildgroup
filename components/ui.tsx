@@ -25,8 +25,8 @@ const projectImages: Record<string, { src: string; alt: string; position?: strin
   teamwork: { src: "/images/05_installation_close.jpeg", alt: "Installation crew working on the metal exterior" },
   // Representative-only kinds for expanded services (never mixed into Projects / REAL WORK).
   shingle: {
-    src: "/images/representative/shingle-roofing.jpg",
-    alt: "Representative asphalt shingle roof on a suburban home",
+    src: "/images/representative/asphalt-shingle-roof.jpg",
+    alt: "Asphalt shingle roof on a house, with hips, valleys, and a brick chimney",
     position: "center 40%",
   },
   vinyl: {

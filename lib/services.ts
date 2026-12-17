@@ -434,8 +434,8 @@ export const leadServices: LeadService[] = [
     ],
     photos: [
       {
-        src: "/images/representative/shingle-roofing.jpg",
-        alt: "Representative asphalt shingle roof on a suburban home",
+        src: "/images/representative/asphalt-shingle-roof.jpg",
+        alt: "Asphalt shingle roof on a house, with hips, valleys, and a brick chimney",
         representative: true,
         caption: REPRESENTATIVE_IMAGE_CAPTION,
         position: "center 40%",
