@@ -629,6 +629,12 @@
 .footer__bottom{margin-top:40px;font-size:14px;letter-spacing:0;text-transform:none;color:#cfcbc3}
 .home-extra{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:4px}
 .home-extra a{display:inline-block;padding:14px 0;border-bottom:1px solid currentColor}
+.service-copy{padding:8px 0 8px}
+.service-copy h2{margin-top:32px}
+.service-copy h2:first-child{margin-top:8px}
+.service-copy p{max-width:40rem;font-size:18px;line-height:1.55;margin:0 0 16px}
+.service-copy a{border-bottom:1px solid currentColor}
+.nav__mega-all{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:15px}
 .service-open .button-row{margin-top:4px}
 .service-block{padding:40px 0 8px}
 .service-photo{padding:12px 0 0}
@@ -639,6 +645,10 @@
 .area-directory__list a,.area-services a,.area-nearby a{display:block;padding:12px 0;border-top:1px solid var(--line);font-size:18px}
 .area-directory__ohio{margin-top:36px}
 .area-directory__ohio h2{font-family:var(--sans);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.2;margin:0 0 12px}
+.service-directory{list-style:none;margin:0;padding:0;max-width:40rem}
+.service-directory li{padding:14px 0;border-top:1px solid var(--line)}
+.service-directory a{font-size:18px;border-bottom:1px solid currentColor}
+.service-directory p{margin:6px 0 0;font-size:16px;line-height:1.5}
 .area-nearby{max-width:1240px;margin:0 auto 72px;padding-bottom:12px}
 .about-follow{padding-top:8px}
 .estimate-form--native legend{font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}

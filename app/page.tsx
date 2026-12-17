@@ -110,7 +110,8 @@ export default function Home() {
               </div>
             ))}
         </div>
-        <nav className="home-extra" aria-label="Additions and commercial exteriors">
+        <nav className="home-extra" aria-label="More services">
+          <Link href="/services">All services</Link>
           {serviceCategories
             .find((category) => category.id === "more")
             ?.items.map((item) => (

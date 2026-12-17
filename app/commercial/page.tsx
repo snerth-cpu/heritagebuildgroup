@@ -1,34 +1,25 @@
 import { ServicePageFrame } from "@/components/service-lead";
-import { estimateHrefForService, faqSchema, type ServiceFaq } from "@/lib/services";
+import { estimateHrefForService, faqSchema } from "@/lib/services";
+import { serviceStory } from "@/lib/service-stories";
 import { SITE_URL, absoluteUrl, pageMetadata } from "@/lib/seo";
 
-const TITLE = "Commercial Metal Roofing & Siding in Western PA";
-const DESCRIPTION =
-  "Commercial metal roofing and siding installation across Western Pennsylvania and Northeast Ohio, including Pittsburgh. HBG Construction installs the exterior.";
+const story = serviceStory("commercial")!;
 const PAGE_PATH = "/commercial";
 
 export const metadata = pageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
+  title: story.title,
+  description: story.description,
   path: PAGE_PATH,
 });
-
-const faqs: ServiceFaq[] = [
-  {
-    question: "Where do you do commercial exterior work?",
-    answer:
-      "Across Western Pennsylvania and Northeast Ohio, including Pittsburgh, Cranberry Township, and Butler, Mercer, and Erie counties.",
-  },
-];
 
 const pageUrl = absoluteUrl(PAGE_PATH);
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Commercial Metal Roofing and Siding Installation",
+  name: story.title,
   serviceType: "Commercial metal exterior contracting",
-  description: DESCRIPTION,
+  description: story.description,
   url: pageUrl,
   provider: { "@id": `${SITE_URL}/#business` },
   areaServed: [
@@ -45,22 +36,13 @@ const serviceSchema = {
 export default function Page() {
   return (
     <ServicePageFrame
-      jsonLd={[serviceSchema, faqSchema(faqs)]}
+      jsonLd={[serviceSchema, faqSchema(story.faqs)]}
       breadcrumb={{ name: "Commercial exteriors", path: PAGE_PATH }}
-      title="Commercial exteriors"
-      copy="Metal roofs and metal walls for commercial buildings. HBG can handle the roof and the siding together."
+      title={story.title}
+      copy={story.intro}
       estimateHref={estimateHrefForService("commercial")}
       showFinancing={false}
-      details={[
-        {
-          title: "Buildings",
-          copy: "Offices, retail, churches, auto shops, mixed-use buildings, warehouses, and light-industrial buildings.",
-        },
-        {
-          title: "Drainage and rooftop equipment",
-          copy: "Drainage and the equipment already on the roof.",
-        },
-      ]}
+      details={[]}
       photo={{
         src: "/images/metal-exterior-wide.png",
         alt: "Completed HBG commercial building with black vertical metal siding and metal roofing",
@@ -68,7 +50,8 @@ export default function Page() {
       }}
       projectHref="/projects/complete-metal-exterior-transformation"
       projectLabel="See the metal exterior project"
-      faqs={faqs}
+      article={story.sections}
+      faqs={story.faqs}
     />
   );
 }

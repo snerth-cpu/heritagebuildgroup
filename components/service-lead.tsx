@@ -5,6 +5,7 @@ import { BreadcrumbJsonLd, JsonLd } from "@/components/seo";
 import { Button } from "@/components/ui";
 import { serviceSections, type ServicePoint } from "@/lib/service-sections";
 import { absoluteUrl } from "@/lib/seo";
+import { serviceStory, type CopyRun, type StorySection } from "@/lib/service-stories";
 import {
   estimateHrefForService,
   faqSchema,
@@ -13,6 +14,39 @@ import {
   type ServiceFaq,
   type ServicePhoto,
 } from "@/lib/services";
+
+function RichParagraph({ runs }: { runs: CopyRun[] }) {
+  return (
+    <p>
+      {runs.map((run, index) =>
+        typeof run === "string" ? (
+          <span key={index}>{run}</span>
+        ) : (
+          <Link href={run.href} key={index}>
+            {run.text}
+          </Link>
+        ),
+      )}
+    </p>
+  );
+}
+
+function Article({ sections }: { sections: StorySection[] }) {
+  return (
+    <div className="service-copy wrap">
+      {sections.map((section) => (
+        <section key={section.id} aria-labelledby={section.id}>
+          <h2 id={section.id} className="plain-title">
+            {section.heading}
+          </h2>
+          {section.paragraphs.map((paragraph, index) => (
+            <RichParagraph runs={paragraph} key={index} />
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
 
 function DetailList({ points }: { points: ServicePoint[] }) {
   return (
@@ -75,6 +109,7 @@ export function ServicePageFrame({
   faqs,
   children,
   trailing,
+  article,
 }: {
   jsonLd?: object[];
   breadcrumb: { name: string; path: string };
@@ -89,6 +124,7 @@ export function ServicePageFrame({
   faqs: ServiceFaq[];
   children?: React.ReactNode;
   trailing?: React.ReactNode;
+  article?: StorySection[];
 }) {
   return (
     <>
@@ -127,6 +163,8 @@ export function ServicePageFrame({
       ) : null}
 
       {trailing}
+
+      {article?.length ? <Article sections={article} /> : null}
 
       <nav className="service-links wrap" aria-label="Related links">
         <Link href="/service-areas">Service areas</Link>
@@ -170,24 +208,31 @@ export function ServiceLeadPage({
 }) {
   const sections = serviceSections[service.slug];
   const quoteHref = estimateHrefForService(service.slug);
+  const story = serviceStory(service.slug);
+  const faqs = story?.faqs ?? service.faqs;
 
   return (
     <ServicePageFrame
       jsonLd={[
-        leadServiceSchema(service),
-        ...(service.faqs.length ? [faqSchema(service.faqs)] : []),
+        leadServiceSchema({
+          ...service,
+          headline: story?.title ?? service.headline,
+          metaDescription: story?.description ?? service.metaDescription,
+        }),
+        ...(faqs.length ? [faqSchema(faqs)] : []),
       ]}
       breadcrumb={{ name: service.navLabel, path: service.path }}
-      title={title ?? service.navLabel}
-      copy={service.heroCopy}
+      title={story?.title ?? title ?? service.navLabel}
+      copy={story?.intro ?? service.heroCopy}
       estimateHref={quoteHref}
-      details={sections.details}
+      details={story ? [] : sections.details}
       photo={children ? undefined : service.photos[0]}
       projectHref={sections.projectHref}
       projectLabel={sections.projectLabel}
       showFinancing={sections.showFinancing !== false}
-      faqs={service.faqs}
+      faqs={faqs}
       trailing={trailing}
+      article={story?.sections}
     >
       {children}
     </ServicePageFrame>
