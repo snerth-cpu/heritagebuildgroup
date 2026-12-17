@@ -33,7 +33,7 @@ export default function Page() {
               height={2012}
               sizes="(max-width: 800px) 100vw, 80vw"
             />
-            <figcaption className="asset-panel__caption">Standing seam metal roof on an HBG barn.</figcaption>
+            <figcaption className="asset-panel__caption">Exposed-fastener metal roof on an HBG barn.</figcaption>
           </figure>
         </section>
         <section className="service-block wrap" aria-labelledby="standing-seam">

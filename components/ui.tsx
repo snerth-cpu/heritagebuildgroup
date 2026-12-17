@@ -15,7 +15,7 @@ const projectImages: Record<string, { src: string; alt: string; position?: strin
   detail: { src: "/images/metal-siding-front.png", alt: "Front facade of commercial building with black vertical ribbed metal siding" },
   roof: {
     src: "/images/metal-roofing-barn-install.jpg",
-    alt: "Crew installing standing seam metal roofing on a black board-and-batten barn",
+    alt: "Crew installing an exposed-fastener metal roof on a black board-and-batten barn",
     position: "center 40%",
   },
   roofDetail: { src: "/images/metal-roofing-roof.png", alt: "Angled view of corrugated metal roofing on a commercial building" },

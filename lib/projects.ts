@@ -86,7 +86,7 @@ export const barnProjectImages = {
   after: [
     {
       src: `${BARN_ROOT}/03_COMPLETED/completed-black-barn-front-ramp.jpg`,
-      alt: "Barn front with black metal siding and standing-seam roof after renovation",
+      alt: "Barn front with black metal siding and an exposed-fastener metal roof after renovation",
       caption: "Front elevation.",
       feature: true,
     },
