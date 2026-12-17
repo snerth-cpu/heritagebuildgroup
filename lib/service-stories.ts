@@ -43,10 +43,10 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
         heading: "Exposed-fastener and standing seam",
         paragraphs: [
           [
-            "Exposed-fastener metal is the main roof we install. The fasteners stay visible. That's how that system is built. They're color-matched to the roof, so they blend in. It's the most affordable of the two, and it's the best value for the money. In most cases the old roof stays. We don't lay the metal straight on top of it. 1x4 furring strips go down over the existing roof to level it. If that roof is uneven, it takes more shimming before the new metal goes on.",
+            "Exposed-fastener metal is the main roof we install. The fasteners stay visible. That's how that system is built. They're color-matched to the roof, so they blend in. It's usually the lower-cost option. When we install it over an existing roof, we put 1×4 furring strips down to level it. If the roof is uneven, we shim more before the new metal goes on. The written estimate explains whether the old roof stays or comes off.",
           ],
           [
-            "Standing seam hides the fasteners in the seam. It looks nicer, and it can go on a house, a garage, a barn, or a commercial building. It costs more, because the material is higher and the install takes more time. The old roof has to come off. A new asphalt shingle roof needs the old roof removed too.",
+            "On standing seam, the fasteners are hidden under the seams. It can go on a house, a garage, a barn, or a commercial building. It costs more, because the material is higher and the install takes more time. We remove the old roof for standing seam, and we do the same for a new asphalt shingle roof.",
           ],
           [
             "The wide photo on this page is an exposed-fastener roof we installed on a commercial building. The close-up below is a representative standing seam roof, not one of our jobs.",
@@ -63,7 +63,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
         heading: "What affects the cost of a metal roof?",
         paragraphs: [
           [
-            "The shape of the roof doesn't limit which system you can have. It changes the estimate based on the size and how difficult the roof is. Hips, valleys, dormers, and other cuts add work. Chimneys, vents, and the places where the roof meets a wall are part of what we look at too.",
+            "Hips, valleys, and dormers add labor. Roof pitch can also affect which panels are a good fit. Chimneys, vents, and the places where the roof meets a wall are part of what we look at too.",
           ],
           [
             "A simple gable on a house is a different job from a barn, or from a commercial roof with equipment on it. If the walls need metal as well, ",
@@ -84,7 +84,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
       {
         question: "Do you replace an existing roof?",
         answer:
-          "Yes. For exposed-fastener metal, the old roof usually stays. We level it with 1x4 furring strips, and shim more where the roof is uneven. Standing seam needs the old roof removed.",
+          "Yes. The written estimate explains whether the old roof stays or comes off. When we leave the old roof in place for exposed-fastener metal, we level it with 1×4 furring strips and shim more where the roof is uneven. For standing seam, we remove the old roof.",
       },
       {
         question: "Can the siding be part of the same job?",
