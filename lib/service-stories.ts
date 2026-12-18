@@ -145,7 +145,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
             "Board-and-batten is the look we use on houses and barns. Larger panels are what we use on commercial and agricultural walls, where the runs are long and the building isn't trying to look like a house. The profile goes in the estimate so you're not guessing from a brochure.",
           ],
           [
-            "The before-and-after on this page is a barn we sided in black board-and-batten. The photo under it is another finished black metal wall. The commercial building in Our Work got vertical metal siding, a metal roof, and matching trim. If the barn is the project and the building is already standing, the ",
+            "The before-and-after on this page is a barn we sided in black board-and-batten. The photo under it is that same barn, finished, with the wood doors. The commercial building in Our Work got vertical metal siding, a metal roof, and matching trim. If the barn is the project and the building is already standing, the ",
             { href: "/barn-siding", text: "barn siding" },
             " page is the closer fit. If you need the building itself, that's a ",
             { href: "/pole-buildings", text: "pole building" },
@@ -349,12 +349,12 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
         heading: "An old barn, not a new one",
         paragraphs: [
           [
-            "The before photo is a red barn we sided. The after photo is a finished black metal wall with wood doors. On a residing job the structure stays and the skin changes. A ",
+            "The photos are the same barn. You can see the red barn before and the finished wall after, with black metal siding and wood doors. That's the job: the structure stays, the skin changes. A ",
             { href: "/pole-buildings", text: "pole building" },
             " is a new post-frame building. We build those too. We just don't call a residing job a new barn.",
           ],
           [
-            "Board-and-batten is the profile on the black barn we've published. If you want a different metal wall, say so. The ",
+            "Board-and-batten is the profile on that project. If you want a different metal wall, say so. The ",
             { href: "/metal-siding", text: "metal siding" },
             " page covers the styles we install on homes and larger walls as well.",
           ],
