@@ -249,6 +249,7 @@ export const blackBoardAndBattenBarn: ProjectRecord = {
   services: [
     { name: "Barn siding", href: "/barn-siding" },
     { name: "Metal siding", href: "/metal-siding" },
+    { name: "Metal roofing", href: "/metal-roofing" },
   ],
   images: [
     ...barnProjectImages.after.map((image) => image.src.replace(/^\//, "")),

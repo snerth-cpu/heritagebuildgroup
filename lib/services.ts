@@ -143,7 +143,7 @@ export const leadServices: LeadService[] = [
       {
         src: "/images/metal-roofing-roof.png",
         alt: "Completed corrugated metal roofing on an HBG commercial exterior project",
-        caption: "Exposed-fastener metal roof on an HBG commercial exterior.",
+        caption: "Exposed-fastener metal roof on an HBG commercial building.",
       },
     ],
     related: [
@@ -223,7 +223,7 @@ export const leadServices: LeadService[] = [
         src: "/images/metal-exterior-wide.png",
         alt: "Completed HBG commercial building with black vertical metal siding and metal roofing",
         position: "center 55%",
-        caption: "Completed commercial metal siding and roofing by HBG Roofing & Contracting.",
+        caption: "Vertical metal siding and an exposed-fastener metal roof on an HBG commercial building.",
       },
     ],
     related: [

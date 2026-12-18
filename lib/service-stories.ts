@@ -11,7 +11,7 @@ export type StorySection = {
 export type ServiceStory = {
   title: string;
   description: string;
-  intro: string;
+  intro: string | CopyRun[];
   sections: StorySection[];
   faqs: ServiceFaq[];
   faqHeading?: string;
@@ -36,8 +36,11 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
     title: "Metal Roofing Contractor in Pittsburgh, PA.",
     description:
       "Exposed-fastener and standing seam metal roofs in the Pittsburgh area. HBG looks at the roof you have and puts the estimate in writing.",
-    intro:
-      "We install exposed-fastener and standing seam metal roofs in the Pittsburgh area. If you're replacing an existing roof, we'll look at what's there now and explain what the estimate includes.",
+    intro: [
+      "We install exposed-fastener and standing seam metal roofs in the ",
+      { href: "/service-areas/pittsburgh-pa", text: "Pittsburgh" },
+      " area. If you're replacing an existing roof, we'll look at what's there now and explain what the estimate includes.",
+    ],
     sections: [
       {
         id: "metal-systems",

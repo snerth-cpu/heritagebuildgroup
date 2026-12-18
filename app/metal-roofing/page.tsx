@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ServiceLeadPage } from "@/components/service-lead";
 import { barnBeforeAfterPrimary } from "@/lib/projects";
 import { REPRESENTATIVE_IMAGE_CAPTION, getLeadService } from "@/lib/services";
@@ -35,6 +36,9 @@ export default function Page() {
             />
             <figcaption className="asset-panel__caption">Exposed-fastener metal roof on an HBG barn.</figcaption>
           </figure>
+          <p className="service-photo__note">
+            <Link href="/projects/black-board-and-batten-barn">See the barn project</Link>
+          </p>
         </section>
         <section className="service-block wrap" aria-labelledby="standing-seam">
           <h2 id="standing-seam" className="plain-title">

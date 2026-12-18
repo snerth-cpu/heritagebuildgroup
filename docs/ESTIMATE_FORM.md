@@ -71,7 +71,7 @@ If email env vars are missing, **leads still save**; `emailStatus` is `skipped` 
 
 ## Retrieving leads
 
-The code canonical default is `https://www.hbgroofing.com`. These curls still use the host that is live today. Switch them after `hbgroofing.com` is attached in Vercel and DNS.
+The production origin is `https://www.heritagebuildgroup.com`. These curls use that host.
 
 ```bash
 curl -H "Authorization: Bearer $LEADS_ADMIN_TOKEN" \
@@ -88,7 +88,7 @@ Locally: inspect `.data/leads/` (gitignored).
 ## GA4 / Google Ads
 
 - Measurement ID: **`G-JJ9HCGZZEM`** (single tag via `@next/third-parties`).
-- **Production hosts only:** `hbgroofing.com`, `www.hbgroofing.com`, `heritagebuildgroup.com`, and `www.heritagebuildgroup.com`, and only when Netlify `CONTEXT=production` (or Vercel `VERCEL_ENV=production`). The old domain stays on the list so tracking continues until DNS cutover. Netlify Deploy Previews / branch deploys / `*.netlify.app` / `*.vercel.app` do **not** load the tag or send events.
+- **Production hosts only:** `www.heritagebuildgroup.com`, `heritagebuildgroup.com`, `hbgroofing.com`, and `www.hbgroofing.com`, and only when Netlify `CONTEXT=production` (or Vercel `VERCEL_ENV=production`). The roofing hosts stay allowed so a request that reaches the app is still measured; they permanently redirect to `www.heritagebuildgroup.com`. Netlify Deploy Previews / branch deploys / `*.netlify.app` / `*.vercel.app` do **not** load the tag or send events.
 - `form_start` — first real interaction with the native form (production only).
 - `estimate_cta_click` — one standard GA4 event when a visitor clicks a same-site link to `/estimate` (including `?service=` and `#estimate-form`) from any page other than `/estimate` itself. Routed only with `send_to` set to the GA4 measurement ID. Parameters are the source `page_path` (pathname only), `cta_placement`, `link_text`, and `service_slug` when the link or source page has a known service. No customer details and no raw click IDs (`gclid`, `gbraid`, `wbraid`). This is **not** a GA4 key event and **not** a Google Ads conversion — do not mark it as a key event or import it into Ads.
 - `generate_lead` — **only** after `POST /api/estimate` returns `{ ok: true, id }`, with `sessionStorage` dedupe per submission id. No PII in the event. A CTA click does not fire it.
