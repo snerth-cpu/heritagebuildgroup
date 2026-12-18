@@ -155,6 +155,13 @@ export const barnBeforeAfterPairs = [
 /** Primary compare used on project + metal siding + homepage (same front angle). */
 export const barnBeforeAfterPrimary = barnBeforeAfterPairs[0];
 
+/** Finished black metal siding. Not a matched angle of the red-barn before photos. */
+export const blackMetalSidingWoodDoors = {
+  src: "/images/black-metal-siding-wood-doors.jpg",
+  alt: "Black metal siding with wood doors and a metal roof on an HBG building",
+  caption: "Black metal siding on an HBG building.",
+};
+
 export const poleBuildingBoardAndBatten = {
   src: "/images/pole-building-board-and-batten.jpg",
   alt: "Black board-and-batten metal pole building with stone wainscoting and garage door",

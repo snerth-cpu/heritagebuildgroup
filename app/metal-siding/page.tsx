@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ServiceLeadPage } from "@/components/service-lead";
-import { barnBeforeAfterPrimary } from "@/lib/projects";
+import { barnBeforeAfterPrimary, blackMetalSidingWoodDoors } from "@/lib/projects";
 import { getLeadService } from "@/lib/services";
 import { serviceStory } from "@/lib/service-stories";
 import { pageMetadata } from "@/lib/seo";
@@ -31,6 +31,16 @@ export default function Page() {
           <figcaption>After</figcaption>
         </figure>
       </div>
+      <figure className="asset-panel wide-visual service-photo__frame">
+        <Image
+          src={blackMetalSidingWoodDoors.src}
+          alt={blackMetalSidingWoodDoors.alt}
+          fill
+          sizes="(max-width: 800px) 100vw, 80vw"
+          style={{ objectFit: "cover", objectPosition: "center" }}
+        />
+        <figcaption className="asset-panel__caption">{blackMetalSidingWoodDoors.caption}</figcaption>
+      </figure>
     </ServiceLeadPage>
   );
 }
