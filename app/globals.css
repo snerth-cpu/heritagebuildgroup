@@ -651,6 +651,7 @@
 .service-photo .wide-visual{height:min(460px,68vw);margin:0}
 .service-photo__note{margin:12px 0 0;font-size:16px}
 .service-photo__note a{border-bottom:1px solid currentColor}
+.case-hero p a{border-bottom:1px solid currentColor}
 .job-feature{display:grid;gap:28px;align-items:center;padding:8px 0 12px}
 .job-feature__copy h2{margin:0 0 16px}
 .job-feature__copy p{max-width:36rem;font-size:18px;line-height:1.55;margin:0 0 16px}
