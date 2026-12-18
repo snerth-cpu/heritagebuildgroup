@@ -39,7 +39,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
     intro: [
       "We install exposed-fastener and standing seam metal roofs in the ",
       { href: "/service-areas/pittsburgh-pa", text: "Pittsburgh" },
-      " area. If you're replacing an existing roof, we'll look at what's there now and explain what the estimate includes.",
+      " area. Whether you're replacing an existing roof or wanting a metal roof on a new build, we can give you options that best fit your needs.",
     ],
     sections: [
       {
