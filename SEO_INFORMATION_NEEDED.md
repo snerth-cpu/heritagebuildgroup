@@ -2,7 +2,7 @@
 
 The website intentionally does not publish unverified business facts. Provide the following before launch so LocalBusiness structured data and local profiles can be completed:
 
-- Confirmed production domain. Code default is `https://www.hbgroofing.com`. The live site still answers on `heritagebuildgroup.com` until DNS, the Vercel domain, and `NEXT_PUBLIC_SITE_URL` are switched.
+- Production origin is `https://www.heritagebuildgroup.com`. `hbgroofing.com` and `www.hbgroofing.com` permanently redirect to the same path on that host. Do not point canonicals, the sitemap, or sharing URLs at the roofing domain.
 - Physical or mailing business address, if it should be published
 - Verified social profile URLs
 - Google Business Profile URL, once claimed or confirmed

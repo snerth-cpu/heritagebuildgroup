@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ServicePageFrame } from "@/components/service-lead";
 import { estimateHrefForService, faqSchema } from "@/lib/services";
@@ -45,22 +46,31 @@ export default function Page() {
       showFinancing={false}
       details={[]}
       beforePhoto={
-        <section className="service-copy wrap">
-          <h2 className="plain-title">Commercial siding replacement</h2>
-          <p>
-            We replace siding on shops, warehouses, and other commercial buildings. We also install metal
-            siding on existing block buildings.
-          </p>
-          <p>
-            <Link href="/projects/complete-metal-exterior-transformation">See the before and after</Link>
-          </p>
+        <section className="job-feature wrap">
+          <div className="job-feature__copy">
+            <h2 className="plain-title">Commercial siding replacement</h2>
+            <p>
+              We replace siding on shops, warehouses, and other commercial buildings. We also install metal
+              siding on existing block buildings.
+            </p>
+            <p>
+              <Link href="/projects/complete-metal-exterior-transformation">See the before and after</Link>
+            </p>
+          </div>
+          <figure className="asset-panel wide-visual">
+            <Image
+              src="/images/metal-exterior-wide.png"
+              alt="Completed HBG commercial building with black vertical metal siding and metal roofing"
+              fill
+              sizes="(max-width: 900px) 100vw, 56vw"
+              style={{ objectFit: "cover", objectPosition: "center" }}
+            />
+            <figcaption className="asset-panel__caption">
+              Vertical metal siding and an exposed-fastener metal roof on an HBG commercial building.
+            </figcaption>
+          </figure>
         </section>
       }
-      photo={{
-        src: "/images/metal-exterior-wide.png",
-        alt: "Completed HBG commercial building with black vertical metal siding and metal roofing",
-        caption: "HBG commercial exterior.",
-      }}
       projectHref="/projects/complete-metal-exterior-transformation"
       projectLabel="See the metal exterior project"
       article={story.sections}

@@ -31,6 +31,8 @@ export type LeadAttribution = {
   wbraid?: string;
   landing_path?: string;
   service_slug?: string;
+  /** Content page that led to the estimate form, such as /metal-roofing. */
+  source_page?: string;
 };
 
 export type LeadPhoto = {

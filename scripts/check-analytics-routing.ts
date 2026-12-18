@@ -10,6 +10,7 @@ delete process.env.CONTEXT;
 delete process.env.VERCEL_ENV;
 delete process.env.NEXT_PUBLIC_ENABLE_TAG_DEBUG;
 delete process.env.NEXT_PUBLIC_GA_ID;
+delete process.env.NEXT_PUBLIC_SITE_URL;
 
 const PHONE_LABEL = "fIerCNGoirIdEO-wv8RE";
 const ADS_ID = "AW-18397255791";
@@ -117,13 +118,31 @@ if (!failureBranch.includes("return")) {
 if (!formSource.includes("/estimate/thanks?ref=")) {
   fail("a saved estimate no longer continues to the thanks page");
 }
+if (!formSource.includes("source_page: sourcePage")) {
+  fail("a completed estimate does not keep the page that sent the visitor");
+}
 if (!phoneSource.includes("configureGoogleAdsPhoneConversion")) {
   fail("website-call setup is no longer mounted");
 }
 
 async function main() {
 const analytics = await import("../lib/analytics");
-const { BUSINESS_PHONE, PHONE_LINK_CLASS, PHONE_TRACKING_CLASS } = await import("../lib/seo");
+const { BUSINESS_PHONE, PHONE_LINK_CLASS, PHONE_TRACKING_CLASS, PREFERRED_SITE_URL, resolveSiteUrl, SITE_URL } = await import("../lib/seo");
+
+if (SITE_URL !== PREFERRED_SITE_URL) fail(`site origin is ${SITE_URL}`);
+if (resolveSiteUrl("https://www.hbgroofing.com") !== PREFERRED_SITE_URL) {
+  fail("www roofing origin is still used as the canonical host");
+}
+if (resolveSiteUrl("https://hbgroofing.com") !== PREFERRED_SITE_URL) {
+  fail("apex roofing origin is still used as the canonical host");
+}
+if (resolveSiteUrl("https://heritagebuildgroup.com") !== PREFERRED_SITE_URL) {
+  fail("non-www origin is still used as the canonical host");
+}
+analytics.rememberEstimateSource("/metal-roofing?utm_source=test");
+if (analytics.readEstimateSource() !== "/metal-roofing") fail("estimate source page was not kept");
+analytics.rememberEstimateSource("/estimate");
+if (analytics.readEstimateSource() !== "/metal-roofing") fail("the estimate form replaced the source page");
 
 if (analytics.GA_MEASUREMENT_ID !== "G-JJ9HCGZZEM") {
   fail(`GA measurement ID is ${analytics.GA_MEASUREMENT_ID}`);

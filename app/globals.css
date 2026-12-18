@@ -649,6 +649,16 @@
 .service-block{padding:40px 0 8px}
 .service-photo{padding:12px 0 0}
 .service-photo .wide-visual{height:min(460px,68vw);margin:0}
+.service-photo__note{margin:12px 0 0;font-size:16px}
+.service-photo__note a{border-bottom:1px solid currentColor}
+.job-feature{display:grid;gap:28px;align-items:center;padding:8px 0 12px}
+.job-feature__copy h2{margin:0 0 16px}
+.job-feature__copy p{max-width:36rem;font-size:18px;line-height:1.55;margin:0 0 16px}
+.job-feature__copy a{border-bottom:1px solid currentColor}
+.job-feature .wide-visual{position:relative;height:min(460px,68vw);margin:0;overflow:hidden}
+@media(min-width:900px){
+  .job-feature{grid-template-columns:minmax(260px,.9fr) minmax(0,1.15fr);gap:40px}
+}
 .service-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:22px 0 48px}
 .service-links a{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:16px}
 .area-directory__list,.area-services{display:flex;flex-direction:column;max-width:32rem;margin-top:8px}

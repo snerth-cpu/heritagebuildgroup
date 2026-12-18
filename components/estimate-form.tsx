@@ -6,6 +6,8 @@ import {
   ensureGtag,
   pageContext,
   readAttribution,
+  readEstimateSource,
+  rememberEstimateSource,
   trackEvent,
   trackGenerateLeadOnce,
 } from "@/lib/analytics";
@@ -94,6 +96,14 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
   useEffect(() => {
     ensureGtag();
     captureAttribution();
+    try {
+      if (document.referrer) {
+        const referrer = new URL(document.referrer);
+        if (referrer.origin === window.location.origin) rememberEstimateSource(referrer.pathname);
+      }
+    } catch {
+      /* ignore a bad referrer */
+    }
     startedAt.current = Date.now();
 
     const scrollToForm = () => {
@@ -167,12 +177,14 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
     formData.delete("blueprints");
     photos.forEach((file) => formData.append("photos", file, file.name));
     blueprints.forEach((file) => formData.append("blueprints", file, file.name));
+    const sourcePage = readEstimateSource();
     formData.set(
       "attribution",
       JSON.stringify({
         ...readAttribution(),
         landing_path: `${window.location.pathname}${window.location.search}`,
         service_slug: serviceSlug || serviceFromSearch(),
+        ...(sourcePage ? { source_page: sourcePage } : {}),
       }),
     );
 
@@ -204,6 +216,7 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
           ...(serviceSlug || serviceFromSearch()
             ? { service_slug: serviceSlug || serviceFromSearch() }
             : {}),
+          ...(sourcePage ? { source_page: sourcePage } : {}),
         });
       } catch {
         /* a tracking failure must not block the confirmation */

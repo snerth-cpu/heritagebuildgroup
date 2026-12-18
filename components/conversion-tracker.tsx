@@ -5,6 +5,7 @@ import {
   captureAttribution,
   pageContext,
   readAttribution,
+  sourcePagePath,
   trackEstimateCtaClick,
   trackEvent,
 } from "@/lib/analytics";
@@ -83,10 +84,13 @@ export function ConversionTracker() {
 
       // click_to_call is the Ads/GA4 event name; phone clicks are not tracked calls.
       if (protocol === "tel:") {
-        trackEvent("click_to_call", leadEventParams({
-          link_url: href,
-          location: ctaLocation(anchor),
-        }));
+        trackEvent("click_to_call", {
+          ...leadEventParams({
+            link_url: href,
+            location: ctaLocation(anchor),
+          }),
+          page_path: sourcePagePath(window.location.pathname),
+        });
         return;
       }
       if (protocol === "mailto:") {

@@ -23,6 +23,8 @@ export type LocationContent = {
   path: string;
   intro: ReactNode;
   planning?: string;
+  /** Put the estimate link directly under the opening, before the service list. */
+  estimateFirst?: boolean;
 };
 
 export function LocationPage({ location }: { location: LocationContent }) {
@@ -41,6 +43,11 @@ export function LocationPage({ location }: { location: LocationContent }) {
         <h1>{location.heading}</h1>
         <p>{location.intro}</p>
         {location.planning ? <p>{location.planning}</p> : null}
+        {location.estimateFirst ? (
+          <div className="button-row">
+            <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
+          </div>
+        ) : null}
         <nav className="area-services" aria-label="Services in this area">
           {services.map((service) => (
             <Link href={service.href} key={service.href}>
@@ -48,9 +55,11 @@ export function LocationPage({ location }: { location: LocationContent }) {
             </Link>
           ))}
         </nav>
-        <div className="button-row">
-          <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
-        </div>
+        {location.estimateFirst ? null : (
+          <div className="button-row">
+            <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
+          </div>
+        )}
       </section>
       <nav className="area-nearby wrap" aria-label="Other service areas">
         <Link href="/service-areas">All service areas</Link>

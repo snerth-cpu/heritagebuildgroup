@@ -152,7 +152,7 @@ export function ServicePageFrame({
   jsonLd?: object[];
   breadcrumb: { name: string; path: string };
   title: string;
-  copy: string;
+  copy: string | CopyRun[];
   estimateHref: string;
   details: ServicePoint[];
   photo?: ServicePhoto;
@@ -182,7 +182,7 @@ export function ServicePageFrame({
 
       <section className="plain-page wrap service-open">
         <h1>{title}</h1>
-        <p>{copy}</p>
+        {Array.isArray(copy) ? <RichParagraph runs={copy} /> : <p>{copy}</p>}
         <div className="button-row">
           <Button href={estimateHref}>Get a free estimate</Button>
         </div>

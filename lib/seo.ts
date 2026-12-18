@@ -1,6 +1,35 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.hbgroofing.com";
+/** Production origin. Sitemap, canonical, Open Graph, and business markup use this host. */
+export const PREFERRED_SITE_URL = "https://www.heritagebuildgroup.com";
+
+/**
+ * Hosts that permanently redirect to the same path on PREFERRED_SITE_URL.
+ * The bare heritagebuildgroup.com host is included so only the www origin is indexed.
+ */
+export const LEGACY_SITE_HOSTS = [
+  "hbgroofing.com",
+  "www.hbgroofing.com",
+  "heritagebuildgroup.com",
+] as const;
+
+const NON_PREFERRED_ORIGINS = new Set([
+  "https://hbgroofing.com",
+  "https://www.hbgroofing.com",
+  "http://hbgroofing.com",
+  "http://www.hbgroofing.com",
+  "https://heritagebuildgroup.com",
+  "http://heritagebuildgroup.com",
+]);
+
+/** Ignore a stale roofing-domain or non-www origin so canonicals stay on the preferred host. */
+export function resolveSiteUrl(configured?: string | null) {
+  const value = (configured ?? "").trim().replace(/\/+$/, "");
+  if (!value || NON_PREFERRED_ORIGINS.has(value)) return PREFERRED_SITE_URL;
+  return value;
+}
+
+export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 export const SITE_NAME = "HBG Roofing & Contracting";
 /** Registered entity. The public brand is a d/b/a, not a separate company. */
 export const LEGAL_ENTITY = "Heritage Build Group LLC";
@@ -33,9 +62,10 @@ export const HOME_DESCRIPTION =
 // Remaining before complete LocalBusiness markup:
 // TODO: BUSINESS_STREET_ADDRESS, CITY, STATE, POSTAL_CODE — do not publish until approved
 // TODO: VERIFIED_SOCIAL_PROFILE_URLS
-// Confirm SITE_URL above or set NEXT_PUBLIC_SITE_URL in the deployment environment.
+// NEXT_PUBLIC_SITE_URL may override SITE_URL, except the roofing domain and the non-www host.
 
 export function absoluteUrl(path = "/") {
+  if (path === "/" || path === "") return SITE_URL;
   return new URL(path, SITE_URL).toString();
 }
 

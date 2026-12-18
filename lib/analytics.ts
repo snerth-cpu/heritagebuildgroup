@@ -28,7 +28,8 @@ export const GOOGLE_ADS_PHONE_CONVERSION =
 
 /**
  * Live site hosts that may load production GA4 `G-JJ9HCGZZEM`.
- * The old domain stays on this list until DNS cutover so the live site keeps tracking.
+ * Roofing hosts stay on the list so a request that reaches the app is still measured.
+ * Those hosts permanently redirect to www.heritagebuildgroup.com, which is the canonical origin.
  */
 export const PRODUCTION_GA_HOSTS = new Set([
   "heritagebuildgroup.com",
@@ -292,6 +293,36 @@ export function isEstimatePage(pathname: string) {
   return sourcePagePath(pathname) === "/estimate";
 }
 
+const ESTIMATE_SOURCE_KEY = "hbg_estimate_source";
+
+/** Remember the content page that sent someone to the estimate form. */
+export function rememberEstimateSource(pathname: string) {
+  if (typeof window === "undefined") return;
+  const page = sourcePagePath(pathname);
+  if (isEstimatePage(page) || page.startsWith("/estimate/")) return;
+  if (SENSITIVE_ANALYTICS_VALUE.test(page)) return;
+  try {
+    sessionStorage.setItem(ESTIMATE_SOURCE_KEY, page);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Content page for a completed estimate. The estimate form itself is not a source page. */
+export function readEstimateSource() {
+  if (typeof window === "undefined") return undefined;
+  try {
+    const raw = sessionStorage.getItem(ESTIMATE_SOURCE_KEY);
+    if (!raw) return undefined;
+    const page = sourcePagePath(raw);
+    if (isEstimatePage(page) || page.startsWith("/estimate/")) return undefined;
+    if (SENSITIVE_ANALYTICS_VALUE.test(page)) return undefined;
+    return page;
+  } catch {
+    return undefined;
+  }
+}
+
 function knownServiceSlug(value: string | null | undefined) {
   if (!value) return undefined;
   const slug = value.trim().toLowerCase();
@@ -370,6 +401,7 @@ export function buildEstimateCtaClickParams(input: EstimateCtaClickInput): GaEve
 export function trackEstimateCtaClick(input: EstimateCtaClickInput): boolean {
   const params = buildEstimateCtaClickParams(input);
   if (!params) return false;
+  rememberEstimateSource(input.sourcePathname);
   trackEvent("estimate_cta_click", params);
   return true;
 }

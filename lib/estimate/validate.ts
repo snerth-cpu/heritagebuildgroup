@@ -183,6 +183,7 @@ export async function validateEstimateFormData(
           wbraid: str(parsed.wbraid),
           landing_path: str(parsed.landing_path),
           service_slug: str(parsed.service_slug),
+          source_page: sourcePage(parsed.source_page),
         };
       }
     } catch {
@@ -215,6 +216,16 @@ export async function validateEstimateFormData(
 
 function str(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim().slice(0, 200) : undefined;
+}
+
+/** Pathname only. Drops the estimate form itself and anything with a query or click id. */
+function sourcePage(value: unknown) {
+  if (typeof value !== "string") return undefined;
+  const page = value.trim().split(/[?#]/)[0];
+  if (!/^\/[a-z0-9/-]*$/i.test(page) || page.length > 120 || page.includes("//")) return undefined;
+  const normalized = page.length > 1 ? page.replace(/\/+$/, "") : page;
+  if (normalized === "/estimate" || normalized.startsWith("/estimate/")) return undefined;
+  return normalized;
 }
 
 function safeUploadName(name: string) {
