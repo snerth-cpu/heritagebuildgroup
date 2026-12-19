@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LocationPage } from "@/components/location-page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,7 +15,12 @@ export default function Page() {
         name: "Greater Pittsburgh",
         heading: "Roofing and siding in Greater Pittsburgh",
         path: "/service-areas/pittsburgh-pa",
-        intro: "Windows, doors, garages, and pole buildings for homes and commercial buildings.",
+        intro: (
+          <>
+            <Link href="/metal-roofing">Metal roofing in Greater Pittsburgh</Link> covers exposed-fastener and
+            standing seam roofs. Windows, doors, garages, and pole buildings for homes and commercial buildings.
+          </>
+        ),
       }}
     />
   );

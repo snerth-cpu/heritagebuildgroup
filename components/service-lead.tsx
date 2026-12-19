@@ -279,7 +279,7 @@ export function ServiceLeadPage({
         ...(faqs.length ? [faqSchema(faqs)] : []),
       ]}
       breadcrumb={{ name: service.navLabel, path: service.path }}
-      title={story?.title ?? title ?? service.navLabel}
+      title={story?.heading ?? story?.title ?? title ?? service.navLabel}
       copy={story?.intro ?? service.heroCopy}
       estimateHref={quoteHref}
       details={story ? [] : sections.details}
