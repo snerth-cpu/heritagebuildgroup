@@ -40,11 +40,11 @@ const documentMock = {
 
 const windowMock = {
   location: {
-    hostname: "www.heritagebuildgroup.com",
+    hostname: "www.hbgroofing.com",
     pathname: "/",
     search: "",
     hash: "",
-    href: "https://www.heritagebuildgroup.com/",
+    href: "https://www.hbgroofing.com/",
   },
   sessionStorage: {
     getItem: (key: string) => (store.has(key) ? store.get(key)! : null),
@@ -131,13 +131,16 @@ const { BUSINESS_PHONE, PHONE_LINK_CLASS, PHONE_TRACKING_CLASS, PREFERRED_SITE_U
 
 if (SITE_URL !== PREFERRED_SITE_URL) fail(`site origin is ${SITE_URL}`);
 if (resolveSiteUrl("https://www.hbgroofing.com") !== PREFERRED_SITE_URL) {
-  fail("www roofing origin is still used as the canonical host");
+  fail("www roofing origin is not the canonical host");
 }
 if (resolveSiteUrl("https://hbgroofing.com") !== PREFERRED_SITE_URL) {
   fail("apex roofing origin is still used as the canonical host");
 }
 if (resolveSiteUrl("https://heritagebuildgroup.com") !== PREFERRED_SITE_URL) {
   fail("non-www origin is still used as the canonical host");
+}
+if (resolveSiteUrl("https://www.heritagebuildgroup.com") !== PREFERRED_SITE_URL) {
+  fail("old www origin is still used as the canonical host");
 }
 analytics.rememberEstimateSource("/metal-roofing?utm_source=test");
 if (analytics.readEstimateSource() !== "/metal-roofing") fail("estimate source page was not kept");
@@ -189,7 +192,7 @@ const beforeOffHost = gtagCalls.length;
 analytics.trackEvent("form_start", { form_id: "native_estimate" });
 await analytics.trackGenerateLeadOnce("localhost1-23456789");
 if (gtagCalls.length !== beforeOffHost) fail("localhost emitted a GA or Ads event");
-windowMock.location.hostname = "www.heritagebuildgroup.com";
+windowMock.location.hostname = "www.hbgroofing.com";
 if (!analytics.isProductionGaHost("www.heritagebuildgroup.com")) {
   fail("old domain dropped from production GA hosts");
 }

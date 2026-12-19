@@ -29,7 +29,7 @@ export const GOOGLE_ADS_PHONE_CONVERSION =
 /**
  * Live site hosts that may load production GA4 `G-JJ9HCGZZEM`.
  * Roofing hosts stay on the list so a request that reaches the app is still measured.
- * Those hosts permanently redirect to www.heritagebuildgroup.com, which is the canonical origin.
+ * Those hosts permanently redirect to www.hbgroofing.com, which is the canonical origin.
  */
 export const PRODUCTION_GA_HOSTS = new Set([
   "heritagebuildgroup.com",

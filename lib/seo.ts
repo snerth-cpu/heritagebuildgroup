@@ -1,28 +1,29 @@
 import type { Metadata } from "next";
 
 /** Production origin. Sitemap, canonical, Open Graph, and business markup use this host. */
-export const PREFERRED_SITE_URL = "https://www.heritagebuildgroup.com";
+export const PREFERRED_SITE_URL = "https://www.hbgroofing.com";
 
 /**
  * Hosts that permanently redirect to the same path on PREFERRED_SITE_URL.
- * The bare heritagebuildgroup.com host is included so only the www origin is indexed.
+ * The bare hbgroofing.com host and both heritagebuildgroup.com hosts are included
+ * so only the www roofing origin is indexed.
  */
 export const LEGACY_SITE_HOSTS = [
   "hbgroofing.com",
-  "www.hbgroofing.com",
   "heritagebuildgroup.com",
+  "www.heritagebuildgroup.com",
 ] as const;
 
 const NON_PREFERRED_ORIGINS = new Set([
   "https://hbgroofing.com",
-  "https://www.hbgroofing.com",
   "http://hbgroofing.com",
-  "http://www.hbgroofing.com",
   "https://heritagebuildgroup.com",
   "http://heritagebuildgroup.com",
+  "https://www.heritagebuildgroup.com",
+  "http://www.heritagebuildgroup.com",
 ]);
 
-/** Ignore a stale roofing-domain or non-www origin so canonicals stay on the preferred host. */
+/** Ignore a stale or non-www origin so canonicals stay on the preferred host. */
 export function resolveSiteUrl(configured?: string | null) {
   const value = (configured ?? "").trim().replace(/\/+$/, "");
   if (!value || NON_PREFERRED_ORIGINS.has(value)) return PREFERRED_SITE_URL;
@@ -62,7 +63,7 @@ export const HOME_DESCRIPTION =
 // Remaining before complete LocalBusiness markup:
 // TODO: BUSINESS_STREET_ADDRESS, CITY, STATE, POSTAL_CODE — do not publish until approved
 // TODO: VERIFIED_SOCIAL_PROFILE_URLS
-// NEXT_PUBLIC_SITE_URL may override SITE_URL, except the roofing domain and the non-www host.
+// NEXT_PUBLIC_SITE_URL may override SITE_URL, except the old domain and the non-www host.
 
 export function absoluteUrl(path = "/") {
   if (path === "/" || path === "") return SITE_URL;
