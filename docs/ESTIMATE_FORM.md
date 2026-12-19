@@ -71,14 +71,14 @@ If email env vars are missing, **leads still save**; `emailStatus` is `skipped` 
 
 ## Retrieving leads
 
-The production origin is `https://www.heritagebuildgroup.com`. These curls use that host.
+The production origin is `https://www.hbgroofing.com`. These curls use that host.
 
 ```bash
 curl -H "Authorization: Bearer $LEADS_ADMIN_TOKEN" \
-  "https://www.heritagebuildgroup.com/api/leads?limit=20"
+  "https://www.hbgroofing.com/api/leads?limit=20"
 
 curl -H "Authorization: Bearer $LEADS_ADMIN_TOKEN" \
-  "https://www.heritagebuildgroup.com/api/leads?id=<uuid>"
+  "https://www.hbgroofing.com/api/leads?id=<uuid>"
 ```
 
 On Netlify Blobs: open the site’s Blobs store `hbg-estimate-leads` in the Netlify dashboard (keys `leads/<id>.json`, `photos/<id>/…`, `index.json`).
@@ -88,7 +88,7 @@ Locally: inspect `.data/leads/` (gitignored).
 ## GA4 / Google Ads
 
 - Measurement ID: **`G-JJ9HCGZZEM`** (single tag via `@next/third-parties`).
-- **Production hosts only:** `www.heritagebuildgroup.com`, `heritagebuildgroup.com`, `hbgroofing.com`, and `www.hbgroofing.com`, and only when Netlify `CONTEXT=production` (or Vercel `VERCEL_ENV=production`). The roofing hosts stay allowed so a request that reaches the app is still measured; they permanently redirect to `www.heritagebuildgroup.com`. Netlify Deploy Previews / branch deploys / `*.netlify.app` / `*.vercel.app` do **not** load the tag or send events.
+- **Production hosts only:** `www.heritagebuildgroup.com`, `heritagebuildgroup.com`, `hbgroofing.com`, and `www.hbgroofing.com`, and only when Netlify `CONTEXT=production` (or Vercel `VERCEL_ENV=production`). The old hosts stay allowed so a request that reaches the app is still measured; they permanently redirect to `www.hbgroofing.com`. Netlify Deploy Previews / branch deploys / `*.netlify.app` / `*.vercel.app` do **not** load the tag or send events.
 - `form_start` — first real interaction with the native form (production only).
 - `estimate_cta_click` — one standard GA4 event when a visitor clicks a same-site link to `/estimate` (including `?service=` and `#estimate-form`) from any page other than `/estimate` itself. Routed only with `send_to` set to the GA4 measurement ID. Parameters are the source `page_path` (pathname only), `cta_placement`, `link_text`, and `service_slug` when the link or source page has a known service. No customer details and no raw click IDs (`gclid`, `gbraid`, `wbraid`). This is **not** a GA4 key event and **not** a Google Ads conversion — do not mark it as a key event or import it into Ads.
 - `generate_lead` — **only** after `POST /api/estimate` returns `{ ok: true, id }`, with `sessionStorage` dedupe per submission id. No PII in the event. A CTA click does not fire it.
@@ -174,9 +174,9 @@ If you also use **Vercel** for production, add the same three variables there �
 
 ```bash
 curl -H "Authorization: Bearer $LEADS_ADMIN_TOKEN" \
-  "https://www.heritagebuildgroup.com/api/leads?limit=50"
+  "https://www.hbgroofing.com/api/leads?limit=50"
 
 curl -H "Authorization: Bearer $LEADS_ADMIN_TOKEN" \
-  "https://www.heritagebuildgroup.com/api/leads?id=<uuid>"
+  "https://www.hbgroofing.com/api/leads?id=<uuid>"
 ```
 - Never commit secrets. `.env*` is gitignored.
