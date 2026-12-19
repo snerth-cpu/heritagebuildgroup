@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui";
-import { barnBeforeAfterPrimary, barnProjectImagesFlat } from "@/lib/projects";
+import { barnBeforeAfterPrimary, blackMetalSidingWoodDoors } from "@/lib/projects";
 import { PhoneLink } from "@/components/phone-link";
 import { FinancingCta } from "@/components/financing";
 import {
@@ -58,9 +58,9 @@ const recentWork = [
   {
     href: "/projects/black-board-and-batten-barn",
     name: "Black board-and-batten barn",
-    src: barnProjectImagesFlat.afterGable.src,
-    alt: barnProjectImagesFlat.afterGable.alt,
-    position: "center 40%",
+    src: blackMetalSidingWoodDoors.src,
+    alt: blackMetalSidingWoodDoors.alt,
+    position: "center",
   },
   {
     href: "/projects/complete-metal-exterior-transformation",
