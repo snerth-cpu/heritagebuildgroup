@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { barnProjectImagesFlat } from "@/lib/projects";
+import { blackMetalSidingWoodDoors } from "@/lib/projects";
 import { ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -14,8 +14,8 @@ const projects = [
     href: "/projects/black-board-and-batten-barn",
     name: "Black board-and-batten barn",
     copy: "We installed black board-and-batten siding on the existing barn.",
-    src: barnProjectImagesFlat.afterHero.src,
-    alt: barnProjectImagesFlat.afterHero.alt,
+    src: blackMetalSidingWoodDoors.src,
+    alt: blackMetalSidingWoodDoors.alt,
   },
   {
     href: "/projects/complete-metal-exterior-transformation",
