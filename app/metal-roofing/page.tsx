@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ServiceLeadPage } from "@/components/service-lead";
+import { ExposedFastenerShort } from "@/components/youtube-short";
 import { barnBeforeAfterPrimary } from "@/lib/projects";
 import { REPRESENTATIVE_IMAGE_CAPTION, getLeadService } from "@/lib/services";
 import { serviceStory } from "@/lib/service-stories";
@@ -22,6 +23,7 @@ export default function Page() {
       service={service}
       assurance="PA Registered • Fully Insured • Financing Available • Written Estimates"
       estimateBreaks
+      afterFirstSection={<ExposedFastenerShort />}
       trailing={
         <>
           <section className="service-photo wrap" aria-label="Barn metal roof">

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ServiceLeadPage } from "@/components/service-lead";
-import { barnBeforeAfterPrimary } from "@/lib/projects";
+import { barnBeforeAfterPrimary, blackMetalSidingWoodDoors } from "@/lib/projects";
 import { getLeadService } from "@/lib/services";
 import { serviceStory } from "@/lib/service-stories";
 import { pageMetadata } from "@/lib/seo";
@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <ServiceLeadPage service={service}>
-      <div className="ba-pair ba-pair--visible ba-pair--hero" aria-label="Front elevation before and after">
+      <div className="ba-pair ba-pair--visible ba-pair--hero" aria-label="Barn siding before and after">
         <figure className="ba-pair__item">
           <div className="ba-pair__frame">
             <Image src={barnBeforeAfterPrimary.before.src} alt={barnBeforeAfterPrimary.before.alt} fill sizes="(max-width: 800px) 100vw, 620px" />
@@ -26,7 +26,7 @@ export default function Page() {
         </figure>
         <figure className="ba-pair__item">
           <div className="ba-pair__frame">
-            <Image src={barnBeforeAfterPrimary.after.src} alt={barnBeforeAfterPrimary.after.alt} fill sizes="(max-width: 800px) 100vw, 620px" />
+            <Image src={blackMetalSidingWoodDoors.src} alt={blackMetalSidingWoodDoors.alt} fill sizes="(max-width: 800px) 100vw, 620px" />
           </div>
           <figcaption>After</figcaption>
         </figure>

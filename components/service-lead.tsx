@@ -44,10 +44,12 @@ function Article({
   sections,
   estimateHref,
   midCta,
+  afterFirstSection,
 }: {
   sections: StorySection[];
   estimateHref?: string;
   midCta?: boolean;
+  afterFirstSection?: React.ReactNode;
 }) {
   return (
     <div className="service-copy wrap">
@@ -61,6 +63,7 @@ function Article({
               <RichParagraph runs={paragraph} key={index} />
             ))}
           </section>
+          {sectionIndex === 0 ? afterFirstSection : null}
           {midCta && estimateHref && sectionIndex === 0 ? <EstimateCta href={estimateHref} /> : null}
         </Fragment>
       ))}
@@ -148,6 +151,7 @@ export function ServicePageFrame({
   article,
   assurance,
   estimateBreaks,
+  afterFirstSection,
 }: {
   jsonLd?: object[];
   breadcrumb: { name: string; path: string };
@@ -167,6 +171,7 @@ export function ServicePageFrame({
   article?: StorySection[];
   assurance?: string;
   estimateBreaks?: boolean;
+  afterFirstSection?: React.ReactNode;
 }) {
   return (
     <>
@@ -210,7 +215,12 @@ export function ServicePageFrame({
       {trailing}
 
       {article?.length ? (
-        <Article sections={article} estimateHref={estimateHref} midCta={estimateBreaks} />
+        <Article
+          sections={article}
+          estimateHref={estimateHref}
+          midCta={estimateBreaks}
+          afterFirstSection={afterFirstSection}
+        />
       ) : null}
 
       <nav className="service-links wrap" aria-label="Related links">
@@ -255,6 +265,7 @@ export function ServiceLeadPage({
   trailing,
   assurance,
   estimateBreaks,
+  afterFirstSection,
 }: {
   service: LeadService;
   children?: React.ReactNode;
@@ -262,6 +273,7 @@ export function ServiceLeadPage({
   trailing?: React.ReactNode;
   assurance?: string;
   estimateBreaks?: boolean;
+  afterFirstSection?: React.ReactNode;
 }) {
   const sections = serviceSections[service.slug];
   const quoteHref = estimateHrefForService(service.slug);
@@ -293,6 +305,7 @@ export function ServiceLeadPage({
       article={story?.sections}
       assurance={assurance}
       estimateBreaks={estimateBreaks}
+      afterFirstSection={afterFirstSection}
     >
       {children}
     </ServicePageFrame>

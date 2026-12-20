@@ -35,8 +35,8 @@ export type StorySlug = ServiceSlug | "additions" | "commercial";
 
 export const serviceStories: Record<StorySlug, ServiceStory> = {
   "metal-roofing": {
-    title: "Metal Roofing Contractor in Pittsburgh, PA",
-    heading: "Metal roofing in Pittsburgh, PA",
+    title: "Metal Roofing in Pittsburgh, PA.",
+    heading: "Metal Roofing in Pittsburgh, PA.",
     description:
       "HBG installs and replaces exposed-fastener and standing seam metal roofs in Greater Pittsburgh. Whether you're replacing an existing roof or wanting a metal roof on a new build, we can get you a free estimate.",
     intro: [
@@ -144,7 +144,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
             "Board-and-batten is the look we use on houses and barns. Larger panels are what we use on commercial and agricultural walls, where the runs are long and the building isn't trying to look like a house. The profile goes in the estimate so you're not guessing from a brochure.",
           ],
           [
-            "The before-and-after on this page is a barn we sided in black board-and-batten. The commercial building in Our Work got vertical metal siding, a metal roof, and matching trim. If the barn is the project and the building is already standing, the ",
+            "The before-and-after on this page is the same barn. You can see the red barn before and the finished wall after, with black metal siding and wood doors. The commercial building in Our Work got vertical metal siding, a metal roof, and matching trim. If the barn is the project and the building is already standing, the ",
             { href: "/barn-siding", text: "barn siding" },
             " page is the closer fit. If you need the building itself, that's a ",
             { href: "/pole-buildings", text: "pole building" },
@@ -348,7 +348,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
         heading: "An old barn, not a new one",
         paragraphs: [
           [
-            "The photos are from a barn we sided in black board-and-batten. You can see the red barn before and the finished wall after. That's the job: the structure stays, the skin changes. A ",
+            "The photos are the same barn. You can see the red barn before and the finished wall after, with black metal siding and wood doors. That's the job: the structure stays, the skin changes. A ",
             { href: "/pole-buildings", text: "pole building" },
             " is a new post-frame building. We build those too. We just don't call a residing job a new barn.",
           ],

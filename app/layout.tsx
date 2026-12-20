@@ -47,6 +47,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang="en">
+      <head>
+        <meta name="business-profile-verification" content="pUwGA920ow1PCS60HZTP6YHE9-gD4gdSwprHzC310W0" />
+      </head>
       <body>
         <JsonLd data={localBusinessSchema} />
         <Header />
