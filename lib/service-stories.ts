@@ -33,7 +33,7 @@ export type StorySlug = ServiceSlug | "additions" | "commercial";
 
 export const serviceStories: Record<StorySlug, ServiceStory> = {
   "metal-roofing": {
-    title: "Metal Roofing Contractor in Pittsburgh, PA.",
+    title: "Metal Roofing in Pittsburgh, PA.",
     description:
       "Exposed-fastener and standing seam metal roofs in the Pittsburgh area. HBG looks at the roof you have and puts the estimate in writing.",
     intro: [
