@@ -13,10 +13,11 @@ export default function Page() {
     <LocationPage
       location={{
         name: "Erie County",
-        heading: "Roofing and siding in Erie County",
+        heading: "Roofing and siding in Erie County, PA",
         path: "/service-areas/erie-county-pa",
-        intro: "Barns, garages, and commercial exteriors.",
-        planning: "Lake-effect weather is part of planning a roof in Erie County.",
+        intro:
+          "We install metal and shingle roofs and replace siding on homes, barns, garages, and commercial buildings in Erie County.",
+        services: ["metal-roofing", "shingle-roofing", "barn-siding", "commercial"],
       }}
     />
   );

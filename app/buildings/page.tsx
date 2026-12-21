@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { AssetPanel, Button, ProjectCTA } from "@/components/ui";
-import { ServiceAreaLinks } from "@/components/seo";
-import { FinancingCompact } from "@/components/financing";
+import { AssetPanel, Button } from "@/components/ui";
+import { FinancingCta } from "@/components/financing";
 import { ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -13,20 +12,20 @@ export const metadata = pageMetadata({
 
 const offerings = [
   {
-    title: "Pole buildings",
-    copy: "Post-frame barns, storage, and light-commercial buildings.",
-    href: "/pole-buildings",
-    kind: "pole",
-  },
-  {
-    title: "Garages",
-    copy: "Detached garages for vehicles, storage, and shop space.",
+    title: "Detached garages",
+    copy: "Covered parking, a workshop, or both.",
     href: "/garages",
     kind: "installation",
   },
   {
-    title: "Additions",
-    copy: "Home and property additions that connect cleanly to what you already have.",
+    title: "Pole buildings",
+    copy: "Room for equipment, vehicles, or a shop.",
+    href: "/pole-buildings",
+    kind: "pole",
+  },
+  {
+    title: "Home additions",
+    copy: "Mudrooms, utility rooms, and extra living space.",
     href: "/additions",
     kind: "teamwork",
   },
@@ -38,10 +37,7 @@ export default function Page() {
       <section className="page-hero">
         <div className="wrap page-hero__grid">
           <div>
-            <h1>Pole buildings, garages, and additions</h1>
-            <p>
-              Custom buildings planned around how you use the property—then finished with a durable exterior when metal roofing or siding is part of the job.
-            </p>
+            <h1>Garages, pole buildings, and home additions</h1>
             <div className="button-row page-hero__actions">
               <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
             </div>
@@ -51,9 +47,6 @@ export default function Page() {
       </section>
 
       <section className="home-services wrap">
-        <div className="home-heading">
-          <h2>Building services</h2>
-        </div>
         <div className="home-services__grid">
           {offerings.map(({ title, copy, href, kind }) => (
             <Link href={href} className="home-service" key={href}>
@@ -61,30 +54,16 @@ export default function Page() {
               <div>
                 <h3>{title}</h3>
                 <p>{copy}</p>
-                <span>View service</span>
               </div>
             </Link>
           ))}
         </div>
-        <FinancingCompact context="your building project" />
-      </section>
-
-      <section className="related-links wrap">
-        <div>
-          <h2>Metal exteriors</h2>
-          <p className="related-links__copy">
-            Many buildings finish with metal roofing and siding. We can include that in the same project.
-          </p>
-          <nav aria-label="Metal exterior services">
-            <Link href="/metal-roofing">Metal Roofing<span>↗</span></Link>
-            <Link href="/metal-siding">Metal Siding<span>↗</span></Link>
-            <Link href="/commercial">Commercial Exteriors<span>↗</span></Link>
-          </nav>
+        <div className="home-extra">
+          <FinancingCta location="service_compact" className="text-button text-button--ink">
+            Financing options
+          </FinancingCta>
         </div>
       </section>
-
-      <ServiceAreaLinks heading="Building construction service areas" />
-      <ProjectCTA />
     </>
   );
 }

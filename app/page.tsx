@@ -2,14 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui";
 import { barnBeforeAfterPrimary, blackMetalSidingWoodDoors } from "@/lib/projects";
-import { PhoneLink } from "@/components/phone-link";
 import { FinancingCta } from "@/components/financing";
 import {
   pageMetadata,
   ESTIMATE_HREF,
   HOME_TITLE,
   HOME_DESCRIPTION,
-  serviceAreas,
 } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: HOME_TITLE,
@@ -18,53 +16,19 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const homeServices: { title: string; items: { label: string; href: string }[] }[] = [
-  {
-    title: "Shingle Roofing",
-    items: [{ label: "Shingle roofing", href: "/shingle-roofing" }],
-  },
-  {
-    title: "Metal Roofing",
-    items: [{ label: "Metal roofing", href: "/metal-roofing" }],
-  },
-  {
-    title: "Siding",
-    items: [
-      { label: "Metal siding", href: "/metal-siding" },
-      { label: "Vinyl siding", href: "/vinyl-siding" },
-      { label: "Fiber-cement siding", href: "/fiber-cement-siding" },
-      { label: "Barn siding", href: "/barn-siding" },
-    ],
-  },
-  {
-    title: "Gutters and Exteriors",
-    items: [
-      { label: "Gutters", href: ESTIMATE_HREF },
-      { label: "Window replacement", href: "/window-replacement" },
-      { label: "Exterior doors", href: "/door-replacement" },
-      { label: "Commercial exteriors", href: "/commercial" },
-    ],
-  },
-  {
-    title: "Pole Buildings and Garages",
-    items: [
-      { label: "Pole buildings", href: "/pole-buildings" },
-      { label: "Garages", href: "/garages" },
-    ],
-  },
-];
-
 const recentWork = [
   {
     href: "/projects/black-board-and-batten-barn",
     name: "Black board-and-batten barn",
+    copy: "New metal siding on an existing barn.",
     src: blackMetalSidingWoodDoors.src,
     alt: blackMetalSidingWoodDoors.alt,
     position: "center",
   },
   {
     href: "/projects/complete-metal-exterior-transformation",
-    name: "Metal roofing and siding",
+    name: "Commercial roof and siding",
+    copy: "A new metal roof, vertical siding, and matching trim.",
     src: "/images/metal-exterior-wide.png",
     alt: "Completed metal roofing and vertical metal siding",
     position: "center 45%",
@@ -86,13 +50,14 @@ export default function Home() {
         </div>
         <div className="home-hero__shade" />
         <div className="wrap home-hero__content">
-          <h1>Roofing Contractors Serving Greater Pittsburgh.</h1>
+          <h1>Roofing and siding in Greater Pittsburgh</h1>
           <p>
-            We replace roofs and siding around Pittsburgh and across Western Pennsylvania. We also build detached garages, pole barns, and home additions.
+            We replace roofs and siding on homes, barns, and commercial buildings. We also build detached garages,
+            pole barns, and home additions across Western Pennsylvania.
           </p>
           <div className="button-row">
             <Button href={ESTIMATE_HREF} light>
-              Get a Free Roofing Estimate
+              Get a free estimate
             </Button>
             <Link className="text-button" href="/projects">
               See our work
@@ -101,7 +66,32 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-section wrap" aria-labelledby="recent-work">
+      <section className="home-section wrap" id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading"><Link href="/services">Services</Link></h2>
+        <ul className="home-groups">
+          <li><Link href="/metal-roofing">Metal roofing</Link></li>
+          <li><Link href="/shingle-roofing">Asphalt shingle roofing</Link></li>
+          <li>
+            <Link href="/metal-siding" aria-label="Metal siding">Metal</Link>,{" "}
+            <Link href="/vinyl-siding" aria-label="Vinyl siding">vinyl</Link>,{" "}
+            <Link href="/fiber-cement-siding" aria-label="Fiber cement siding">fiber cement</Link>, and{" "}
+            <Link href="/barn-siding">barn siding</Link>
+          </li>
+          <li>
+            <Link href={ESTIMATE_HREF}>Gutters</Link>,{" "}
+            <Link href="/window-replacement">replacement windows</Link>, and{" "}
+            <Link href="/door-replacement">exterior doors</Link>
+          </li>
+          <li>
+            <Link href="/garages">Detached garages</Link>,{" "}
+            <Link href="/pole-buildings">pole buildings</Link>, and{" "}
+            <Link href="/additions">additions</Link>
+          </li>
+          <li><Link href="/commercial">Commercial roofing and siding</Link></li>
+        </ul>
+      </section>
+
+      <section className="home-section home-section--line wrap" aria-labelledby="recent-work">
         <h2 id="recent-work">Recent work</h2>
         <div className="home-work">
           {recentWork.map((project) => (
@@ -116,35 +106,13 @@ export default function Home() {
                 />
               </div>
               <h3>{project.name}</h3>
-              <span>View the project</span>
+              <p>{project.copy}</p>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="home-section home-section--line wrap" id="services" aria-labelledby="services-heading">
-        <h2 id="services-heading">Services</h2>
-        <div className="home-groups">
-          {homeServices.map((group) => (
-            <div key={group.title}>
-              <h3>{group.title}</h3>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item.href + item.label}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <nav className="home-extra" aria-label="More services">
-          <Link href="/services">All services</Link>
-          <Link href="/additions">Additions</Link>
-        </nav>
-      </section>
-
-      <section className="home-expect" aria-labelledby="what-to-expect">
+      <section className="home-expect" aria-labelledby="service-areas">
         <div className="wrap home-expect__grid">
           <div className="home-expect__photo">
             <Image
@@ -155,36 +123,22 @@ export default function Home() {
             />
           </div>
           <div>
-            <h2 id="what-to-expect">What to expect</h2>
+            <h2 id="service-areas">Where we work</h2>
             <p>
-              We put the work and the price in writing before we start. You’ll have one person to call from the estimate through the job.
+              <Link href="/service-areas/pittsburgh-pa">Greater Pittsburgh</Link>,{" "}
+              <Link href="/service-areas/cranberry-township-pa">Cranberry Township</Link>, and{" "}
+              <Link href="/service-areas/butler-county-pa">Butler</Link>,{" "}
+              <Link href="/service-areas/mercer-county-pa">Mercer</Link>, and{" "}
+              <Link href="/service-areas/erie-county-pa">Erie</Link> counties. If your job is in Northeast Ohio,
+              send us the ZIP code to check coverage.
             </p>
+            <nav className="home-extra" aria-label="Service areas and financing">
+              <Link href="/service-areas">All service areas</Link>
+              <FinancingCta location="homepage_section" className="text-button text-button--ink">
+                Financing options
+              </FinancingCta>
+            </nav>
           </div>
-        </div>
-      </section>
-
-      <section className="home-section wrap" aria-labelledby="service-areas">
-        <h2 id="service-areas">Service areas</h2>
-        <nav className="home-areas" aria-label="Service areas">
-          {serviceAreas.map((area) => (
-            <Link href={area.href} key={area.href}>
-              {area.label}
-            </Link>
-          ))}
-          <span>Northeast Ohio</span>
-          <Link href="/service-areas">All service areas</Link>
-        </nav>
-      </section>
-
-      <section className="home-close">
-        <div className="wrap home-close__actions">
-          <Button href={ESTIMATE_HREF} light>
-            Get a Free Roofing Estimate
-          </Button>
-          <PhoneLink className="text-button text-button--on-dark" />
-          <FinancingCta location="homepage_section" className="text-button text-button--on-dark">
-            Financing
-          </FinancingCta>
         </div>
       </section>
     </>

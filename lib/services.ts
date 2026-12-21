@@ -16,8 +16,6 @@ export type ServiceSlug =
 export type ServiceFaq = {
   question: string;
   answer: string;
-  /** Phrase inside `answer` that should link on the page. Schema text stays plain. */
-  answerLink?: { href: string; text: string };
 };
 
 export type ServicePhoto = {
@@ -342,7 +340,7 @@ export const leadServices: LeadService[] = [
         src: poleBuildingBoardAndBatten.src,
         alt: poleBuildingBoardAndBatten.alt,
         position: "center 55%",
-        caption: "HBG pole building with black board-and-batten metal, stone wainscoting, and a garage door.",
+        caption: "A pole barn we built with black board-and-batten metal siding, stone wainscoting, and an overhead door.",
       },
     ],
     related: [
