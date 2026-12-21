@@ -476,8 +476,7 @@
 .estimate-thanks h1{font-size:clamp(42px,5vw,68px);max-width:14em;margin:8px 0 18px}
 .estimate-thanks p{max-width:540px;color:#3c3e39;font-size:16px;line-height:1.6}
 .estimate-thanks code{font-family:var(--sans);font-size:14px;letter-spacing:.04em}
-.estimate-thanks .text-button{margin-top:22px}
-.estimate-thanks .form-note{text-align:left}
+.estimate-thanks .estimate-contact{flex-direction:column;align-items:flex-start;gap:12px}
 @media(max-width:700px){
   .estimate-fields,.estimate-uploads{grid-template-columns:1fr}
   .estimate-fields .span-2{grid-column:auto}

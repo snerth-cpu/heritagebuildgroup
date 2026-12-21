@@ -33,12 +33,10 @@ export default async function EstimateThanksPage({ searchParams }: PageProps) {
             </>
           ) : null}
         </p>
-        <p className="estimate-contact">
+        <nav className="estimate-contact" aria-label="Estimate follow-up">
           <PhoneLink className="estimate-contact__phone" prefix={"Call\u00A0"} />
-        </p>
-        <Link className="text-button text-button--ink" href="/estimate">
-          Submit another request
-        </Link>
+          <Link href="/estimate">Submit another request</Link>
+        </nav>
       </div>
     </section>
   );
