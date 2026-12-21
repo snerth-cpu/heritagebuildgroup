@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui";
-import { ESTIMATE_HREF, pageMetadata, serviceAreas, SERVICE_AREA_STATEMENT } from "@/lib/seo";
+import { ESTIMATE_HREF, pageMetadata, serviceAreas } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Metal Roofing & Siding Service Areas | Western PA & Northeast Ohio",
@@ -12,8 +12,11 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <section className="plain-page wrap area-directory">
-      <h1>Service areas</h1>
-      <p>{SERVICE_AREA_STATEMENT}</p>
+      <h1>Where we work</h1>
+      <p>
+        We work across Western Pennsylvania and take on projects in parts of Northeast Ohio. For an Ohio job,
+        send us the ZIP code and we’ll confirm coverage.
+      </p>
       <nav className="area-directory__list" aria-label="Pennsylvania service areas">
         {serviceAreas.map((area) => (
           <Link href={area.href} key={area.href}>
@@ -21,9 +24,7 @@ export default function Page() {
           </Link>
         ))}
       </nav>
-      <div className="area-directory__ohio">
-        <h2>Northeast Ohio</h2>
-        <p>Send the ZIP code with your estimate and we will confirm whether we can take the job.</p>
+      <div className="button-row">
         <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
       </div>
     </section>

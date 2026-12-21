@@ -476,8 +476,7 @@
 .estimate-thanks h1{font-size:clamp(42px,5vw,68px);max-width:14em;margin:8px 0 18px}
 .estimate-thanks p{max-width:540px;color:#3c3e39;font-size:16px;line-height:1.6}
 .estimate-thanks code{font-family:var(--sans);font-size:14px;letter-spacing:.04em}
-.estimate-thanks .text-button{margin-top:22px}
-.estimate-thanks .form-note{text-align:left}
+.estimate-thanks .estimate-contact{flex-direction:column;align-items:flex-start;gap:12px}
 @media(max-width:700px){
   .estimate-fields,.estimate-uploads{grid-template-columns:1fr}
   .estimate-fields .span-2{grid-column:auto}
@@ -564,20 +563,15 @@
 .home-work__photo img{object-fit:cover}
 .home-work__card h3,.home-work__card h2{font-family:var(--sans);font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px}
 .home-work__card p{color:#3c3e39;margin:0 0 10px}
-.home-work__card span{border-bottom:1px solid currentColor;padding-bottom:2px}
-.home-groups{display:grid;grid-template-columns:repeat(5,1fr);gap:36px 28px}
-.home-groups h3,.home-also h3{font-family:var(--sans);font-size:18px;font-weight:500;letter-spacing:-.01em;margin:0 0 8px}
-.home-groups ul,.home-also ul{list-style:none;margin:0;padding:0}
-.home-groups a,.home-also a,.home-areas a{display:block;padding:12px 0;border-top:1px solid var(--line)}
-.home-groups a:hover,.home-also a:hover,.home-areas a:hover,.home-work__card:hover h3,.home-work__card:hover h2{color:var(--bronze)}
-.home-also{margin-top:36px;max-width:280px}
+.home-groups{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:0;padding:0;list-style:none}
+.home-groups li{padding:16px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.7}
+.home-groups a,.home-expect p a{text-decoration:underline;text-underline-offset:4px}
+.home-groups a:hover,.home-expect p a:hover,.home-work__card:hover h3,.home-work__card:hover h2{color:var(--bronze)}
 .home-expect{padding:0 0 88px}
 .home-expect__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .home-expect__photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#222}
 .home-expect__photo img{object-fit:cover}
 .home-expect p{font-size:18px;line-height:1.55;max-width:36rem;margin:0}
-.home-areas{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
-.home-areas span{display:block;padding:12px 0;border-top:1px solid var(--line);color:#5d5f5a}
 .home-close{padding:72px 0;background:var(--ink);color:#fff}
 .home-close h2{margin-bottom:20px}
 .home-close__actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
@@ -591,7 +585,7 @@
 .project-index{padding-top:12px}
 .case-hero .wrap h1{margin-bottom:12px}
 @media(max-width:900px){
-  .home-groups{grid-template-columns:1fr 1fr}
+  .home-groups{grid-template-columns:1fr}
   .home-expect__grid,.home-work{grid-template-columns:1fr}
   .cta-band .wrap{grid-template-columns:1fr}
   .home-hero--photo{display:block;min-height:0}
@@ -605,11 +599,7 @@
 .financing-hero>p:not(.financing-pending){margin:0 0 18px;max-width:38rem;font-size:17px;line-height:1.5;color:#3c3e39}
 .financing-hero .button-row{margin-top:0;align-items:center;gap:16px 28px}
 .financing-how{padding:40px 0 12px}
-.financing-how h2{font-family:var(--sans);font-weight:500;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;line-height:1.2;margin:0 0 14px}
-.financing-how ol{margin:0 0 16px;padding-left:1.2em;max-width:40rem}
-.financing-how li{margin:0 0 8px;font-size:17px;line-height:1.45}
 .financing-credit{max-width:40rem;margin:0 0 18px;color:#3c3e39}
-.financing-phone{margin:0 0 8px;font-size:18px}
 .financing-disclosure{padding:28px 0 88px}
 .financing-disclosure p{font-size:14px;line-height:1.6;color:#3c3e39}
 @media(max-width:620px){
@@ -658,25 +648,15 @@
 .service-photo .wide-visual{height:min(460px,68vw);margin:0}
 .service-photo__note{margin:12px 0 0;font-size:16px}
 .service-photo__note a{border-bottom:1px solid currentColor}
-.job-feature{display:grid;gap:28px;align-items:center;padding:8px 0 12px}
-.job-feature__copy h2{margin:0 0 16px}
-.job-feature__copy p{max-width:36rem;font-size:18px;line-height:1.55;margin:0 0 16px}
-.job-feature__copy a{border-bottom:1px solid currentColor}
-.job-feature .wide-visual{position:relative;height:min(460px,68vw);margin:0;overflow:hidden}
-@media(min-width:900px){
-  .job-feature{grid-template-columns:minmax(260px,.9fr) minmax(0,1.15fr);gap:40px}
-}
 .service-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:22px 0 48px}
 .service-links a{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:16px}
 .area-directory__list,.area-services{display:flex;flex-direction:column;max-width:32rem;margin-top:8px}
-.area-directory__list a,.area-services a,.area-nearby a{display:block;padding:12px 0;border-top:1px solid var(--line);font-size:18px}
-.area-directory__ohio{margin-top:36px}
-.area-directory__ohio h2{font-family:var(--sans);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.2;margin:0 0 12px}
+.area-directory__list a,.area-services a{display:block;padding:12px 0;border-top:1px solid var(--line);font-size:18px}
+.service-group{margin-top:36px}
+.service-group h2{font-family:var(--sans);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.2;margin:0 0 12px}
 .service-directory{list-style:none;margin:0;padding:0;max-width:40rem}
 .service-directory li{padding:14px 0;border-top:1px solid var(--line)}
 .service-directory a{font-size:18px;border-bottom:1px solid currentColor}
-.service-directory p{margin:6px 0 0;font-size:16px;line-height:1.5}
-.area-nearby{max-width:1240px;margin:0 auto 72px;padding-bottom:12px}
 .about-follow{padding-top:8px}
 .estimate-form--native legend{font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}
 .estimate-form label{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink)}
@@ -692,7 +672,6 @@
 }
 @media(max-width:620px){
   .home-section{padding:64px 0}
-  .home-groups,.home-areas{grid-template-columns:1fr}
   .home-close__actions{flex-direction:column;align-items:flex-start}
   .plain-page{padding-top:120px}
   .page-hero--service h1{font-size:34px}
