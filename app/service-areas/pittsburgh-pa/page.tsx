@@ -13,14 +13,16 @@ export default function Page() {
     <LocationPage
       location={{
         name: "Greater Pittsburgh",
-        heading: "Roofing and siding in Greater Pittsburgh",
+        heading: "Roofing and siding in Pittsburgh, PA",
         path: "/service-areas/pittsburgh-pa",
         intro: (
           <>
-            <Link href="/metal-roofing">Metal roofing in Greater Pittsburgh</Link> covers exposed-fastener and
-            standing seam roofs. Windows, doors, garages, and pole buildings for homes and commercial buildings.
+            We install <Link href="/metal-roofing" aria-label="Metal roofing in Greater Pittsburgh">metal roofing</Link>{" "}
+            and replace shingle roofs and siding on homes around Pittsburgh. We also work on metal roofs and
+            siding for commercial buildings.
           </>
         ),
+        services: ["metal-roofing", "shingle-roofing", "commercial"],
       }}
     />
   );

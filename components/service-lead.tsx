@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd, JsonLd } from "@/components/seo";
 import { Button } from "@/components/ui";
 import { serviceSections, type ServicePoint } from "@/lib/service-sections";
 import { absoluteUrl } from "@/lib/seo";
-import { serviceStory, type CopyRun, type StorySection } from "@/lib/service-stories";
+import { serviceStory, type CopyRun, type ServiceStory, type StorySection } from "@/lib/service-stories";
 import {
   estimateHrefForService,
   faqSchema,
@@ -71,20 +71,6 @@ function Article({
   );
 }
 
-function FaqAnswer({ item }: { item: ServiceFaq }) {
-  const link = item.answerLink;
-  if (!link) return <p>{item.answer}</p>;
-  const index = item.answer.indexOf(link.text);
-  if (index === -1) return <p>{item.answer}</p>;
-  return (
-    <p>
-      {item.answer.slice(0, index)}
-      <Link href={link.href}>{link.text}</Link>
-      {item.answer.slice(index + link.text.length)}
-    </p>
-  );
-}
-
 function DetailList({ points }: { points: ServicePoint[] }) {
   return (
     <div className="service-points">
@@ -137,16 +123,17 @@ export function ServicePageFrame({
   breadcrumb,
   title,
   copy,
+  secondParagraph,
   estimateHref,
+  closingEstimateLabel,
   details,
   photo,
   projectHref,
   projectLabel,
   showFinancing = true,
   faqs,
-  faqHeading,
+  links,
   children,
-  beforePhoto,
   trailing,
   article,
   assurance,
@@ -157,16 +144,17 @@ export function ServicePageFrame({
   breadcrumb: { name: string; path: string };
   title: string;
   copy: string | CopyRun[];
+  secondParagraph?: string;
   estimateHref: string;
+  closingEstimateLabel?: string;
   details: ServicePoint[];
   photo?: ServicePhoto;
   projectHref?: string;
   projectLabel?: string;
   showFinancing?: boolean;
   faqs: ServiceFaq[];
-  faqHeading?: string;
+  links?: ServiceStory["links"];
   children?: React.ReactNode;
-  beforePhoto?: React.ReactNode;
   trailing?: React.ReactNode;
   article?: StorySection[];
   assurance?: string;
@@ -178,6 +166,7 @@ export function ServicePageFrame({
       {jsonLd.map((data, index) => (
         <JsonLd data={data} key={index} />
       ))}
+      {faqs.length ? <JsonLd data={faqSchema(faqs)} /> : null}
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: absoluteUrl("/") },
@@ -188,9 +177,12 @@ export function ServicePageFrame({
       <section className="plain-page wrap service-open">
         <h1>{title}</h1>
         {Array.isArray(copy) ? <RichParagraph runs={copy} /> : <p>{copy}</p>}
-        <div className="button-row">
-          <Button href={estimateHref}>Get a free estimate</Button>
-        </div>
+        {secondParagraph ? <p>{secondParagraph}</p> : null}
+        {!closingEstimateLabel && (
+          <div className="button-row">
+            <Button href={estimateHref}>Get a free estimate</Button>
+          </div>
+        )}
         {assurance ? <p className="service-assurance">{assurance}</p> : null}
       </section>
 
@@ -202,8 +194,6 @@ export function ServicePageFrame({
           <DetailList points={details} />
         </section>
       ) : null}
-
-      {beforePhoto}
 
       {children ? <div className="service-photo wrap">{children}</div> : null}
       {!children && photo ? (
@@ -223,15 +213,27 @@ export function ServicePageFrame({
         />
       ) : null}
 
-      <nav className="service-links wrap" aria-label="Related links">
-        <Link href="/service-areas">Service areas</Link>
-        {showFinancing ? (
-          <FinancingCta location="service_compact" className="service-links__item">
-            Financing
-          </FinancingCta>
-        ) : null}
-        {projectHref ? <Link href={projectHref}>{projectLabel || "See the project"}</Link> : null}
-      </nav>
+      {links === undefined ? (
+        <nav className="service-links wrap" aria-label="Related links">
+          <Link href="/service-areas">Service areas</Link>
+          {showFinancing ? (
+            <FinancingCta location="service_compact" className="service-links__item">
+              Financing
+            </FinancingCta>
+          ) : null}
+          {projectHref ? <Link href={projectHref}>{projectLabel || "See the project"}</Link> : null}
+        </nav>
+      ) : links.length ? (
+        <nav className="service-links wrap" aria-label="Related links">
+          {links.map(({ href, text }) => <Link key={href} href={href}>{text}</Link>)}
+        </nav>
+      ) : null}
+
+      {closingEstimateLabel && (
+        <div className="wrap service-cta service-cta--final">
+          <Button href={estimateHref}>{closingEstimateLabel}</Button>
+        </div>
+      )}
 
       {estimateBreaks ? (
         <div className="wrap service-cta service-cta--final">
@@ -242,13 +244,13 @@ export function ServicePageFrame({
       {faqs.length ? (
         <section className="faq wrap" aria-labelledby="service-faq">
           <h2 id="service-faq" className="plain-title">
-            {faqHeading || "Questions"}
+            Questions
           </h2>
           <div className="faq-list">
             {faqs.map((item) => (
               <article key={item.question}>
                 <h3>{item.question}</h3>
-                <FaqAnswer item={item} />
+                <p>{item.answer}</p>
               </article>
             ))}
           </div>
@@ -288,11 +290,11 @@ export function ServiceLeadPage({
           headline: story?.title ?? service.headline,
           metaDescription: story?.description ?? service.metaDescription,
         }),
-        ...(faqs.length ? [faqSchema(faqs)] : []),
       ]}
       breadcrumb={{ name: service.navLabel, path: service.path }}
       title={story?.heading ?? story?.title ?? title ?? service.navLabel}
       copy={story?.intro ?? service.heroCopy}
+      secondParagraph={story?.secondParagraph}
       estimateHref={quoteHref}
       details={story ? [] : sections.details}
       photo={children ? undefined : service.photos[0]}
@@ -300,7 +302,7 @@ export function ServiceLeadPage({
       projectLabel={sections.projectLabel}
       showFinancing={sections.showFinancing !== false}
       faqs={faqs}
-      faqHeading={story?.faqHeading}
+      links={story?.links}
       trailing={trailing}
       article={story?.sections}
       assurance={assurance}

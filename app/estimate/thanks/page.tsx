@@ -23,9 +23,9 @@ export default async function EstimateThanksPage({ searchParams }: PageProps) {
   return (
     <section className="estimate">
       <div className="wrap estimate-thanks">
-        <h1>Thanks — we got your estimate request.</h1>
+        <h1>We got your estimate request</h1>
         <p>
-          A confirmation is on the way to the email you entered. We will also follow up by phone.
+          Thanks for reaching out. We’ll give you a call to talk about the job.
           {ref ? (
             <>
               {" "}
@@ -33,13 +33,10 @@ export default async function EstimateThanksPage({ searchParams }: PageProps) {
             </>
           ) : null}
         </p>
-        <p className="estimate-contact">
+        <nav className="estimate-contact" aria-label="Estimate follow-up">
           <PhoneLink className="estimate-contact__phone" prefix={"Call\u00A0"} />
-        </p>
-        <Link className="text-button text-button--ink" href="/estimate">
-          Submit another request
-        </Link>
-        <p className="form-note">PA Registered & Fully Insured</p>
+          <Link href="/estimate">Submit another request</Link>
+        </nav>
       </div>
     </section>
   );

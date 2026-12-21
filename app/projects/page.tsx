@@ -13,14 +13,14 @@ const projects = [
   {
     href: "/projects/black-board-and-batten-barn",
     name: "Black board-and-batten barn",
-    copy: "We installed black board-and-batten siding on the existing barn.",
+    copy: "We installed black metal siding on an existing barn.",
     src: blackMetalSidingWoodDoors.src,
     alt: blackMetalSidingWoodDoors.alt,
   },
   {
     href: "/projects/complete-metal-exterior-transformation",
-    name: "Metal roofing and siding",
-    copy: "We installed a metal roof, vertical metal siding, and matching trim.",
+    name: "Commercial metal roof and siding",
+    copy: "We installed a metal roof, vertical siding, and matching trim.",
     src: "/images/metal-exterior-wide.png",
     alt: "Completed metal roofing and vertical metal siding",
   },
@@ -30,7 +30,7 @@ export default function Page() {
   return (
     <>
       <section className="plain-page wrap">
-        <h1>Our work</h1>
+        <h1>Recent work</h1>
       </section>
       <section className="home-section wrap project-index">
         <div className="home-work">
@@ -41,7 +41,6 @@ export default function Page() {
               </div>
               <h2>{project.name}</h2>
               <p>{project.copy}</p>
-              <span>View the project</span>
             </Link>
           ))}
         </div>

@@ -176,38 +176,3 @@ export function Process({
     </section>
   );
 }
-
-type ProjectCTAProps = {
-  title?: string;
-  copy?: string;
-  estimateHref?: string;
-  estimateLabel?: string;
-  showCall?: boolean;
-};
-
-export function ProjectCTA({
-  title = "Get a free estimate",
-  copy,
-  estimateHref = ESTIMATE_HREF,
-  estimateLabel = "Get a free estimate",
-  showCall = true,
-}: ProjectCTAProps = {}) {
-  return (
-    <section className="cta-band">
-      <div className="wrap">
-        <div>
-          <h2>{title}</h2>
-          {copy ? <p className="cta-band__copy">{copy}</p> : null}
-        </div>
-        <div className="button-row cta-band__actions">
-          <Button href={estimateHref} light>
-            {estimateLabel}
-          </Button>
-          {showCall ? (
-            <PhoneLink className="text-button text-button--on-dark" prefix="CALL " />
-          ) : null}
-        </div>
-      </div>
-    </section>
-  );
-}

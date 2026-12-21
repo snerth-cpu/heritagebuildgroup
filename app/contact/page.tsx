@@ -12,13 +12,14 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <section className="plain-page wrap">
-      <h1>Contact</h1>
+      <h1>Contact HBG Roofing &amp; Contracting</h1>
+      <p>Have a project in mind? Call or email Scott.</p>
       <ul className="contact-list">
         <li>
-          <PhoneLink />
+          <strong>Phone</strong> <PhoneLink />
         </li>
         <li>
-          <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
+          <strong>Email</strong> <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
         </li>
         <li>
           <Link href={ESTIMATE_HREF}>Get a free estimate</Link>

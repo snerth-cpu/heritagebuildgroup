@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LocationPage } from "@/components/location-page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,15 +12,11 @@ export default function Page() {
     <LocationPage
       location={{
         name: "Cranberry Township",
-        heading: "Roofing and siding in Cranberry Township",
+        heading: "Roofing and siding in Cranberry Township, PA",
         path: "/service-areas/cranberry-township-pa",
-        intro: (
-          <>
-            We do roofing and siding in Cranberry Township. We replace siding on homes and install metal roofs on{" "}
-            <Link href="/commercial">commercial buildings</Link>.
-          </>
-        ),
-        estimateFirst: true,
+        intro:
+          "We replace roofs and siding on homes in Cranberry Township and nearby communities. We also install metal roofs and siding on local commercial buildings.",
+        services: ["metal-roofing", "shingle-roofing", "commercial"],
       }}
     />
   );

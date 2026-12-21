@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Button } from "@/components/ui";
-import { PhoneLink } from "@/components/phone-link";
 import { BUSINESS_HIC, ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -14,7 +13,11 @@ export default function Page() {
   return (
     <>
       <section className="plain-page wrap">
-        <h1>About</h1>
+        <h1>About HBG Roofing &amp; Contracting</h1>
+        <p>
+          We’re a Western Pennsylvania contractor. We replace roofs and siding, work on commercial buildings,
+          and build garages, pole barns, and additions.
+        </p>
       </section>
       <div className="plain-photo wrap">
         <Image
@@ -27,10 +30,7 @@ export default function Page() {
       </div>
       <section className="plain-page wrap about-follow">
         <p>You’ll have one person to call from the estimate through the job.</p>
-        <p>
-          <PhoneLink />
-        </p>
-        <p>PA registered and fully insured. {BUSINESS_HIC}.</p>
+        <p>We’re registered in Pennsylvania and fully insured. {BUSINESS_HIC}.</p>
         <div className="button-row">
           <Button href={ESTIMATE_HREF}>Get a free estimate</Button>
         </div>

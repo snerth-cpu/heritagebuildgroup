@@ -58,7 +58,7 @@ export default function Page() {
         </div>
         <div className="wrap">
           <h1>Black board-and-batten barn</h1>
-          <p>We installed black board-and-batten siding on the existing barn.</p>
+          <p>We installed black board-and-batten metal siding on this existing barn.</p>
         </div>
       </section>
 
@@ -127,7 +127,7 @@ export default function Page() {
 
       <section className="project-stage project-stage--cream">
         <div className="wrap">
-          <h2 className="plain-title">During</h2>
+          <h2 className="plain-title">During the job</h2>
           <ProjectGallery images={during.filter((image) => image.feature)} shape="portrait" />
         </div>
       </section>

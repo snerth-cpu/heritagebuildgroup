@@ -12,9 +12,11 @@ export default function Page() {
     <LocationPage
       location={{
         name: "Mercer County",
-        heading: "Roofing and siding in Mercer County",
+        heading: "Roofing and siding in Mercer County, PA",
         path: "/service-areas/mercer-county-pa",
-        intro: "Garages and pole buildings for homes, businesses, and working properties.",
+        intro:
+          "We replace roofing and siding on homes, barns, and businesses in Mercer County. If your barn is already standing and needs new siding, we do that work too.",
+        services: ["metal-roofing", "barn-siding", "pole-buildings"],
       }}
     />
   );

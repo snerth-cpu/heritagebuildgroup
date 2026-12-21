@@ -50,10 +50,10 @@ export default function Page() {
           />
         </div>
         <div className="wrap">
-          <h1>Metal roofing and siding</h1>
+          <h1>Commercial metal roof and siding</h1>
           <p>
-            <Link href="/metal-roofing">Metal roofing</Link>, vertical metal siding, and matching trim on this
-            commercial building.
+            We installed a new <Link href="/metal-roofing">metal roof</Link>, vertical metal siding, and
+            matching trim on this commercial building.
           </p>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function Page() {
           <nav className="inline-links" aria-label="Services shown in this project">
             {project.services.map((service) => (
               <Link href={service.href} key={service.href}>
-                {service.name}
+                {service.href === "/commercial" ? "Commercial roofing and siding" : service.name}
               </Link>
             ))}
           </nav>

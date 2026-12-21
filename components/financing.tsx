@@ -12,7 +12,6 @@ import {
   isAcornApplicationLive,
 } from "@/lib/financing";
 import { trackFinancingClick } from "@/lib/analytics";
-import { PhoneLink } from "@/components/phone-link";
 import { ESTIMATE_HREF } from "@/lib/seo";
 import { Button } from "@/components/ui";
 
@@ -180,51 +179,6 @@ export function FinancingHomeSection() {
   );
 }
 
-/** Compact financing callout for service pages — sits near estimate CTAs. */
-export function FinancingCompact({
-  context = "your project",
-  showDetailsLink = false,
-  embedded = false,
-}: {
-  context?: string;
-  /** When the apply button leaves the site, also link to the HBG financing page. */
-  showDetailsLink?: boolean;
-  /** Section heading is already on the page. */
-  embedded?: boolean;
-}) {
-  return (
-    <aside className="financing-compact" aria-label="Financing options">
-      <div className="financing-compact__inner">
-        <div>
-          {embedded ? null : <p className="eyebrow">FLEXIBLE FINANCING</p>}
-          {embedded ? null : <h3>Pay over time for {context}.</h3>}
-          <p>
-            Explore financing options up to $100,000 through Acorn Finance. Checking prequalified
-            offers does not impact your credit score.
-          </p>
-        </div>
-        <div className="button-row">
-          {isAcornApplicationLive ? (
-            <FinancingCta location="service_compact" apply className="button button--ghost" />
-          ) : (
-            <FinancingCta location="service_compact" className="button button--ghost">
-              {showDetailsLink ? "FINANCING DETAILS" : undefined}
-            </FinancingCta>
-          )}
-          {showDetailsLink && isAcornApplicationLive ? (
-            <FinancingCta location="service_compact" className="text-button text-button--ink">
-              FINANCING DETAILS
-            </FinancingCta>
-          ) : null}
-        </div>
-      </div>
-      <p className="financing-compact__note">
-        Subject to credit approval. Rates, terms, and eligibility vary by lender.
-      </p>
-    </aside>
-  );
-}
-
 /** Dedicated financing page body sections. */
 export function FinancingPageContent() {
   return (
@@ -232,7 +186,7 @@ export function FinancingPageContent() {
       <section className="simple-hero wrap financing-hero">
         <h1>Home improvement financing</h1>
         <p>
-          Planning a roof, siding, or another exterior project? If you’d rather pay over time, you can check financing offers through Acorn Finance.
+          If you’d like to pay for your project over time, you can check financing offers through Acorn Finance.
         </p>
         <div className="button-row financing-hero__actions">
           {isAcornApplicationLive ? (
@@ -256,17 +210,8 @@ export function FinancingPageContent() {
         ) : null}
       </section>
 
-      <section className="financing-how wrap" aria-labelledby="financing-how-heading">
-        <h2 id="financing-how-heading">How it works</h2>
-        <ol>
-          <li>Get a written estimate from HBG.</li>
-          <li>Check prequalified offers through Acorn.</li>
-          <li>Review any offer with the lender.</li>
-        </ol>
+      <section className="financing-how wrap" aria-label="Credit check">
         <p className="financing-credit">{FINANCING_CREDIT_EXPLANATION}</p>
-        <p className="financing-phone">
-          <PhoneLink />
-        </p>
       </section>
 
       <section className="financing-disclosure wrap" aria-label="Financing disclosures">

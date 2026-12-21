@@ -239,7 +239,7 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
       onPointerDown={markFormStart}
     >
       <fieldset className="estimate-section">
-        <legend>Your contact details</legend>
+        <legend>How to reach you</legend>
         <div className="estimate-fields">
           <label className="span-2" htmlFor={`${formId}-name`}>
             Full name <span className="req" aria-hidden="true">*</span>
@@ -308,7 +308,7 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
       </fieldset>
 
       <fieldset className="estimate-section">
-        <legend>The project</legend>
+        <legend>About the project</legend>
         <div className="estimate-fields">
           <label htmlFor={`${formId}-zip`}>
             Project ZIP code <span className="req" aria-hidden="true">*</span>
@@ -493,7 +493,7 @@ export function EstimateForm({ serviceSlug }: { serviceSlug?: string }) {
       ) : null}
 
       <button type="submit" className="submit" disabled={submitting}>
-        <span>{submitting ? "Sending…" : "Request my free estimate"}</span>
+        <span>{submitting ? "Sending…" : "Send estimate request"}</span>
         <span aria-hidden="true">{submitting ? "…" : "↗"}</span>
       </button>
       <p className="form-note form-note--consent">

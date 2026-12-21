@@ -58,7 +58,7 @@ export const barnProjectImages = {
     {
       src: `${BARN_ROOT}/02_PROGRESS/progress-siding-removed-crew.jpg`,
       alt: "Crew working with the barn framing exposed",
-      caption: "Siding off, framing open.",
+      caption: "Framing exposed after the old siding came off",
       feature: true,
     },
     {
@@ -69,7 +69,7 @@ export const barnProjectImages = {
     {
       src: `${BARN_ROOT}/02_PROGRESS/progress-side-wall-install.jpg`,
       alt: "Crew installing black metal siding on the barn side wall",
-      caption: "Working across the long wall.",
+      caption: "Work along the long wall",
       feature: true,
     },
     {
@@ -136,7 +136,7 @@ export const barnProjectImagesFlat = {
  */
 export const barnBeforeAfterPairs = [
   {
-    label: "Front elevation",
+    label: "Front of the barn",
     before: barnProjectImagesFlat.beforeFront,
     after: barnProjectImagesFlat.afterFront,
   },

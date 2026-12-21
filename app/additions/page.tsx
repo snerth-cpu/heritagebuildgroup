@@ -1,5 +1,5 @@
 import { ServicePageFrame } from "@/components/service-lead";
-import { estimateHrefForService, faqSchema } from "@/lib/services";
+import { estimateHrefForService } from "@/lib/services";
 import { serviceStory } from "@/lib/service-stories";
 import { SITE_URL, absoluteUrl, pageMetadata } from "@/lib/seo";
 
@@ -30,12 +30,13 @@ const serviceSchema = {
 export default function Page() {
   return (
     <ServicePageFrame
-      jsonLd={[serviceSchema, faqSchema(story.faqs)]}
+      jsonLd={[serviceSchema]}
       breadcrumb={{ name: "Additions", path: PAGE_PATH }}
-      title={story.title}
+      title={story.heading ?? story.title}
       copy={story.intro}
       estimateHref={estimateHrefForService("additions")}
       details={[]}
+      links={story.links}
       article={story.sections}
       faqs={story.faqs}
     />
