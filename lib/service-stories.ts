@@ -115,6 +115,15 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
           ],
         ],
       },
+      {
+        id: "architectural-shingles",
+        heading: "Architectural shingles",
+        paragraphs: [
+          [
+            "I usually recommend architectural shingles. They give the roof more depth, hold up better than basic three-tab shingles, and are a good value for most homeowners.",
+          ],
+        ],
+      },
     ],
     faqHeading: "Common questions",
     faqs: [
@@ -480,15 +489,12 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
     description:
       "Exterior entry door replacement for homes around Pittsburgh. This is the pedestrian door, not a garage door.",
     intro:
-      "We replace exterior entry doors on houses around Pittsburgh. That's the door you walk through. It is not a garage door, and we don't install or replace overhead garage doors as their own job.",
+      "We replace front, side, and back doors around Pittsburgh, including front doors with glass panels or sidelights.",
     sections: [
       {
         id: "door-which",
         heading: "Which door this is",
         paragraphs: [
-          [
-            "Front doors, back doors, and other entry doors. One opening or a few. If you want sidelights or a glass insert, say so. If you don't, we won't add them. The opening gets measured so the new door fits, and it gets set so it closes and the weather seal has a chance.",
-          ],
           [
             "The photo is representative, not an HBG door. If what you need is an overhead door on a building we are constructing, that belongs with a ",
             { href: "/garages", text: "detached garage" },
@@ -615,7 +621,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
     description:
       "Detached garage construction around Pittsburgh, sized for the vehicles and the door height. Not a garage-door replacement service.",
     intro:
-      "We build detached garages around Pittsburgh. The job is the building: how many vehicles have to fit, and whether the door needs extra height for a truck, a lift, or shop use.",
+      "We build detached garages in Western Pennsylvania. If you’re parking a work truck or camper, tell us what you drive so we can size the door. If you’re setting up a shop, we’ll plan around the space you need for a bench or lift.",
     sections: [
       {
         id: "garage-building",

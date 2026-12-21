@@ -88,8 +88,7 @@ export default function Home() {
         <div className="wrap home-hero__content">
           <h1>Roofing Contractors Serving Greater Pittsburgh.</h1>
           <p>
-            Shingle and metal roofing, siding, gutters and exterior contracting throughout Western Pennsylvania
-            and Northeast Ohio. Financing options available.
+            We replace roofs and siding around Pittsburgh and across Western Pennsylvania. We also build detached garages, pole barns, and home additions.
           </p>
           <div className="button-row">
             <Button href={ESTIMATE_HREF} light>

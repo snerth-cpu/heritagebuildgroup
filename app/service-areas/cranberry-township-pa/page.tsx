@@ -17,7 +17,7 @@ export default function Page() {
         path: "/service-areas/cranberry-township-pa",
         intro: (
           <>
-            We do roofing and siding in Cranberry Township. We replace siding on homes and install metal roofs on{" "}
+            We replace roofs and siding on homes in Cranberry Township. We also install metal roofs and siding on local{" "}
             <Link href="/commercial">commercial buildings</Link>.
           </>
         ),
