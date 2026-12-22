@@ -587,7 +587,8 @@
 .project-location{margin:10px 0 0}
 .project-location a{border-bottom:1px solid currentColor}
 .area-projects{display:grid;gap:28px;max-width:32rem;margin:36px 0 8px}
-.area-project{display:block}
+.area-project{display:block;scroll-margin-bottom:88px}
+.project-location a{scroll-margin-bottom:88px}
 .area-project__photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#222;margin-bottom:14px}
 .area-project__photo img{object-fit:cover}
 .area-project h2{font-family:var(--sans);font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px}
