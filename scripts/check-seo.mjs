@@ -49,6 +49,31 @@ for (const url of urls) {
   if (url.pathname === "/" || url.pathname === "/services") {
     assert.match(html, /href="\/estimate\?service=gutters#estimate-form">Gutters<\/a>/);
   }
+  if (url.pathname === "/service-areas/pittsburgh-pa") {
+    assert.match(html, /href="\/projects\/complete-metal-exterior-transformation"/);
+    assert.match(html, /Pittsburgh, PA/);
+    assert.doesNotMatch(html, /Sharon, PA/);
+  }
+  if (url.pathname === "/service-areas/mercer-county-pa") {
+    assert.match(html, /href="\/projects\/black-board-and-batten-barn"/);
+    assert.match(html, /Sharon, PA/);
+    assert.doesNotMatch(html, /href="\/projects\/complete-metal-exterior-transformation"/);
+  }
+  if (
+    url.pathname === "/service-areas/cranberry-township-pa" ||
+    url.pathname === "/service-areas/butler-county-pa" ||
+    url.pathname === "/service-areas/erie-county-pa"
+  ) {
+    assert.doesNotMatch(html, /href="\/projects\/(complete-metal-exterior-transformation|black-board-and-batten-barn)"/);
+  }
+  if (url.pathname === "/projects/complete-metal-exterior-transformation") {
+    assert.match(html, /href="\/service-areas\/pittsburgh-pa">Pittsburgh, PA<\/a>/);
+    assert.match(html, /"contentLocation":\{"@type":"Place","name":"Pittsburgh, PA"\}/);
+  }
+  if (url.pathname === "/projects/black-board-and-batten-barn") {
+    assert.match(html, /href="\/service-areas\/mercer-county-pa">Sharon, PA<\/a>/);
+    assert.match(html, /"contentLocation":\{"@type":"Place","name":"Sharon, PA"\}/);
+  }
   if (url.pathname === "/services") {
     const schema = Array.from(html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs),
       ([, data]) => JSON.parse(data)).find(data => data.hasOfferCatalog);
