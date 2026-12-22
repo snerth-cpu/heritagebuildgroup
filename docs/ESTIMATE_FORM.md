@@ -22,7 +22,7 @@ This branch ships a first-party `/estimate` form aligned with the archived Jobbe
 | Phone | Yes | 10-digit U.S. number, `autocomplete="tel"` |
 | Email | Yes | `autocomplete="email"` |
 | Project ZIP | Yes | 5-digit or ZIP+4 |
-| Project type | Yes | Dropdown of every current HBG service. `?service=` from a service page preselects it; the customer can change it. |
+| Project type | Yes | Dropdown of every current HBG service. `?service=` preselects the service; the customer can change it. Gutters links on `/` and `/services` use `/estimate?service=gutters#estimate-form` directly. |
 | Desired timeline | No | Ready to start, 30 days, 1–3 months, 3–6 months, or planning |
 | Project description | No | Free text. No budget field. |
 | Photos | No | JPEG, PNG, WebP, or HEIC. Up to 4, 4 MB each. Type is checked from file contents. |

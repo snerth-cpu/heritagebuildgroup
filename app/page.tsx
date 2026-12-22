@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui";
 import { barnBeforeAfterPrimary, blackMetalSidingWoodDoors } from "@/lib/projects";
 import { FinancingCta } from "@/components/financing";
+import { estimateHrefForService } from "@/lib/services";
 import {
   pageMetadata,
   ESTIMATE_HREF,
@@ -78,7 +79,7 @@ export default function Home() {
             <Link href="/barn-siding">barn siding</Link>
           </li>
           <li>
-            <Link href={ESTIMATE_HREF}>Gutters</Link>,{" "}
+            <Link href={estimateHrefForService("gutters")}>Gutters</Link>,{" "}
             <Link href="/window-replacement">replacement windows</Link>, and{" "}
             <Link href="/door-replacement">exterior doors</Link>
           </li>

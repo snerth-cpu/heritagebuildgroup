@@ -1,5 +1,4 @@
-import { ESTIMATE_HREF } from "@/lib/seo";
-import type { ServiceFaq, ServiceSlug } from "@/lib/services";
+import { estimateHrefForService, type ServiceFaq, type ServiceSlug } from "@/lib/services";
 
 export type CopyRun = string | { href: string; text: string };
 
@@ -525,7 +524,7 @@ export const serviceDirectory = [
   {
     title: "Gutters, windows, and doors",
     items: [
-      { href: ESTIMATE_HREF, label: "Gutters" },
+      { href: estimateHrefForService("gutters"), label: "Gutters" },
       { href: "/window-replacement", label: "Window replacement" },
       { href: "/door-replacement", label: "Exterior door replacement" },
     ],
