@@ -104,7 +104,13 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
     description:
       "Asphalt shingle roofs in the Pittsburgh area. Send the property address and what you're seeing. HBG puts the estimate in writing.",
     heading: "Asphalt shingle roofing in Pittsburgh",
-    intro: "We replace asphalt shingle roofs in Pittsburgh, Cranberry Township, and surrounding areas.",
+    intro: [
+      "We replace asphalt shingle roofs in ",
+      { href: "/service-areas/pittsburgh-pa", text: "Pittsburgh" },
+      ", ",
+      { href: "/service-areas/cranberry-township-pa", text: "Cranberry Township" },
+      ", and surrounding areas.",
+    ],
     sections: [
       {
         id: "architectural-shingles",
@@ -406,7 +412,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
   "door-replacement": {
     title: "Exterior Door Replacement in Pittsburgh, PA",
     description:
-      "Exterior entry door replacement for homes around Pittsburgh. This is the pedestrian door, not a garage door.",
+      "We replace front, side, and back doors in Greater Pittsburgh, including entry doors with glass panels or sidelights.",
     heading: "Exterior door replacement in Greater Pittsburgh",
     intro: "We replace front, side, and back doors, including entry doors with glass panels or sidelights.",
     sections: [],
@@ -416,7 +422,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
   "pole-buildings": {
     title: "Pole Building Construction in Pittsburgh, PA",
     description:
-      "Pole buildings built by HBG for barns, shops, and storage around Pittsburgh. A kit is included only when HBG builds it.",
+      "We build pole barns for workshops, equipment, and hay storage across Western Pennsylvania, with metal roofing and siding available as part of the build.",
     heading: "Pole building construction in Western Pennsylvania",
     intro: [
       "We build pole barns for workshops, equipment, and hay storage. We can install the ",
@@ -443,7 +449,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
   garages: {
     title: "Detached Garage Construction in Pittsburgh, PA",
     description:
-      "Detached garage construction around Pittsburgh, sized for the vehicles and the door height. Not a garage-door replacement service.",
+      "We build detached garages for parking, storage, and workshops across Western Pennsylvania, sized for your vehicles, workbench, or lift.",
     heading: "Detached garage builder in Western Pennsylvania",
     intro:
       "We build detached garages for parking, storage, and workshop space. If you need room to open the truck doors, fit a workbench, or put in a lift, tell us up front. That helps us figure out how wide and tall to build.",
@@ -504,7 +510,11 @@ export function serviceStory(slug: string) {
   return undefined;
 }
 
-export const serviceDirectory = [
+export const serviceDirectory: {
+  title: string;
+  href?: string;
+  items: { href: string; label: string }[];
+}[] = [
   {
     title: "Roofing",
     items: [
@@ -531,6 +541,7 @@ export const serviceDirectory = [
   },
   {
     title: "Buildings and additions",
+    href: "/buildings",
     items: [
       { href: "/pole-buildings", label: "Pole buildings" },
       { href: "/garages", label: "Detached garages" },
@@ -541,4 +552,4 @@ export const serviceDirectory = [
     title: "Commercial",
     items: [{ href: "/commercial", label: "Commercial roofing and siding" }],
   },
-] as const;
+];

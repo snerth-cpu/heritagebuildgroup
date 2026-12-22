@@ -38,10 +38,34 @@ async function page(path, indexable = true) {
   return html;
 }
 
+const incoming = new Set();
 for (const url of urls) {
   assert.equal(url.origin, preferred);
-  await page(url.pathname);
+  const html = await page(url.pathname);
+  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
+    const destination = new URL(href, preferred).pathname;
+    if (destination !== url.pathname) incoming.add(destination);
+  }
+  if (url.pathname === "/" || url.pathname === "/services") {
+    assert.match(html, /href="\/estimate\?service=gutters#estimate-form">Gutters<\/a>/);
+  }
+  if (url.pathname === "/services") {
+    const schema = Array.from(html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs),
+      ([, data]) => JSON.parse(data)).find(data => data.hasOfferCatalog);
+    const offers = schema.hasOfferCatalog.itemListElement;
+    const services = Array.from(html.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><\/li>/g),
+      ([, href, label]) => [label, new URL(href, preferred).href]);
+    assert.equal(services.length, 13);
+    assert.deepEqual(offers.map(offer => [offer.itemOffered.name, offer.url]), services);
+    assert.deepEqual(
+      schema.areaServed.filter(area => area.url).map(area => area.url).sort(),
+      urls.filter(area => area.pathname.startsWith("/service-areas/")).map(area => area.href).sort(),
+    );
+  }
 }
+for (const path of paths) assert.ok(incoming.has(path), `No internal links to ${path}`);
 await page("/estimate/thanks?ref=abcd1234", false);
 await page("/estimate?service=metal-roofing");
-console.log(`Passed: ${urls.length} sitemap pages, robots.txt, confirmation and parameterized estimate.`);
+const gutters = await page("/estimate?service=gutters");
+assert.match(gutters, /<option [^>]*selected[^>]*>Gutters<\/option>/);
+console.log(`Passed: ${urls.length} sitemap pages, head tags, robots, internal links, service catalog and estimates.`);

@@ -2,8 +2,9 @@ import { LocationPage } from "@/components/location-page";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Metal Roofing & Siding Mercer County PA",
-  description: "Premium metal roofing and siding for residential, commercial, and working properties throughout Mercer County, Pennsylvania.",
+  title: "Roofing & Siding in Mercer County, PA",
+  description:
+    "We replace roofs and siding on homes, barns, and businesses across Mercer County, including new metal siding on existing barns.",
   path: "/service-areas/mercer-county-pa",
 });
 
