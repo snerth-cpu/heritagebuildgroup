@@ -32,5 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/contact", .8, "yearly"],
     ["/estimate", .9, "monthly"],
   ] as const;
-  return routes.map(([path, priority, changeFrequency]) => ({ url: absoluteUrl(path), lastModified: new Date(), changeFrequency, priority }));
+  // A deploy timestamp is not the last content edit for every page.
+  return routes.map(([path, priority, changeFrequency]) => ({ url: absoluteUrl(path), changeFrequency, priority }));
 }

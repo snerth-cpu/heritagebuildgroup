@@ -3,7 +3,8 @@ import { absoluteUrl, SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/estimate/thanks" },
+    // Crawlers need access to /estimate/thanks to see its noindex directive.
+    rules: { userAgent: "*", allow: "/" },
     sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE_URL,
   };
