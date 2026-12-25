@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui";
 import { BreadcrumbJsonLd } from "@/components/seo";
 import { areaProjects } from "@/lib/projects";
@@ -18,7 +19,7 @@ export type LocationContent = {
   name: string;
   heading: string;
   path: string;
-  intro: string;
+  intro: ReactNode;
   services: (keyof typeof serviceLabels)[];
 };
 

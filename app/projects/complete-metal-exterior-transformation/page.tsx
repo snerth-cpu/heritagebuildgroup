@@ -52,7 +52,10 @@ export default function Page() {
         </div>
         <div className="wrap">
           <h1>Commercial metal roof and siding</h1>
-          <p>We installed a new metal roof, vertical metal siding, and matching trim on this commercial building.</p>
+          <p>
+            We installed a new <Link href="/metal-roofing">metal roof</Link>, vertical metal siding, and
+            matching trim on this commercial building.
+          </p>
           <p className="project-location">
             <Link href={project.location.serviceAreaHref}>{project.location.name}</Link>
           </p>

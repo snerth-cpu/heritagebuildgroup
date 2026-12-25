@@ -10,6 +10,7 @@ export type StorySection = {
 
 export type ServiceStory = {
   title: string;
+  /** Visible H1 when it should differ from the browser title. */
   heading?: string;
   description: string;
   intro: string | CopyRun[];
@@ -37,12 +38,13 @@ export type StorySlug = ServiceSlug | "additions" | "commercial";
 export const serviceStories: Record<StorySlug, ServiceStory> = {
   "metal-roofing": {
     title: "Metal Roofing in Pittsburgh, PA.",
+    heading: "Metal Roofing in Pittsburgh, PA.",
     description:
-      "Exposed-fastener and standing seam metal roofs in the Pittsburgh area. HBG looks at the roof you have and puts the estimate in writing.",
+      "HBG installs and replaces exposed-fastener and standing seam metal roofs in Greater Pittsburgh. Whether you're replacing an existing roof or wanting a metal roof on a new build, we can get you a free estimate.",
     intro: [
-      "We install exposed-fastener and standing seam metal roofs in the ",
-      { href: "/service-areas/pittsburgh-pa", text: "Pittsburgh" },
-      " area. If you're replacing an existing roof, we'll look at what's there now and explain what the estimate includes.",
+      "We install and replace exposed-fastener and standing seam metal roofs in ",
+      { href: "/service-areas/pittsburgh-pa", text: "Greater Pittsburgh" },
+      ".",
     ],
     sections: [
       {
@@ -50,18 +52,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
         heading: "Exposed-fastener and standing seam",
         paragraphs: [
           [
-            "Exposed-fastener metal is the main roof we install. The fasteners stay visible. That's how that system is built. They're color-matched to the roof, so they blend in. It's usually the lower-cost option. Whether the old roof stays or comes off depends on the condition of the roof and what the system needs. When we install exposed-fastener metal over an existing roof, we put 1×4 furring strips down to level it. If the roof is uneven, we shim more before the new metal goes on. The written estimate explains the method.",
-          ],
-          [
-            "On standing seam, the fasteners are hidden under the seams. It can go on a house, a garage, a barn, or a commercial building. It costs more, because the panels cost more and take longer to install. For standing seam, and for a new asphalt shingle roof, whether the old roof comes off depends on the condition of the roof and what that system needs. The written estimate explains the method.",
-          ],
-          [
-            "The wide photo on this page is an exposed-fastener roof we installed on a commercial building.",
-          ],
-          [
-            "If you're comparing this with asphalt, the ",
-            { href: "/shingle-roofing", text: "shingle roofing" },
-            " page covers that option.",
+            "On an exposed-fastener roof, you can see the screws. On a standing seam roof, the seams hide them.",
           ],
         ],
       },
@@ -73,12 +64,20 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
             "Hips, valleys, and dormers add labor. Roof pitch can also affect which panels are a good fit. Chimneys, vents, and the places where the roof meets a wall are part of what we look at too.",
           ],
           [
-            "A simple gable on a house is a different job from a barn, or from a commercial roof with equipment on it. If the walls need metal as well, ",
-            { href: "/metal-siding", text: "metal siding" },
-            " can go on the same estimate.",
+            "Exposed-fastener is usually the lower-cost option. The fasteners are color-matched to the roof, so they blend in. Standing seam costs more, because the panels cost more and take longer to install. It can go on a house, a garage, a barn, or a commercial building.",
           ],
           [
-            "We also cover Western Pennsylvania and Northeast Ohio. If the job is in Ohio, include the ZIP so we can confirm we cover it. We put the work and the price in writing before we start.",
+            "Whether the old roof stays or comes off depends on the condition of the roof and the system. When we install exposed-fastener metal over an existing roof, we put 1×4 furring strips down to level it. If the roof is uneven, we shim more before the new metal goes on.",
+          ],
+          [
+            "A simple gable on a house is a different job from a barn, or from a commercial roof with equipment on it. If the walls need metal as well, ",
+            { href: "/metal-siding", text: "metal siding" },
+            " can be part of the same job. If you're comparing this with asphalt, the ",
+            { href: "/shingle-roofing", text: "shingle roofing" },
+            " page covers that option.",
+          ],
+          [
+            "We also cover Western Pennsylvania and Northeast Ohio. If the job is in Ohio, include the ZIP so we can confirm we cover it.",
           ],
         ],
       },
@@ -90,8 +89,7 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
       },
       {
         question: "Do you replace an existing roof?",
-        answer:
-          "Yes. Whether the old roof stays or comes off depends on the condition of the roof and the system. When exposed-fastener metal goes over the existing roof, we level it with 1×4 furring strips and shim more where the roof is uneven. The written estimate explains the method for that roof.",
+        answer: "Yes. Whether the old roof stays or comes off depends on the condition of the roof and the system.",
       },
       {
         question: "Can the siding be part of the same job?",

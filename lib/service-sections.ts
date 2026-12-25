@@ -16,7 +16,7 @@ const BARN_PROJECT = "/projects/black-board-and-batten-barn";
 export const serviceSections: Record<ServiceSlug, ServiceSectionContent> = {
   "metal-roofing": {
     projectHref: METAL_EXTERIOR,
-    projectLabel: "See the metal exterior project",
+    projectLabel: "See the metal roof and siding project",
     details: [],
   },
   "metal-siding": {

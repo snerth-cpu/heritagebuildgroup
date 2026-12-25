@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LocationPage } from "@/components/location-page";
 import { pageMetadata } from "@/lib/seo";
 
@@ -15,8 +16,13 @@ export default function Page() {
         name: "Greater Pittsburgh",
         heading: "Roofing and siding in Pittsburgh, PA",
         path: "/service-areas/pittsburgh-pa",
-        intro:
-          "We install metal roofing and replace shingle roofs and siding on homes around Pittsburgh. We also work on metal roofs and siding for commercial buildings.",
+        intro: (
+          <>
+            We install <Link href="/metal-roofing" aria-label="Metal roofing in Greater Pittsburgh">metal roofing</Link>{" "}
+            and replace shingle roofs and siding on homes around Pittsburgh. We also work on metal roofs and
+            siding for commercial buildings.
+          </>
+        ),
         services: ["metal-roofing", "shingle-roofing", "commercial"],
       }}
     />
