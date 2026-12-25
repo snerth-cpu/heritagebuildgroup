@@ -2,8 +2,9 @@ import { LocationPage } from "@/components/location-page";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Metal Roofing & Siding Butler County PA",
-  description: "Exposed-fastener and standing seam metal roofing, metal siding, and commercial exteriors for homes and properties across Butler County, Pennsylvania.",
+  title: "Roofing & Siding in Butler County, PA",
+  description:
+    "We replace roofs and siding on Butler County homes and build detached garages and pole barns for parking, workshops, and equipment storage.",
   path: "/service-areas/butler-county-pa",
 });
 

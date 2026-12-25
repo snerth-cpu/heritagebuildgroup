@@ -3,8 +3,9 @@ import { LocationPage } from "@/components/location-page";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Metal Roofing & Siding Pittsburgh PA",
-  description: "Exposed-fastener and standing seam metal roofing, metal siding, and commercial exteriors throughout Pittsburgh and Greater Pittsburgh, PA.",
+  title: "Roofing & Siding in Pittsburgh, PA",
+  description:
+    "We install metal roofing and replace shingle roofs and siding on Pittsburgh homes. We also work on commercial metal roofs and siding.",
   path: "/service-areas/pittsburgh-pa",
 });
 

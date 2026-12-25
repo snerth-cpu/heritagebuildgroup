@@ -16,7 +16,7 @@ export default function Page() {
       <h1>Roofing, siding, and building services</h1>
       {serviceDirectory.map((group) => (
         <div className="service-group" key={group.title}>
-          <h2>{group.title}</h2>
+          <h2>{group.href ? <Link href={group.href}>{group.title}</Link> : group.title}</h2>
           <ul className="service-directory">
             {group.items.map((item) => (
               <li key={item.href}>

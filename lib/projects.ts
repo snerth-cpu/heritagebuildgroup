@@ -11,7 +11,8 @@ export type ProjectRecord = {
   description: string;
   services: { name: string; href: string }[];
   images: string[];
-  location?: { name: string; serviceAreaHref?: string };
+  /** Only town-level locations confirmed by HBG for public use. */
+  location?: { name: string; serviceAreaHref: string };
   materials?: string[];
   completedDate?: string;
 };
@@ -224,11 +225,12 @@ export const exteriorProjectGallery = {
   ] satisfies ProjectImage[],
 };
 
-export const completeExteriorTransformation: ProjectRecord = {
+export const completeExteriorTransformation = {
   slug: "complete-metal-exterior-transformation",
-  title: "Complete Metal Exterior Transformation",
+  title: "Commercial metal roof and siding",
+  location: { name: "Pittsburgh, PA", serviceAreaHref: "/service-areas/pittsburgh-pa" },
   description:
-    "A documented exterior renovation using dark vertical metal siding, coordinated metal roofing, contrasting trim, and custom exterior details.",
+    "We installed a new metal roof, vertical metal siding, and matching trim on this commercial building in Pittsburgh, PA.",
   services: [
     { name: "Metal roofing", href: "/metal-roofing" },
     { name: "Metal siding", href: "/metal-siding" },
@@ -246,13 +248,14 @@ export const completeExteriorTransformation: ProjectRecord = {
     "metal-siding-front.png",
     "metal-roofing-roof.png",
   ],
-};
+} satisfies ProjectRecord;
 
-export const blackBoardAndBattenBarn: ProjectRecord = {
+export const blackBoardAndBattenBarn = {
   slug: "black-board-and-batten-barn",
-  title: "Black Board-and-Batten Barn",
+  title: "Black board-and-batten barn",
+  location: { name: "Sharon, PA", serviceAreaHref: "/service-areas/mercer-county-pa" },
   description:
-    "Black board-and-batten metal siding on an existing barn—shown from start through install to finish.",
+    "We installed black board-and-batten metal siding on this existing barn in Sharon, PA.",
   services: [
     { name: "Barn siding", href: "/barn-siding" },
     { name: "Metal siding", href: "/metal-siding" },
@@ -263,4 +266,9 @@ export const blackBoardAndBattenBarn: ProjectRecord = {
     ...barnProjectImages.before.map((image) => image.src.replace(/^\//, "")),
     ...barnProjectImages.during.map((image) => image.src.replace(/^\//, "")),
   ],
-};
+} satisfies ProjectRecord;
+
+export const areaProjects = [
+  { project: completeExteriorTransformation, photo: exteriorProjectGallery.after[0] },
+  { project: blackBoardAndBattenBarn, photo: barnBeforeAfterPrimary.after },
+];

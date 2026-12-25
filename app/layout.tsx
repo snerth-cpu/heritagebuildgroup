@@ -12,6 +12,9 @@ import {
   shouldEnableProductionGa,
 } from "@/lib/analytics";
 import { absoluteUrl, HOME_DESCRIPTION, HOME_TITLE, localBusinessSchema, SITE_NAME, SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
+import { serviceDirectory } from "@/lib/service-stories";
+
+const businessSchema = localBusinessSchema(serviceDirectory.flatMap(group => group.items));
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -51,7 +54,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <meta name="business-profile-verification" content="pUwGA920ow1PCS60HZTP6YHE9-gD4gdSwprHzC310W0" />
       </head>
       <body>
-        <JsonLd data={localBusinessSchema} />
+        <JsonLd data={businessSchema} />
         <Header />
         <main>{children}</main>
         <Footer />
