@@ -8,6 +8,7 @@ export const PROJECT_TYPES = [
   "shingle_roofing",
   "vinyl_siding",
   "fiber_cement_siding",
+  "gutters",
   "window_replacement",
   "door_replacement",
   "garage_door",
@@ -104,6 +105,7 @@ export const PROJECT_TYPE_LABELS: Record<ProjectType, string> = {
   metal_siding: "Metal siding",
   vinyl_siding: "Vinyl siding",
   fiber_cement_siding: "Fiber-cement siding",
+  gutters: "Gutters",
   window_replacement: "Window replacement",
   door_replacement: "Exterior door replacement",
   garage_door: "Garage door installation / replacement",
@@ -138,8 +140,8 @@ export const ESTIMATE_FORM_GROUPS: { label: string; types: ProjectType[] }[] = [
   { label: "Roofing", types: ["metal_roofing", "shingle_roofing"] },
   { label: "Siding", types: ["metal_siding", "vinyl_siding", "fiber_cement_siding"] },
   {
-    label: "Windows & doors",
-    types: ["window_replacement", "door_replacement"],
+    label: "Gutters, windows & doors",
+    types: ["gutters", "window_replacement", "door_replacement"],
   },
   { label: "Buildings & garages", types: ["pole_building", "board_and_batten", "garage"] },
   { label: "Other", types: ["additions_renovations", "commercial", "other"] },
@@ -177,6 +179,8 @@ export function projectTypeFromServiceSlug(slug?: string | null): ProjectType | 
       return "vinyl_siding";
     case "fiber-cement-siding":
       return "fiber_cement_siding";
+    case "gutters":
+      return "gutters";
     case "window-replacement":
       return "window_replacement";
     case "door-replacement":

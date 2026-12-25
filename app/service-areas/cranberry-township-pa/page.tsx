@@ -2,8 +2,9 @@ import { LocationPage } from "@/components/location-page";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Metal Roofing & Siding Cranberry Township PA",
-  description: "Residential and commercial metal roofing and siding in Cranberry Township, PA, including exposed-fastener roofs on homes.",
+  title: "Roofing & Siding in Cranberry Township, PA",
+  description:
+    "We replace roofs and siding on homes in and around Cranberry Township and install metal roofing and siding on local commercial buildings.",
   path: "/service-areas/cranberry-township-pa",
 });
 

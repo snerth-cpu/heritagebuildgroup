@@ -17,7 +17,7 @@ Published contact details:
 
 For every future project page, provide only verified details:
 
-- Project location or service area
+- Project location or service area. Confirmed for public use: the commercial metal roof and siding job was in Pittsburgh, PA, and the black board-and-batten barn was in Sharon, PA.
 - Services performed
 - Project description
 - Materials and manufacturer, if approved for publication

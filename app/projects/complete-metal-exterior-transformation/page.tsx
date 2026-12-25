@@ -6,9 +6,9 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { completeExteriorTransformation as project, exteriorProjectGallery } from "@/lib/projects";
 
 export const metadata = pageMetadata({
-  title: "Metal Exterior Project Photos",
+  title: "Commercial Metal Roof and Siding in Pittsburgh, PA",
   description:
-    "Photos from a metal roofing and siding exterior project—existing conditions, install progress, and the finished building.",
+    "Photos from a commercial metal roofing and siding project in Pittsburgh, PA—existing conditions, install progress, and the finished building.",
   path: "/projects/complete-metal-exterior-transformation",
 });
 
@@ -35,6 +35,7 @@ export default function Page() {
           creator: { "@id": `${absoluteUrl("/")}#business` },
           image: project.images.map((image) => absoluteUrl(`/images/${image}`)),
           about: project.services.map((service) => service.name),
+          contentLocation: { "@type": "Place", name: project.location.name },
         }}
       />
 
@@ -52,6 +53,9 @@ export default function Page() {
         <div className="wrap">
           <h1>Commercial metal roof and siding</h1>
           <p>We installed a new metal roof, vertical metal siding, and matching trim on this commercial building.</p>
+          <p className="project-location">
+            <Link href={project.location.serviceAreaHref}>{project.location.name}</Link>
+          </p>
         </div>
       </section>
 

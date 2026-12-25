@@ -160,6 +160,15 @@ if (events("generate_lead").length !== 0) {
   fail("an ordinary page visit fired generate_lead");
 }
 
+const gutterParams = analytics.buildEstimateCtaClickParams({
+  sourcePathname: "/services",
+  origin: SITE_URL,
+  href: "/estimate?service=gutters#estimate-form",
+  linkText: "Gutters",
+  placement: "body",
+});
+if (gutterParams?.service_slug !== "gutters") fail("gutter estimates lost their service attribution");
+
 analytics.trackEvent("form_start", {
   form_id: "native_estimate",
   location: "estimate_form",

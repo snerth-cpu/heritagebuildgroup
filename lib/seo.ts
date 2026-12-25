@@ -119,7 +119,7 @@ export const serviceAreaNames = [
   "Northeast Ohio",
 ] as const;
 
-export const localBusinessSchema = {
+const businessDetails = {
   "@context": "https://schema.org",
   "@type": ["Organization", "LocalBusiness", "GeneralContractor", "RoofingContractor"],
   "@id": `${SITE_URL}/#business`,
@@ -127,21 +127,21 @@ export const localBusinessSchema = {
   legalName: LEGAL_NAME,
   alternateName: ["Heritage Build Group", "Heritage Build Group LLC", "HBG Construction"],
   url: SITE_URL,
-  telephone: "+1-724-719-7237",
+  telephone: BUSINESS_PHONE_E164,
   email: BUSINESS_EMAIL,
   logo: absoluteUrl("/brand/hbg-roofing-primary-black.png"),
   image: absoluteUrl(SOCIAL_IMAGE),
-  description:
-    `HBG Roofing & Contracting installs metal roofing and metal siding, and builds pole buildings and detached garages in ${SERVICE_AREA_REGION}.`,
+  description: HOME_DESCRIPTION,
   areaServed: [
     { "@type": "AdministrativeArea", name: "Western Pennsylvania" },
-    { "@type": "City", name: "Pittsburgh", containedInPlace: { "@type": "State", name: "Pennsylvania" } },
     { "@type": "AdministrativeArea", name: "Greater Pittsburgh" },
-    { "@type": "City", name: "Cranberry Township", containedInPlace: { "@type": "State", name: "Pennsylvania" } },
-    { "@type": "AdministrativeArea", name: "Butler County, Pennsylvania" },
-    { "@type": "AdministrativeArea", name: "Mercer County, Pennsylvania" },
-    { "@type": "AdministrativeArea", name: "Erie County, Pennsylvania" },
-    { "@type": "AdministrativeArea", name: "Northeast Ohio" },
+    ...serviceAreas.map(({ name, href }) => ({
+      "@type": name === "Pittsburgh" ? "City" : "AdministrativeArea",
+      name,
+      containedInPlace: { "@type": "State", name: "Pennsylvania" },
+      url: absoluteUrl(href),
+    })),
+    { "@type": "AdministrativeArea", name: "Parts of Northeast Ohio" },
   ],
   knowsAbout: [
     "Metal roofing",
@@ -161,17 +161,20 @@ export const localBusinessSchema = {
     "Commercial metal roofing",
     "Commercial metal siding",
   ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Exterior & Building Construction Services",
-    itemListElement: [
-      "Metal Roofing",
-      "Metal Siding",
-      "Barn Siding Replacement",
-      "Pole Buildings",
-      "Garages",
-      "Commercial Exterior Construction",
-      "Residential Board-and-Batten Metal Siding",
-    ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
-  },
 };
+
+/** Derive offers from the public directory so the schema matches what visitors see. */
+export function localBusinessSchema(services: { label: string; href: string }[]) {
+  return {
+    ...businessDetails,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Roofing, siding, and building services",
+      itemListElement: services.map(({ label, href }) => ({
+        "@type": "Offer",
+        url: absoluteUrl(href),
+        itemOffered: { "@type": "Service", name: label },
+      })),
+    },
+  };
+}

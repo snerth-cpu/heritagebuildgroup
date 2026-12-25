@@ -2,9 +2,9 @@ import { LocationPage } from "@/components/location-page";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Metal Roofing & Siding Erie County PA",
+  title: "Roofing & Siding in Erie County, PA",
   description:
-    "Metal roofing, metal siding, and building construction for homes, barns, garages, and commercial properties across Erie County, Pennsylvania.",
+    "We install metal and asphalt shingle roofs and replace siding on homes, barns, garages, and commercial buildings in Erie County.",
   path: "/service-areas/erie-county-pa",
 });
 

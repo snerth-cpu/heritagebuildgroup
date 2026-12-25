@@ -12,9 +12,9 @@ import {
 } from "@/lib/projects";
 
 export const metadata = pageMetadata({
-  title: "Black Board-and-Batten Barn Exterior",
+  title: "Black Board-and-Batten Barn in Sharon, PA",
   description:
-    "Photos from a barn siding project—before, during install, and the finished black board-and-batten metal exterior.",
+    "Photos from a barn siding project in Sharon, PA—before, during install, and the finished black board-and-batten metal exterior.",
   path: "/projects/black-board-and-batten-barn",
 });
 
@@ -42,6 +42,7 @@ export default function Page() {
           creator: { "@id": `${absoluteUrl("/")}#business` },
           image: allImages.map((image) => absoluteUrl(image)),
           about: project.services.map((service) => service.name),
+          contentLocation: { "@type": "Place", name: project.location.name },
         }}
       />
 
@@ -59,6 +60,9 @@ export default function Page() {
         <div className="wrap">
           <h1>Black board-and-batten barn</h1>
           <p>We installed black board-and-batten metal siding on this existing barn.</p>
+          <p className="project-location">
+            <Link href={project.location.serviceAreaHref}>{project.location.name}</Link>
+          </p>
         </div>
       </section>
 
