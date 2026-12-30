@@ -169,6 +169,15 @@ const gutterParams = analytics.buildEstimateCtaClickParams({
 });
 if (gutterParams?.service_slug !== "gutters") fail("gutter estimates lost their service attribution");
 
+const repairParams = analytics.buildEstimateCtaClickParams({
+  sourcePathname: "/roof-repair",
+  origin: SITE_URL,
+  href: "/estimate?service=roof-repair#estimate-form",
+  linkText: "Get a free estimate",
+  placement: "body",
+});
+if (repairParams?.service_slug !== "roof-repair") fail("roof repair estimates lost their service attribution");
+
 analytics.trackEvent("form_start", {
   form_id: "native_estimate",
   location: "estimate_form",

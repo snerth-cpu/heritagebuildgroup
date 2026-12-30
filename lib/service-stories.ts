@@ -33,7 +33,7 @@ const person: CopyRun[] = [
   "You'll have one person to call from the estimate through the job. We put the scope and the price in writing before we start. Photos of the whole building, and of the spots that worry you, help more than a long note.",
 ];
 
-export type StorySlug = ServiceSlug | "additions" | "commercial";
+export type StorySlug = ServiceSlug | "additions" | "commercial" | "roof-repair";
 
 export const serviceStories: Record<StorySlug, ServiceStory> = {
   "metal-roofing": {
@@ -120,6 +120,49 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
       },
     ],
     links: [{ href: "/metal-roofing", text: "Metal roofing" }],
+    faqs: [],
+  },
+  "roof-repair": {
+    title: "Roof Repair in Pittsburgh, PA",
+    heading: "Roof Repair in Pittsburgh, PA",
+    description:
+      "Asphalt shingle roof repair in Pittsburgh, Cranberry Township, and surrounding areas. We repair roof leaks, missing shingles, and damaged flashing.",
+    intro: [
+      "We repair asphalt shingle roofs in ",
+      { href: "/service-areas/pittsburgh-pa", text: "Pittsburgh" },
+      ", ",
+      { href: "/service-areas/cranberry-township-pa", text: "Cranberry Township" },
+      ", and surrounding areas.",
+    ],
+    sections: [
+      {
+        id: "roof-leak-repairs",
+        heading: "Roof leak repairs",
+        paragraphs: [
+          ["Missing shingles, damaged flashing, and worn pipe boots are common causes of roof leaks. We can identify where the water is coming in and recommend a repair."],
+        ],
+      },
+      {
+        id: "shingle-replacement",
+        heading: "Shingle replacement",
+        paragraphs: [
+          ["High winds and storms can tear shingles off an otherwise good roof. In many cases, we can replace the damaged shingles without replacing the entire roof."],
+        ],
+      },
+      {
+        id: "repair-or-replace",
+        heading: "Should I repair or replace my roof?",
+        paragraphs: [
+          ["If the damage is limited to one area and the rest of the roof is in good shape, we usually recommend a repair."],
+          [
+            "If you're dealing with recurring leaks, widespread granule loss, curling, or cracking, it may be time to consider ",
+            { href: "/shingle-roofing", text: "replacing your roof" },
+            ".",
+          ],
+        ],
+      },
+    ],
+    links: [],
     faqs: [],
   },
   "metal-siding": {
@@ -518,6 +561,7 @@ export const serviceDirectory: {
     items: [
       { href: "/metal-roofing", label: "Metal roofing" },
       { href: "/shingle-roofing", label: "Asphalt shingle roofing" },
+      { href: "/roof-repair", label: "Asphalt shingle roof repair" },
     ],
   },
   {

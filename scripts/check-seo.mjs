@@ -18,7 +18,7 @@ assert.ok(robots.includes(`Sitemap: ${preferred}/sitemap.xml`));
 const sitemap = await get("/sitemap.xml");
 const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => new URL(url));
 const paths = new Set(urls.map(url => url.pathname));
-assert.equal(paths.size, 28);
+assert.equal(paths.size, 29);
 assert.equal(paths.size, urls.length);
 assert.ok(!paths.has("/estimate/thanks"));
 
@@ -74,13 +74,20 @@ for (const url of urls) {
     assert.match(html, /href="\/service-areas\/mercer-county-pa">Sharon, PA<\/a>/);
     assert.match(html, /"contentLocation":\{"@type":"Place","name":"Sharon, PA"\}/);
   }
+  if (url.pathname === "/roof-repair") {
+    assert.match(html, /<title>Roof Repair in Pittsburgh, PA \| HBG Roofing &amp; Contracting<\/title>/);
+    assert.match(html, /"serviceType":"Asphalt shingle roof repair"/);
+    const body = html.match(/<section class="plain-page[\s\S]*?<\/main>/)[0];
+    assert.doesNotMatch(body, /metal/i);
+    assert.equal(body.match(/href="\/estimate\?service=roof-repair#estimate-form"/g)?.length, 2);
+  }
   if (url.pathname === "/services") {
     const schema = Array.from(html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs),
       ([, data]) => JSON.parse(data)).find(data => data.hasOfferCatalog);
     const offers = schema.hasOfferCatalog.itemListElement;
     const services = Array.from(html.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><\/li>/g),
       ([, href, label]) => [label, new URL(href, preferred).href]);
-    assert.equal(services.length, 13);
+    assert.equal(services.length, 14);
     assert.deepEqual(offers.map(offer => [offer.itemOffered.name, offer.url]), services);
     assert.deepEqual(
       schema.areaServed.filter(area => area.url).map(area => area.url).sort(),
@@ -93,4 +100,6 @@ await page("/estimate/thanks?ref=abcd1234", false);
 await page("/estimate?service=metal-roofing");
 const gutters = await page("/estimate?service=gutters");
 assert.match(gutters, /<option [^>]*selected[^>]*>Gutters<\/option>/);
+const repair = await page("/estimate?service=roof-repair");
+assert.match(repair, /<option [^>]*selected[^>]*>Asphalt shingle roof repair<\/option>/);
 console.log(`Passed: ${urls.length} sitemap pages, head tags, robots, internal links, service catalog and estimates.`);

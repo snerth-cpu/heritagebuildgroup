@@ -41,6 +41,12 @@ export const serviceCategories: ServiceCategory[] = [
         imageKind: "shingle",
         realProjectPhoto: false,
       },
+      {
+        label: "Asphalt shingle roof repair",
+        href: "/roof-repair",
+        imageKind: "shingle",
+        realProjectPhoto: false,
+      },
     ],
   },
   {
