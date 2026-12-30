@@ -88,6 +88,7 @@ const SERVICE_ESTIMATE_SLUGS = new Set<string>([
   "pole-buildings",
   "garages",
   "shingle-roofing",
+  "roof-repair",
   "vinyl-siding",
   "fiber-cement-siding",
   "window-replacement",

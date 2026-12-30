@@ -23,7 +23,7 @@ export default function Page() {
             siding for commercial buildings.
           </>
         ),
-        services: ["metal-roofing", "shingle-roofing", "commercial"],
+        services: ["metal-roofing", "shingle-roofing", "roof-repair", "commercial"],
       }}
     />
   );

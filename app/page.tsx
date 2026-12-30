@@ -71,7 +71,10 @@ export default function Home() {
         <h2 id="services-heading"><Link href="/services">Services</Link></h2>
         <ul className="home-groups">
           <li><Link href="/metal-roofing">Metal roofing</Link></li>
-          <li><Link href="/shingle-roofing">Asphalt shingle roofing</Link></li>
+          <li>
+            <Link href="/shingle-roofing">Asphalt shingle roofing</Link> and{" "}
+            <Link href="/roof-repair" aria-label="Asphalt shingle roof repair">roof repair</Link>
+          </li>
           <li>
             <Link href="/metal-siding" aria-label="Metal siding">Metal</Link>,{" "}
             <Link href="/vinyl-siding" aria-label="Vinyl siding">vinyl</Link>,{" "}

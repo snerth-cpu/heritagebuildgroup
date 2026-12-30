@@ -138,6 +138,7 @@ export function ServicePageFrame({
   article,
   assurance,
   estimateBreaks,
+  finalCta,
   afterFirstSection,
 }: {
   jsonLd?: object[];
@@ -159,6 +160,8 @@ export function ServicePageFrame({
   article?: StorySection[];
   assurance?: string;
   estimateBreaks?: boolean;
+  /** Closing estimate button without the mid-page one. */
+  finalCta?: boolean;
   afterFirstSection?: React.ReactNode;
 }) {
   return (
@@ -234,6 +237,12 @@ export function ServicePageFrame({
           <Button href={estimateHref}>{closingEstimateLabel}</Button>
         </div>
       )}
+
+      {finalCta ? (
+        <div className="wrap service-cta service-cta--final service-cta--end">
+          <EstimateCta href={estimateHref} />
+        </div>
+      ) : null}
 
       {estimateBreaks ? (
         <div className="wrap service-cta service-cta--final">

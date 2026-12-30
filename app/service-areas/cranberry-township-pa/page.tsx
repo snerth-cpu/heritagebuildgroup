@@ -17,7 +17,7 @@ export default function Page() {
         path: "/service-areas/cranberry-township-pa",
         intro:
           "We replace roofs and siding on homes in Cranberry Township and nearby communities. We also install metal roofs and siding on local commercial buildings.",
-        services: ["metal-roofing", "shingle-roofing", "commercial"],
+        services: ["metal-roofing", "shingle-roofing", "roof-repair", "commercial"],
       }}
     />
   );
