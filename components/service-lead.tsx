@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { FinancingCta } from "@/components/financing";
+import { PhoneLink } from "@/components/phone-link";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo";
 import { Button } from "@/components/ui";
 import { serviceSections, type ServicePoint } from "@/lib/service-sections";
@@ -139,6 +140,10 @@ export function ServicePageFrame({
   assurance,
   estimateBreaks,
   finalCta,
+  showPhone,
+  faqHeading = "Questions",
+  closingHeading,
+  closingCopy,
   afterFirstSection,
 }: {
   jsonLd?: object[];
@@ -162,6 +167,12 @@ export function ServicePageFrame({
   estimateBreaks?: boolean;
   /** Closing estimate button without the mid-page one. */
   finalCta?: boolean;
+  /** Click-to-call beside the opening estimate button. Uses the tracked phone link. */
+  showPhone?: boolean;
+  faqHeading?: string;
+  /** Visible closing section placed after the FAQs. */
+  closingHeading?: string;
+  closingCopy?: string;
   afterFirstSection?: React.ReactNode;
 }) {
   return (
@@ -184,6 +195,7 @@ export function ServicePageFrame({
         {!closingEstimateLabel && (
           <div className="button-row">
             <Button href={estimateHref}>Get a free estimate</Button>
+            {showPhone ? <PhoneLink prefix="Call " /> : null}
           </div>
         )}
         {assurance ? <p className="service-assurance">{assurance}</p> : null}
@@ -244,7 +256,7 @@ export function ServicePageFrame({
         </div>
       ) : null}
 
-      {estimateBreaks ? (
+      {estimateBreaks && !closingHeading ? (
         <div className="wrap service-cta service-cta--final">
           <EstimateCta href={estimateHref} />
         </div>
@@ -253,7 +265,7 @@ export function ServicePageFrame({
       {faqs.length ? (
         <section className="faq wrap" aria-labelledby="service-faq">
           <h2 id="service-faq" className="plain-title">
-            Questions
+            {faqHeading}
           </h2>
           <div className="faq-list">
             {faqs.map((item) => (
@@ -262,6 +274,19 @@ export function ServicePageFrame({
                 <p>{item.answer}</p>
               </article>
             ))}
+          </div>
+        </section>
+      ) : null}
+
+      {closingHeading ? (
+        <section className="wrap service-close" aria-labelledby="service-close">
+          <h2 id="service-close" className="plain-title">
+            {closingHeading}
+          </h2>
+          {closingCopy ? <p>{closingCopy}</p> : null}
+          <div className="button-row">
+            <Button href={estimateHref}>Get a free estimate</Button>
+            {showPhone ? <PhoneLink prefix="Call " /> : null}
           </div>
         </section>
       ) : null}

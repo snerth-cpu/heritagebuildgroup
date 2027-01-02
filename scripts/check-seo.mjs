@@ -18,7 +18,7 @@ assert.ok(robots.includes(`Sitemap: ${preferred}/sitemap.xml`));
 const sitemap = await get("/sitemap.xml");
 const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => new URL(url));
 const paths = new Set(urls.map(url => url.pathname));
-assert.equal(paths.size, 29);
+assert.equal(paths.size, 30);
 assert.equal(paths.size, urls.length);
 assert.ok(!paths.has("/estimate/thanks"));
 
@@ -74,6 +74,19 @@ for (const url of urls) {
     assert.match(html, /href="\/service-areas\/mercer-county-pa">Sharon, PA<\/a>/);
     assert.match(html, /"contentLocation":\{"@type":"Place","name":"Sharon, PA"\}/);
   }
+  if (url.pathname === "/shingle-roofing") {
+    assert.match(html, /<title>Shingle Roofing &amp; Roof Replacement in Pittsburgh, PA \| HBG<\/title>/);
+    assert.match(html, /<h1>Pittsburgh Shingle Roofing Contractors<\/h1>/);
+    assert.match(html, /"serviceType":"Shingle roof replacement"/);
+    assert.match(html, /href="tel:\+17247197237"/);
+  }
+  if (url.pathname === "/roof-replacement") {
+    assert.match(html, /<title>Roof Replacement Pittsburgh, PA \| Free Estimates \| HBG<\/title>/);
+    assert.match(html, /<h1>Roof Replacement in Pittsburgh, PA<\/h1>/);
+    assert.match(html, /"serviceType":"Roof replacement"/);
+    assert.match(html, /href="\/shingle-roofing"/);
+    assert.match(html, /href="\/metal-roofing"/);
+  }
   if (url.pathname === "/roof-repair") {
     assert.match(html, /<title>Roof Repair in Pittsburgh, PA \| HBG Roofing &amp; Contracting<\/title>/);
     assert.match(html, /"serviceType":"Asphalt shingle roof repair"/);
@@ -87,7 +100,7 @@ for (const url of urls) {
     const offers = schema.hasOfferCatalog.itemListElement;
     const services = Array.from(html.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><\/li>/g),
       ([, href, label]) => [label, new URL(href, preferred).href]);
-    assert.equal(services.length, 14);
+    assert.equal(services.length, 15);
     assert.deepEqual(offers.map(offer => [offer.itemOffered.name, offer.url]), services);
     assert.deepEqual(
       schema.areaServed.filter(area => area.url).map(area => area.url).sort(),
@@ -101,5 +114,9 @@ await page("/estimate?service=metal-roofing");
 const gutters = await page("/estimate?service=gutters");
 assert.match(gutters, /<option [^>]*selected[^>]*>Gutters<\/option>/);
 const repair = await page("/estimate?service=roof-repair");
-assert.match(repair, /<option [^>]*selected[^>]*>Asphalt shingle roof repair<\/option>/);
+assert.match(repair, /<option [^>]*selected[^>]*>Shingle roof repair<\/option>/);
+const replacement = await page("/estimate?service=roof-replacement");
+assert.match(replacement, /<option [^>]*selected[^>]*>Roof replacement<\/option>/);
+const shingleEstimate = await page("/estimate?service=shingle-roofing");
+assert.match(shingleEstimate, /<option [^>]*selected[^>]*>Shingle roofing<\/option>/);
 console.log(`Passed: ${urls.length} sitemap pages, head tags, robots, internal links, service catalog and estimates.`);

@@ -9,7 +9,8 @@ import { ESTIMATE_HREF, absoluteUrl } from "@/lib/seo";
 const serviceLabels = {
   "metal-roofing": "Metal roofing",
   "shingle-roofing": "Shingle roofing",
-  "roof-repair": "Asphalt shingle roof repair",
+  "roof-replacement": "Roof replacement",
+  "roof-repair": "Shingle roof repair",
   "barn-siding": "Barn siding",
   "pole-buildings": "Pole buildings",
   garages: "Detached garages",

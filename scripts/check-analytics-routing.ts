@@ -178,6 +178,24 @@ const repairParams = analytics.buildEstimateCtaClickParams({
 });
 if (repairParams?.service_slug !== "roof-repair") fail("roof repair estimates lost their service attribution");
 
+const replacementParams = analytics.buildEstimateCtaClickParams({
+  sourcePathname: "/roof-replacement",
+  origin: SITE_URL,
+  href: "/estimate?service=roof-replacement#estimate-form",
+  linkText: "Get a free estimate",
+  placement: "body",
+});
+if (replacementParams?.service_slug !== "roof-replacement") fail("roof replacement estimates lost their service attribution");
+
+const shingleParams = analytics.buildEstimateCtaClickParams({
+  sourcePathname: "/shingle-roofing",
+  origin: SITE_URL,
+  href: "/estimate?service=shingle-roofing#estimate-form",
+  linkText: "Get a free estimate",
+  placement: "body",
+});
+if (shingleParams?.service_slug !== "shingle-roofing") fail("shingle roofing estimates lost their service attribution");
+
 analytics.trackEvent("form_start", {
   form_id: "native_estimate",
   location: "estimate_form",
