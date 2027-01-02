@@ -92,7 +92,12 @@ for (const url of urls) {
     assert.match(html, /<h1>Metal Roofing vs\. Shingles: Which Is Better If They Cost the Same\?<\/h1>/);
     assert.match(html, /"@type":"Article"/);
     assert.match(html, /Why Choose Before You See Both Prices\?/);
+    assert.match(html, /Don’t the Exposed Screws Eventually Leak\?/);
+    assert.match(html, /Which roof will cost you less over 30 years\?/);
+    assert.match(html, /Scott Nerthling, Owner, HBG Roofing &amp; Contracting/);
     assert.match(html, /Get My Free Estimate/);
+    assert.doesNotMatch(html, /metal roofing Pittsburgh estimate/);
+    assert.doesNotMatch(html, /do not offer metal roof repairs/i);
   }
   if (url.pathname === "/roof-repair") {
     assert.match(html, /<title>Roof Repair in Pittsburgh, PA \| HBG Roofing &amp; Contracting<\/title>/);
