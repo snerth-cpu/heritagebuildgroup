@@ -33,7 +33,7 @@ const person: CopyRun[] = [
   "You'll have one person to call from the estimate through the job. We put the scope and the price in writing before we start. Photos of the whole building, and of the spots that worry you, help more than a long note.",
 ];
 
-export type StorySlug = ServiceSlug | "additions" | "commercial" | "roof-repair";
+export type StorySlug = ServiceSlug | "additions" | "commercial" | "roof-repair" | "roof-replacement";
 
 export const serviceStories: Record<StorySlug, ServiceStory> = {
   "metal-roofing": {
@@ -98,29 +98,277 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
     ],
   },
   "shingle-roofing": {
-    title: "Asphalt Shingle Roofing in Pittsburgh, PA",
+    title: "Shingle Roofing and Roof Replacement",
     description:
-      "Asphalt shingle roofs in the Pittsburgh area. Send the property address and what you're seeing. HBG puts the estimate in writing.",
-    heading: "Asphalt shingle roofing in Pittsburgh",
+      "Professional shingle roofing and roof replacement in Pittsburgh and Western PA. Explore architectural asphalt shingles and request a free estimate from HBG.",
+    heading: "Pittsburgh Shingle Roofing Contractors",
     intro: [
-      "We replace asphalt shingle roofs in ",
+      "We install and replace shingle roofs on homes in ",
       { href: "/service-areas/pittsburgh-pa", text: "Pittsburgh" },
       ", ",
       { href: "/service-areas/cranberry-township-pa", text: "Cranberry Township" },
-      ", and surrounding areas.",
+      ", and across Western Pennsylvania. If you already know you want shingles, this page covers the roof, the shingle, and what a replacement involves.",
     ],
     sections: [
       {
-        id: "architectural-shingles",
-        heading: "Architectural shingles",
+        id: "shingle-roof-replacement",
+        heading: "Shingle Roof Replacement in Pittsburgh",
         paragraphs: [
-          ["We usually recommend architectural shingles. They give the roof more dimension, hold up better than basic three-tab shingles, and are a good value for most homeowners."],
-          ["If shingles are curling or cracking across the roof, or a leak keeps coming back, it’s worth having the roof looked at."],
+          [
+            "Most of the shingle work we do is a full roof replacement. We plan the job around tear-off, the condition of the deck, and how the new roof will be finished at the edges, walls, and openings. A replacement is different from a repair. If only a few shingles are missing and the rest of the roof is sound, see ",
+            { href: "/roof-repair", text: "shingle roof repair" },
+            ".",
+          ],
+          [
+            "We do this work in Pittsburgh and across Allegheny County and Butler County, including Cranberry Township, Wexford, Sewickley, and Butler.",
+          ],
+        ],
+      },
+      {
+        id: "architectural-asphalt-shingles",
+        heading: "Architectural Asphalt Shingle Installation",
+        paragraphs: [
+          [
+            "We usually recommend architectural asphalt shingles. They give the roof more dimension, hold up better than basic three-tab shingles, and are a good value for most homeowners. The written estimate names the shingle and covers underlayment and flashing.",
+          ],
+          [
+            "Shingle roof installation is planned around the existing roof structure, ventilation, and how the roof meets walls and trim. What comes off, what goes back on, and how edges and penetrations are finished are written up front.",
+          ],
+        ],
+      },
+      {
+        id: "signs-you-need-a-new-roof",
+        heading: "Signs You Need a New Roof",
+        paragraphs: [
+          [
+            "If shingles are curling or cracking across the roof, or a leak keeps coming back, it is worth having the roof looked at. Widespread granule loss is another sign the shingles are wearing out.",
+          ],
+          [
+            "If the damage is limited to one area and the rest of the roof is in good shape, a repair may be enough. Recurring leaks, curling, or cracking across the roof usually point to replacement.",
+          ],
+        ],
+      },
+      {
+        id: "shingle-roof-replacement-cost",
+        heading: "How Much Does a Shingle Roof Replacement Cost?",
+        paragraphs: [
+          [
+            "We do not publish a flat price, because the roof decides the number. Size, pitch, hips, valleys, and dormers change the labor. Chimneys, vents, and the places where the roof meets a wall are part of what we look at too.",
+          ],
+          [
+            "Tear-off, how many layers are already on the roof, and the condition of the deck also affect the estimate. We will not promise the deck is fine until we can see it. If the wood is soft, that repair belongs in the scope before new shingles go on. Photos of the whole roof, and of the spots that worry you, help more than a long note.",
+          ],
+        ],
+      },
+      {
+        id: "roof-replacement-process",
+        heading: "Our Roof Replacement Process",
+        paragraphs: [
+          [
+            "You send the property address, what you are seeing, and photos if you have them. We look at the roof and put the scope and the price in writing before we start. You will have one person to call from the estimate through the job.",
+          ],
+          [
+            "On a replacement, the old roofing comes off where the scope says it should, the deck is checked, and the new shingle roof goes on. Weather protection during the job is part of that plan.",
+          ],
+        ],
+      },
+      {
+        id: "shingle-vs-metal",
+        heading: "Shingle Roofing vs. Metal Roofing",
+        paragraphs: [
+          [
+            "Shingles are a familiar choice on many homes, and damaged shingles can sometimes be replaced without replacing the entire roof. ",
+            { href: "/metal-roofing", text: "Metal roofing" },
+            " is a different system. We install and replace exposed-fastener and standing seam metal roofs.",
+          ],
+          [
+            "If you have not decided between shingles and metal, start with ",
+            { href: "/roof-replacement", text: "roof replacement" },
+            ". That page compares the materials. This page stays focused on shingle roofing.",
+          ],
+        ],
+      },
+      {
+        id: "why-choose-hbg",
+        heading: "Why Choose HBG Roofing & Contracting?",
+        paragraphs: [
+          [
+            "We are registered in Pennsylvania and fully insured. The scope and the price are written before we start, and you will have one person to call from the estimate through the job.",
+          ],
+          [
+            "If you want to pay for the project over time, ",
+            { href: "/financing", text: "financing options" },
+            " are available through Acorn Finance. Checking offers does not change the written estimate.",
+          ],
         ],
       },
     ],
-    links: [{ href: "/metal-roofing", text: "Metal roofing" }],
-    faqs: [],
+    links: [
+      { href: "/roof-replacement", text: "Roof replacement" },
+      { href: "/roof-repair", text: "Shingle roof repair" },
+      { href: "/metal-roofing", text: "Metal roofing" },
+      { href: "/financing", text: "Financing" },
+    ],
+    faqs: [
+      {
+        question: "Do you replace shingle roofs, or only install new ones?",
+        answer:
+          "We replace shingle roofs on existing homes. If the building is new and needs a roof, tell us on the estimate and we will say whether the job fits.",
+      },
+      {
+        question: "Do you use architectural asphalt shingles?",
+        answer:
+          "We usually recommend architectural asphalt shingles. The shingle type is named in the written estimate.",
+      },
+      {
+        question: "Do you repair shingle roofs?",
+        answer:
+          "Yes. We repair asphalt shingle roofs. Missing shingles, damaged flashing, and worn pipe boots are covered on the roof repair page.",
+      },
+      {
+        question: "Can I compare shingles with a metal roof?",
+        answer:
+          "Yes. Metal roofing is a separate service. If you have not chosen a material, the roof replacement page compares shingles, exposed-fastener metal, and standing seam.",
+      },
+      {
+        question: "Where do you replace shingle roofs?",
+        answer:
+          "We work in Pittsburgh, Cranberry Township, and across Western Pennsylvania, including Allegheny County and Butler County. If the job is in Northeast Ohio, include the ZIP code so we can confirm coverage.",
+      },
+    ],
+  },
+  "roof-replacement": {
+    title: "Roof Replacement",
+    description:
+      "Roof replacement in Pittsburgh and Western PA. Compare shingle and metal roofs, see what affects the cost, and request a free estimate from HBG.",
+    heading: "Roof Replacement in Pittsburgh, PA",
+    intro:
+      "If the roof needs to be replaced and you have not chosen shingles or metal, start here. We replace roofs in Pittsburgh, Cranberry Township, and across Western Pennsylvania.",
+    sections: [
+      {
+        id: "asphalt-shingle-roof-replacement",
+        heading: "Asphalt shingle roof replacement",
+        paragraphs: [
+          [
+            "A shingle roof replacement is the right page if you already want asphalt shingles. We usually recommend architectural shingles, and the written estimate covers tear-off, the deck, underlayment, and flashing. Details on the shingle itself are on the ",
+            { href: "/shingle-roofing", text: "shingle roofing" },
+            " page.",
+          ],
+        ],
+      },
+      {
+        id: "exposed-fastener-metal-roof-replacement",
+        heading: "Exposed-fastener metal roof replacement",
+        paragraphs: [
+          [
+            "On an exposed-fastener roof, you can see the screws. The fasteners are color-matched to the roof. Exposed-fastener is usually the lower-cost metal option. When we install it over an existing roof, we put 1×4 furring strips down to level it. If the roof is uneven, we shim more before the new metal goes on.",
+          ],
+        ],
+      },
+      {
+        id: "standing-seam-metal-roof-replacement",
+        heading: "Standing seam metal roof replacement",
+        paragraphs: [
+          [
+            "On a standing seam roof, the seams hide the fasteners. Standing seam costs more than exposed-fastener, because the panels cost more and take longer to install. It can go on a house, a garage, a barn, or a commercial building. Both metal systems are covered in more detail on the ",
+            { href: "/metal-roofing", text: "metal roofing" },
+            " page.",
+          ],
+        ],
+      },
+      {
+        id: "roofing-material-comparison",
+        heading: "Comparing roofing materials",
+        paragraphs: [
+          [
+            "Shingles, exposed-fastener metal, and standing seam are different roofs, not three names for the same job. Shingles are a common residential replacement. Exposed-fastener metal is the simpler metal system. Standing seam hides the fasteners and takes more time to install.",
+          ],
+          [
+            "Whether the old roof stays or comes off depends on the condition of the roof and the system. A house, a barn, and a commercial roof are different jobs. Tell us which building it is and we will say which materials fit.",
+          ],
+        ],
+      },
+      {
+        id: "roof-replacement-cost-factors",
+        heading: "What affects the cost of a roof replacement",
+        paragraphs: [
+          [
+            "The material is only one part of the price. Roof size, pitch, hips, valleys, and dormers change the labor. Chimneys, vents, and wall intersections have to be flashed. Tear-off, existing layers, and deck condition also change the scope.",
+          ],
+          [
+            "We put the scope and the price in writing before work starts. We do not list a standard price here, because two roofs on the same street can be different jobs.",
+          ],
+        ],
+      },
+      {
+        id: "signs-roof-needs-replacement",
+        heading: "Signs a roof needs replacement",
+        paragraphs: [
+          [
+            "On a shingle roof, curling, cracking, widespread granule loss, or a leak that keeps coming back are reasons to look at replacement. Limited damage on an otherwise sound roof may still be a repair.",
+          ],
+          [
+            "On a metal roof, the question is usually whether the existing roof can stay or has to come off. We will not promise the deck is fine until we can see it.",
+          ],
+        ],
+      },
+      {
+        id: "roof-replacement-installation",
+        heading: "How a roof replacement is installed",
+        paragraphs: [
+          [
+            "You send the address, what you are seeing, and photos if you have them. We look at the roof, talk through shingles or metal, and write the scope and price before we start. You will have one person to call from the estimate through the job.",
+          ],
+          [
+            "The installation follows that written scope: what comes off, what goes back on, and how the edges and openings are finished.",
+          ],
+        ],
+      },
+      {
+        id: "roof-replacement-financing",
+        heading: "Financing a roof replacement",
+        paragraphs: [
+          [
+            "If you want to pay for the project over time, you can check financing offers through Acorn Finance. See ",
+            { href: "/financing", text: "financing options" },
+            " for how that works. Financing is separate from the roof estimate, and approval depends on the lender.",
+          ],
+        ],
+      },
+    ],
+    links: [
+      { href: "/shingle-roofing", text: "Shingle roofing" },
+      { href: "/metal-roofing", text: "Metal roofing" },
+      { href: "/roof-repair", text: "Shingle roof repair" },
+      { href: "/financing", text: "Financing" },
+    ],
+    faqs: [
+      {
+        question: "Should I replace my roof with shingles or metal?",
+        answer:
+          "That depends on the building and what you want the roof to do. This page compares the options. The shingle roofing and metal roofing pages go deeper once you have chosen a material.",
+      },
+      {
+        question: "Do you replace both shingle roofs and metal roofs?",
+        answer:
+          "Yes. We replace asphalt shingle roofs, and we install and replace exposed-fastener and standing seam metal roofs.",
+      },
+      {
+        question: "Do you repair roofs as well as replace them?",
+        answer:
+          "We repair asphalt shingle roofs. We install and replace metal roofs, and we do not offer metal roof repairs.",
+      },
+      {
+        question: "Can I finance a roof replacement?",
+        answer:
+          "Financing options are available through Acorn Finance. You can check offers on the financing page. Loan approval is up to the lender.",
+      },
+      {
+        question: "Where do you replace roofs?",
+        answer:
+          "We replace roofs in Pittsburgh, Cranberry Township, Butler, and across Western Pennsylvania, including Allegheny County and Butler County.",
+      },
+    ],
   },
   "roof-repair": {
     title: "Roof Repair in Pittsburgh, PA",
@@ -560,8 +808,9 @@ export const serviceDirectory: {
     title: "Roofing",
     items: [
       { href: "/metal-roofing", label: "Metal roofing" },
-      { href: "/shingle-roofing", label: "Asphalt shingle roofing" },
-      { href: "/roof-repair", label: "Asphalt shingle roof repair" },
+      { href: "/shingle-roofing", label: "Shingle roofing" },
+      { href: "/roof-replacement", label: "Roof replacement" },
+      { href: "/roof-repair", label: "Shingle roof repair" },
     ],
   },
   {

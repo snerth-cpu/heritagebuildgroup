@@ -27,7 +27,7 @@ export const serviceCategories: ServiceCategory[] = [
     id: "roofing",
     title: "Roofing",
     eyebrow: "ROOFING",
-    summary: "Metal and asphalt shingle roofing for homes and outbuildings.",
+    summary: "Metal and shingle roofing for homes and outbuildings.",
     items: [
       {
         label: "Metal roofing",
@@ -42,7 +42,13 @@ export const serviceCategories: ServiceCategory[] = [
         realProjectPhoto: false,
       },
       {
-        label: "Asphalt shingle roof repair",
+        label: "Roof replacement",
+        href: "/roof-replacement",
+        imageKind: "shingle",
+        realProjectPhoto: false,
+      },
+      {
+        label: "Shingle roof repair",
         href: "/roof-repair",
         imageKind: "shingle",
         realProjectPhoto: false,

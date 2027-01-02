@@ -6,6 +6,7 @@ export const PROJECT_TYPES = [
   "garage",
   "pole_buildings_garages",
   "shingle_roofing",
+  "roof_replacement",
   "roof_repair",
   "vinyl_siding",
   "fiber_cement_siding",
@@ -103,7 +104,8 @@ export type EstimateFieldErrors = Partial<
 export const PROJECT_TYPE_LABELS: Record<ProjectType, string> = {
   metal_roofing: "Metal roofing",
   shingle_roofing: "Shingle roofing",
-  roof_repair: "Asphalt shingle roof repair",
+  roof_replacement: "Roof replacement",
+  roof_repair: "Shingle roof repair",
   metal_siding: "Metal siding",
   vinyl_siding: "Vinyl siding",
   fiber_cement_siding: "Fiber-cement siding",
@@ -139,7 +141,7 @@ export function timelineLabel(value?: string) {
 
 /** Grouped options for the estimate dropdown. Legacy types stay valid for stored leads. */
 export const ESTIMATE_FORM_GROUPS: { label: string; types: ProjectType[] }[] = [
-  { label: "Roofing", types: ["metal_roofing", "shingle_roofing", "roof_repair"] },
+  { label: "Roofing", types: ["metal_roofing", "shingle_roofing", "roof_replacement", "roof_repair"] },
   { label: "Siding", types: ["metal_siding", "vinyl_siding", "fiber_cement_siding"] },
   {
     label: "Gutters, windows & doors",
@@ -177,6 +179,8 @@ export function projectTypeFromServiceSlug(slug?: string | null): ProjectType | 
       return "garage";
     case "shingle-roofing":
       return "shingle_roofing";
+    case "roof-replacement":
+      return "roof_replacement";
     case "roof-repair":
       return "roof_repair";
     case "vinyl-siding":

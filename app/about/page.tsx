@@ -5,7 +5,7 @@ import { BUSINESS_HIC, ESTIMATE_HREF, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About | Western Pennsylvania & Northeast Ohio",
   description:
-    "HBG Roofing & Contracting is a contractor for metal roofing, metal siding, pole buildings, garages, and commercial exteriors. Serving Western Pennsylvania and Northeast Ohio.",
+    "HBG Roofing & Contracting is a contractor for metal roofing, shingle roofing, metal siding, pole buildings, garages, and commercial exteriors. Serving Western Pennsylvania and Northeast Ohio.",
   path: "/about",
 });
 
@@ -15,8 +15,8 @@ export default function Page() {
       <section className="plain-page wrap">
         <h1>About HBG Roofing &amp; Contracting</h1>
         <p>
-          We’re a Western Pennsylvania contractor. We replace roofs and siding, work on commercial buildings,
-          and build garages, pole barns, and additions.
+          We’re a Western Pennsylvania contractor. We replace metal and shingle roofs and siding, work on
+          commercial buildings, and build garages, pole barns, and additions.
         </p>
       </section>
       <div className="plain-photo wrap">

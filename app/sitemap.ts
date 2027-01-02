@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/services", .9, "monthly"],
     ["/metal-roofing", .9, "monthly"],
     ["/shingle-roofing", .9, "monthly"],
+    ["/roof-replacement", .9, "monthly"],
     ["/roof-repair", .9, "monthly"],
     ["/metal-siding", .9, "monthly"],
     ["/vinyl-siding", .9, "monthly"],
