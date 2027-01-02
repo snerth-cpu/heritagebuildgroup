@@ -18,7 +18,7 @@ assert.ok(robots.includes(`Sitemap: ${preferred}/sitemap.xml`));
 const sitemap = await get("/sitemap.xml");
 const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => new URL(url));
 const paths = new Set(urls.map(url => url.pathname));
-assert.equal(paths.size, 30);
+assert.equal(paths.size, 32);
 assert.equal(paths.size, urls.length);
 assert.ok(!paths.has("/estimate/thanks"));
 
@@ -86,6 +86,18 @@ for (const url of urls) {
     assert.match(html, /"serviceType":"Roof replacement"/);
     assert.match(html, /href="\/shingle-roofing"/);
     assert.match(html, /href="\/metal-roofing"/);
+  }
+  if (url.pathname === "/blog/metal-roof-vs-shingles-pittsburgh") {
+    assert.match(html, /<title>Metal Roof vs\. Shingles Cost in Pittsburgh \| HBG Roofing<\/title>/);
+    assert.match(html, /<h1>Metal Roofing vs\. Shingles: Which Is Better If They Cost the Same\?<\/h1>/);
+    assert.match(html, /"@type":"Article"/);
+    assert.match(html, /Why Choose Before You See Both Prices\?/);
+    assert.match(html, /Don’t the Exposed Screws Eventually Leak\?/);
+    assert.match(html, /Which roof will cost you less over 30 years\?/);
+    assert.match(html, /Scott Nerthling, Owner, HBG Roofing &amp; Contracting/);
+    assert.match(html, /Get My Free Estimate/);
+    assert.doesNotMatch(html, /metal roofing Pittsburgh estimate/);
+    assert.doesNotMatch(html, /do not offer metal roof repairs/i);
   }
   if (url.pathname === "/roof-repair") {
     assert.match(html, /<title>Roof Repair in Pittsburgh, PA \| HBG Roofing &amp; Contracting<\/title>/);

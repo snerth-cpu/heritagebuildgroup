@@ -281,7 +281,9 @@ export const serviceStories: Record<StorySlug, ServiceStory> = {
         heading: "Comparing roofing materials",
         paragraphs: [
           [
-            "Shingles, exposed-fastener metal, and standing seam are different roofs, not three names for the same job. Shingles are a common residential replacement. Exposed-fastener metal is the simpler metal system. Standing seam hides the fasteners and takes more time to install.",
+            "Shingles, exposed-fastener metal, and standing seam are different roofs, not three names for the same job. Shingles are a common residential replacement. Exposed-fastener metal is the simpler metal system. Standing seam hides the fasteners and takes more time to install. For a closer look at exposed-fastener metal and architectural shingles, read ",
+            { href: "/blog/metal-roof-vs-shingles-pittsburgh", text: "metal roofing vs. shingles" },
+            ".",
           ],
           [
             "Whether the old roof stays or comes off depends on the condition of the roof and the system. A house, a barn, and a commercial roof are different jobs. Tell us which building it is and we will say which materials fit.",
