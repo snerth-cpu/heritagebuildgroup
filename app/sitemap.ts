@@ -29,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/projects", .8, "monthly"],
     ["/projects/complete-metal-exterior-transformation", .7, "monthly"],
     ["/projects/black-board-and-batten-barn", .7, "monthly"],
+    ["/blog", .6, "monthly"],
+    ["/blog/metal-roof-vs-shingles-pittsburgh", .7, "monthly"],
     ["/about", .6, "yearly"],
     ["/financing", .8, "monthly"],
     ["/contact", .8, "yearly"],

@@ -46,6 +46,7 @@ export function Header() {
   const onLight =
     lightHeaderPaths.has(pathname) ||
     pathname.startsWith("/service-areas/") ||
+    pathname.startsWith("/blog") ||
     allServiceHrefs.has(pathname);
   const estimateActive = pathname === "/estimate";
   const estimateHref = estimateHrefForPath(pathname);
@@ -259,6 +260,7 @@ export function Footer() {
               {item.label}
             </Link>
           ))}
+          <Link href="/blog">Blog</Link>
           <Link href="/projects">Our work</Link>
           <Link
             href={FINANCING_HREF}
